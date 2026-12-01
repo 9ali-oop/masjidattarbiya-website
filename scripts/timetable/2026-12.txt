@@ -1,4 +1,5 @@
 # 2026-12: transcribed from the masjid's printed December 2026 timetable (photo sent by Ali, 1 December 2026).
+# Changed since the printing: Fajr jama'at is 6:40 from 1 to 6 December, not 6:50; the printed 6:50 begins on Monday 7 December (Ali, 1 December 2026).
 # On Fridays the printed sheet shows 12:45 in the Dhuhr jama'at column; its bottom line says
 # "Jumu'ah khutbah begins at 12.30pm and jamat is at 12.50pm", so the Friday column here holds
 # the khutbah, 12:30, as in November.
@@ -12,12 +13,12 @@ note: The hijri date may differ by one day, as the timetable is printed in advan
 jumuah-from-1: 12:30 12:50
 hijri-months: جمادى الآخرة, رجب
 hijri-year: 1448
-1 21 | 6:15 6:50 | 7:56 | 12:02 12:45 | 1:41 2:15 | 3:58 | 5:34 6:30
-2 22 | 6:17 6:50 | 7:57 | 12:02 12:45 | 1:41 2:15 | 3:57 | 5:34 6:30
-3 23 | 6:19 6:50 | 7:59 | 12:02 12:45 | 1:41 2:15 | 3:57 | 5:34 6:30
-4 24 | 6:20 6:50 | 8:00 | 12:03 12:30 | 1:40 2:15 | 3:56 | 5:35 6:30
-5 25 | 6:21 6:50 | 8:01 | 12:03 12:45 | 1:40 2:15 | 3:56 | 5:35 6:30
-6 26 | 6:22 6:50 | 8:03 | 12:04 12:45 | 1:40 2:15 | 3:55 | 5:35 6:30
+1 21 | 6:15 6:40 | 7:56 | 12:02 12:45 | 1:41 2:15 | 3:58 | 5:34 6:30
+2 22 | 6:17 6:40 | 7:57 | 12:02 12:45 | 1:41 2:15 | 3:57 | 5:34 6:30
+3 23 | 6:19 6:40 | 7:59 | 12:02 12:45 | 1:41 2:15 | 3:57 | 5:34 6:30
+4 24 | 6:20 6:40 | 8:00 | 12:03 12:30 | 1:40 2:15 | 3:56 | 5:35 6:30
+5 25 | 6:21 6:40 | 8:01 | 12:03 12:45 | 1:40 2:15 | 3:56 | 5:35 6:30
+6 26 | 6:22 6:40 | 8:03 | 12:04 12:45 | 1:40 2:15 | 3:55 | 5:35 6:30
 7 27 | 6:23 6:50 | 8:04 | 12:04 12:45 | 1:39 2:15 | 3:55 | 5:36 6:30
 8 28 | 6:24 6:50 | 8:05 | 12:04 12:45 | 1:39 2:15 | 3:55 | 5:36 6:30
 9 29 | 6:25 6:50 | 8:06 | 12:05 12:45 | 1:39 2:15 | 3:54 | 5:38 6:30

@@ -52,6 +52,8 @@ handed out still show the old one.
 
 - November 2026: Isha jama'at 6:30 from Monday 16 November to the end of the month, where the
   sheet has 7:30 (Ali, 9 November 2026).
+- December 2026: Fajr jama'at 6:40 from 1 to 6 December, where the sheet has 6:50; the
+  printed 6:50 begins on Monday 7 December (Ali, 1 December 2026).
 
 ## What the PDF leaves out on purpose
 
