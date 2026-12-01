@@ -20,7 +20,9 @@ each month before it starts**.
    one line per day (`day hijri | fajr jama'at | sunrise | dhuhr jama'at | asr jama'at |
    maghrib | isha jama'at`), and the notes for the box at the top (`hijri:`, `jumuah:`,
    `jumuah-small:`, `note:`). On Fridays the sheet's Dhuhr jama'at column holds the khutbah
-   time; copy it as printed. Add the lines the website reads (copy them from an existing month):
+   time; copy it as printed. From December 2026 the sheet prints 12:45 in that Friday cell
+   while its bottom line gives the khutbah as 12:30: type the khutbah from the bottom line,
+   and say so in a comment at the top of the month's file. Add the lines the website reads (copy them from an existing month):
    `jumuah-from-1: <khutbah> <jama'at>` (and another `jumuah-from-<day>:` if the time changes
    during the month, as on 30 October 2026), `hijri-months:` (the Arabic names of the hijri
    months the day numbers run through, comma separated) and `hijri-year:`.
@@ -59,6 +61,12 @@ handed out still show the old one.
   page instead, with a QR code.
 - **The printer's advert** in the yellow band at the bottom, with its phone number.
 - The phone number is the facts table's (07929 242914), not whatever a sheet carries.
+
+## Things in the printed sheets worth asking the masjid about
+
+- Isha begins at 5:55 PM on 31 December 2026 and at 5:20 PM on 1 January 2027: the two sheets
+  seem to work Isha out differently. The jama'at is 6:30 on both, so the congregation is not
+  affected; the site shows each sheet as printed.
 
 ## Where the printed sheet and Masjidbox disagree (found 22 and 27 October 2026)
 
