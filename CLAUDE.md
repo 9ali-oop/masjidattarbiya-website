@@ -28,7 +28,7 @@ below. Never invent a value that is not on this list.
 | Instagram | https://www.instagram.com/masjid.attarbiya/ |
 | YouTube | https://www.youtube.com/@MasjidAttarbiyaBirmingham |
 | Madrasah timetable | Five groups, six days a week, no classes on Friday. Group 1 Saturday 10:00 to 13:00 and Monday and Wednesday 17:00 to 19:00; Group 2 Sunday 10:00 to 13:00 and Tuesday and Thursday 17:00 to 19:00; Group 3 Saturday and Sunday 14:00 to 17:00; Group 4 (older boys and men) Monday and Wednesday 19:00 to 21:00; Group 5 (women) Sunday 14:00 to 18:00. Children learn the Qaidah, then the Qur'an, and tarbiyah. Confirmed by Malim Husain, the madrasah's management, 9 October 2026 |
-| Weekly class | Riyadh al-Salihin with Sheikh Abdullahi Harshi, every Saturday and Sunday between Maghrib and Isha, brothers only (confirmed by Ali, 10 October 2026) |
+| Weekly class | Riyadh al-Salihin with Sheikh Abdullahi Harshi, every Saturday and Sunday between Maghrib and Isha, **taught in Somali only, for brothers and sisters** (Ali, 2 December 2026; until then the site said brothers only, as confirmed on 10 October 2026) |
 | Sisters | A sisters' prayer area with its own entrance: facing the masjid, sisters' entrance on the left, brothers' on the right (confirmed 7 October 2026) |
 | Jumu'ah | One Jumu'ah each Friday; khutbah usually in Arabic and English, sometimes English only (confirmed 7 October 2026) |
 | Opening | Open for Fajr and closed shortly after it; open again from Dhuhr until shortly after Isha. No fixed clock hours: they move with the prayer times (confirmed by Ali, 21 October 2026) |
@@ -993,6 +993,12 @@ for Our Story. Portraits of trustees and teachers only with each person's agreem
 the masjid's own account into `staging/`, with images. Do not go back to scraping. The account
 has 24 posts; the 3 the API does not return are the collaborations posted under Al Kissaii, which
 would need their own token.
+
+**Seerah Nights.** A new weekly class, "Seerah Nights: the life of the Prophet Muhammad" with Ustadh
+Anas Tayib, every Tuesday after Isha from Tuesday 8 December 2026, in English, brothers and sisters
+welcome (the masjid's poster, 2 December 2026). Held back at Ali's request until Anas has approved
+the poster: add it under "Every week" on the events page, with the poster, only once Ali gives the
+go-ahead. His title (Ustadh or Shaykh) was still being checked.
 
 **Madrasah details.** `madrasah.html` has the real groups and times since 9 October 2026. It is
 still waiting on the age split of the children's groups, term dates, places and fees for
