@@ -1,0 +1,7 @@
+{
+  "note": "Seerah Nights (seerah.html, masjidattarbiya.org/seerah). Written by hand; see CLAUDE.md, 'Seerah Nights'. The class is every Tuesday after Isha: the page works out the next Tuesday and takes that night's Isha jama'at from assets/prayer-times.json, so no time is typed here. 'off' lists Tuesdays with no class (date, and an optional short note). 'sessions' lists what was shared from a class: date, and any of title, summary, recording (a YouTube link) and notes (a PDF in assets/seerah/). YouTube videos with 'Seerah' in the title, published from the start date, are listed on the page without being added here. No phone numbers, emails or bank details in any text.",
+  "start": "2026-12-08",
+  "weekday": "Tuesday",
+  "off": [],
+  "sessions": []
+}

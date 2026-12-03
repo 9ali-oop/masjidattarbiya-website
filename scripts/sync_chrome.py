@@ -25,9 +25,10 @@ import sys
 
 MASJID_PAGES = ["index.html", "about.html", "visit.html", "prayer-times.html", "events.html", "history.html",
                 "madrasah.html", "portal.html", "donate.html", "contact.html", "privacy.html",
-                "safeguarding.html"]
-# Pages whose nav highlight is another page's item: the portal sits under "Madrasah".
-ACTIVE_AS = {"portal.html": "madrasah", "visit.html": "about"}
+                "safeguarding.html", "seerah.html"]
+# Pages whose nav highlight is another page's item: the portal sits under "Madrasah",
+# Seerah Nights under "Events".
+ACTIVE_AS = {"portal.html": "madrasah", "visit.html": "about", "seerah.html": "events"}
 PAGES = MASJID_PAGES
 # A prefix, in case a page ever carries extra classes on its header.
 HEADER_START, HEADER_END = '<header class="site-header', "</header>"

@@ -1,4 +1,4 @@
-"""Validate assets/events.json and assets/youtube.json before they reach the site.
+"""Validate assets/events.json, assets/youtube.json and assets/seerah.json before they reach the site.
 
 The events file is the one part of this site where a person types free text that
 gets published, so it is the one most likely to carry a mistake. These checks are
@@ -23,6 +23,7 @@ from datetime import date
 
 EVENTS = "assets/events.json"
 VIDEOS = "assets/youtube.json"
+SEERAH = "assets/seerah.json"
 
 REQUIRED = ("id", "title", "kind", "start", "summary", "evidence")
 TEXT_FIELDS = ("title", "summary", "time", "credit", "kind")
@@ -154,8 +155,88 @@ def check_videos():
                             "these contain the charity's bank details and must not be published")
 
 
+
+def iso_day(value):
+    try:
+        return date.fromisoformat(str(value))
+    except ValueError:
+        return None
+
+
+def check_seerah():
+    """Seerah Nights (seerah.html): the class's page works out the next class from
+    'start', 'weekday' and 'off', and lists what 'sessions' shares. A wrong date
+    here would send people to the masjid on the wrong night."""
+    try:
+        data = json.load(open(SEERAH, encoding="utf-8"))
+    except OSError:
+        problems.append(f"{SEERAH}: missing - seerah.html reads it")
+        return
+    except ValueError as e:
+        problems.append(f"{SEERAH}: cannot be read - {e}")
+        return
+
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    weekday = data.get("weekday")
+    if weekday not in days:
+        problems.append(f"{SEERAH}: weekday {weekday!r} is not a day of the week")
+        return
+    start = iso_day(data.get("start"))
+    if not start:
+        problems.append(f"{SEERAH}: start {data.get('start')!r} is not a YYYY-MM-DD date")
+        return
+    if days[start.weekday()] != weekday:
+        problems.append(f"{SEERAH}: start {start} is a {days[start.weekday()]}, not a {weekday}")
+    end = data.get("end")
+    if end is not None and (not iso_day(end) or iso_day(end) < start):
+        problems.append(f"{SEERAH}: end {end!r} is not a date on or after the start")
+
+    def text_ok(where, field, value):
+        for pattern, why in BANNED:
+            if pattern.search(str(value)):
+                problems.append(f"{SEERAH}: {where} '{field}' contains {why}")
+
+    seen = set()
+    for o in data.get("off") or []:
+        d = iso_day(o.get("date"))
+        if not d:
+            problems.append(f"{SEERAH}: a week off has no YYYY-MM-DD date: {o}")
+            continue
+        if days[d.weekday()] != weekday or d < start:
+            problems.append(f"{SEERAH}: week off {d} is not a {weekday} of the series")
+        if d in seen:
+            problems.append(f"{SEERAH}: week off {d} is listed twice")
+        seen.add(d)
+        if o.get("note"):
+            text_ok(f"week off {d}", "note", o["note"])
+
+    for x in data.get("sessions") or []:
+        d = iso_day(x.get("date"))
+        where = f"session {x.get('date')}"
+        if not d:
+            problems.append(f"{SEERAH}: {where} has no YYYY-MM-DD date")
+            continue
+        if d < start or d > date.today():
+            problems.append(f"{SEERAH}: {where} is before the start or still to come - list a class once it has happened")
+        if not any(x.get(k) for k in ("title", "summary", "recording", "notes")):
+            problems.append(f"{SEERAH}: {where} shares nothing: give it a title, summary, recording or notes")
+        for field in ("title", "summary"):
+            if x.get(field):
+                text_ok(where, field, x[field])
+        rec = x.get("recording")
+        if rec and not re.match(r"https://(www\.)?(youtube\.com|youtu\.be)/", rec):
+            problems.append(f"{SEERAH}: {where} recording is not a YouTube link: {rec}")
+        notes = x.get("notes")
+        if notes:
+            if not str(notes).startswith("assets/seerah/"):
+                problems.append(f"{SEERAH}: {where} notes must be a file in assets/seerah/, not {notes}")
+            elif not os.path.isfile(notes):
+                problems.append(f"{SEERAH}: {where} notes file {notes} does not exist")
+
+
 check_events()
 check_videos()
+check_seerah()
 
 for p in problems:
     print("FAIL: " + p)

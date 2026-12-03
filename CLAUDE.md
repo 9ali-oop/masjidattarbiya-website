@@ -28,6 +28,7 @@ below. Never invent a value that is not on this list.
 | Instagram | https://www.instagram.com/masjid.attarbiya/ |
 | YouTube | https://www.youtube.com/@MasjidAttarbiyaBirmingham |
 | Madrasah timetable | Five groups, six days a week, no classes on Friday. Group 1 Saturday 10:00 to 13:00 and Monday and Wednesday 17:00 to 19:00; Group 2 Sunday 10:00 to 13:00 and Tuesday and Thursday 17:00 to 19:00; Group 3 Saturday and Sunday 14:00 to 17:00; Group 4 (older boys and men) Monday and Wednesday 19:00 to 21:00; Group 5 (women) Sunday 14:00 to 18:00. Children learn the Qaidah, then the Qur'an, and tarbiyah. Confirmed by Malim Husain, the madrasah's management, 9 October 2026 |
+| Seerah Nights | A weekly class on the life of the Prophet Muhammad ﷺ with **Ustadh Anas Tayib**, every **Tuesday after Isha**, from **Tuesday 8 December 2026**, **in English**, brothers and sisters welcome. From the masjid's final poster, published with Ali's go-ahead on 3 December 2026. Its page is **masjidattarbiya.org/seerah**, which is printed as a QR code on the poster: see "Seerah Nights" under Events. Never name the book the class is studying |
 | Weekly class | Riyadh al-Salihin with Sheikh Abdullahi Harshi, every Saturday and Sunday between Maghrib and Isha, **taught in Somali only, for brothers and sisters** (Ali, 2 December 2026; until then the site said brothers only, as confirmed on 10 October 2026) |
 | Sisters | A sisters' prayer area with its own entrance: facing the masjid, sisters' entrance on the left, brothers' on the right (confirmed 7 October 2026) |
 | Jumu'ah | One Jumu'ah each Friday; khutbah usually in Arabic and English, sometimes English only (confirmed 7 October 2026) |
@@ -191,7 +192,7 @@ python scripts/sync_chrome.py --check   # header/footer identical across pages
 python scripts/check_links.py           # no broken links or root-relative paths, balanced tags, one h1
 python scripts/check_facts.py           # contact details consistent, no hardcoded prayer times (safeguarding numbers allowed on that page)
 python scripts/check_data.py            # prayer times data valid, in order, and still current
-python scripts/check_events.py          # events evidenced, posters local, no contact details in copy
+python scripts/check_events.py          # events evidenced, posters local, no contact details in copy; seerah.json's dates
 python scripts/check_madrasah.py        # madrasah data well formed; lists what is still a placeholder
 python scripts/check_notices.py         # notices well formed, dated, and free of contact or bank details
 ```
@@ -360,7 +361,8 @@ would contact a third party), never use a poster that shows a phone number or ba
 to photographs of people. `check_events.py` enforces the location and the alt text.
 
 **Regular classes live in the markup of `events.html`, under "Every week", not in `events.json`,**
-which is for dated events. The first is Riyadh al-Salihin (facts table). Its book cover,
+which is for dated events. Seerah Nights comes first (newest; it has its own page, below), then
+Riyadh al-Salihin (facts table); a hairline separates them. Its book cover,
 `assets/riyadh-al-salihin.jpg`, is a Wikimedia Commons photograph of the Dar Ibn Kathir edition
 by the Commons user أبو آسر, licensed CC BY-SA 4.0, stored here at its native 490px rather than
 hotlinked (the site loads nothing from third parties). The licence requires a credit. Since
@@ -370,6 +372,64 @@ notice ends with a "Credits" line naming the photographer and the licence. Keep 
 the picture: never the credit alone. Wikimedia rate-limited
 this session's downloads (HTTP 429); the file came through the images.weserv.nl proxy. The homepage's "What's on" and the
 prayer times aside carry a one-line mention that links to `events#weekly`.
+
+### Seerah Nights (/seerah)
+
+Built on 3 December 2026, when Ali gave the go-ahead with the final poster. **`seerah.html` is
+the class's own page, at masjidattarbiya.org/seerah, the address printed as a QR code on the
+poster: never rename, move or redirect it.** It is the place people go after a class to keep
+up: the next class, what the class is and where, a WhatsApp share button and a "Copy the link"
+button (the phone's own share sheet where there is one), the poster (it opens full size in the
+viewer), and "Catch up", which lists anything shared from past classes, newest first. Ali asked
+for notes and recordings to be possible without being promised, so the page says only that
+anything shared is listed there; until something is, it says when the first class is, or that
+nothing has been shared yet. **Do not name the book the class is studying.**
+
+- **No time is typed anywhere.** The class follows Isha, so the "Next class" card (on the page
+  and in the homepage's feature) works out the next Tuesday and shows that evening's Isha
+  jama'at from `assets/prayer-times.json`, which comes from the masjid's printed sheet: change
+  the sheet and the class's time follows. "Tonight" holds until 75 minutes after Isha's jama'at
+  (`LATE` in `js/main.js`), then the card moves to the next week. With no time for that day yet
+  it says the time goes up on the prayer times page the week before.
+- **`assets/seerah.json`** holds `start` (2026-12-08), `weekday`, an optional `end` (once the
+  series finishes, the card says so), `off` (Tuesdays with no class: `date` and an optional
+  short `note`; the card skips them and says so up to a month ahead) and `sessions` (what was
+  shared from a class once it has happened: `date`, and any of `title`, `summary`, `recording`,
+  a YouTube link, and `notes`, a PDF in `assets/seerah/`). **A YouTube video with "Seerah" in its
+  title, published from the start date, is listed by itself**, with its thumbnail, as "Posted"
+  on the day it went up; give it a session entry (same `recording` link) to show it under the
+  class's date with a title. `check_events.py` fails on a date that is not a Tuesday of the
+  series, a session in the future or sharing nothing, a recording that is not YouTube, a
+  missing notes file, and phone numbers, emails or bank details in any text.
+- **The address works however it is typed.** GitHub Pages serves `seerah.html` at `/seerah`
+  only; `/seerah/`, `/Seerah` and `/SEERAH/` reach `404.html`, whose first script retries the
+  address without the slash at the end and in lower case, then gives up (see "Addresses are
+  clean"). Checked live on the day.
+- **The poster** is in `assets/events/`: `seerah-nights.jpg` (560px, the thumbnails),
+  `seerah-nights-large.jpg` (1200px, the page and the viewer) and `seerah-nights-og.jpg`
+  (1200x630, the poster on a blurred copy of itself, for the link preview WhatsApp shows). It
+  shows no phone number or bank details. Its alt text gives no clock time, on purpose: the time
+  on the poster (6:30pm) moves with Isha, and `check_facts.py` blocks a prayer time in copy.
+- **Where it is announced:** the homepage's feature (below), "What's on", the events page's
+  "Every week", the prayer times aside, and a "New" label beside Events in the menu.
+
+**New things, and how they go away by themselves.** Anything with `data-until="YYYY-MM-DD"` is
+removed by `js/main.js` after that day (Birmingham time): the "New" label beside Events
+(`.nav-new`, in `partials/header.html`), the one on the events page (`.new-chip`) and the
+homepage's feature (`.feature`), all set to **2027-01-31** for Seerah Nights. The feature sits
+under today's prayer times: the poster, what the class is, and the live next class with a
+"Find out more" button; it is white and still, nothing pops up or moves, as Ali asked ("not an
+announcement... not so distracting"). To feature the next new thing, change its contents and
+date; to keep Seerah Nights featured longer, change the dates. Without script the labels and
+the feature stay, so delete them from the markup once their date has passed.
+
+**How to add the next event.** A one-off, dated event (a conference, a youth night, Eid) is an
+entry in `assets/events.json`, with its poster at `assets/events/<id>.jpg` about 560px wide
+(see "Posters"); the events page and the homepage list it by themselves. A new weekly class is
+an `<article class="weekly-class">` under "Every week" in `events.html` (copy Seerah Nights'),
+plus a line in "What's on" and the prayer times aside, and a row in the facts table. A class
+that needs a page of its own, as Seerah Nights did, starts from a copy of `seerah.html` and
+its section of `js/main.js`; add the page to `sync_chrome.py` and `sitemap.xml`.
 
 **`assets/events.json` is written by hand and reviewed before it is published.** That is
 deliberate and should stay that way. Everything on it carries an `evidence` field saying how we
@@ -994,11 +1054,9 @@ the masjid's own account into `staging/`, with images. Do not go back to scrapin
 has 24 posts; the 3 the API does not return are the collaborations posted under Al Kissaii, which
 would need their own token.
 
-**Seerah Nights.** A new weekly class, "Seerah Nights: the life of the Prophet Muhammad" with Ustadh
-Anas Tayib, every Tuesday after Isha from Tuesday 8 December 2026, in English, brothers and sisters
-welcome (the masjid's poster, 2 December 2026). Held back at Ali's request until Anas has approved
-the poster: add it under "Every week" on the events page, with the poster, only once Ali gives the
-go-ahead. His title (Ustadh or Shaykh) was still being checked.
+**Seerah Nights.** Published on 3 December 2026 (see "Seerah Nights" under Events). Still to
+come, none of it promised on the page: recordings or notes from the classes, if the masjid
+decides to share them, and any Tuesdays off (`assets/seerah.json`).
 
 **Madrasah details.** `madrasah.html` has the real groups and times since 9 October 2026. It is
 still waiting on the age split of the children's groups, term dates, places and fees for
@@ -1081,7 +1139,10 @@ re-checks it, and without it the masjid loses Search Console.
 **Addresses are clean: `/donate`, not `/donate.html`** (since 8 October 2026). GitHub Pages
 serves `donate.html` at both, so every internal link, the canonical tag, `og:url` and the
 sitemap use the clean form, the homepage is `/`, and `check_links.py` fails on any link that
-still ends in `.html`. Never a trailing slash: `/madrasah/` is a 404 on GitHub Pages. Links
+still ends in `.html`. Never a trailing slash: `/madrasah/` is a 404 on GitHub Pages, so
+`404.html` begins with a script that retries a missing address without its trailing slash and
+in lower case (`/seerah/` and `/Seerah` reach `/seerah`, the poster's printed address); an
+address still missing after that shows the 404 page as before. Links
 shared before the change still work, and the old donation repo's forward to `/donate.html`
 is fine as it is. **To preview locally use `python scripts/serve.py`**, which resolves clean
 addresses like the real host; Python's own `http.server` does not, so with it every internal

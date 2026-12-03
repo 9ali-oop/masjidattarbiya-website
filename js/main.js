@@ -25,6 +25,27 @@ function prayerTimes() {
   return prayerTimesAsked || (prayerTimesAsked = getJSON("assets/prayer-times.json"));
 }
 
+/* Today's date and the minutes past midnight in Birmingham, wherever the visitor is. */
+function londonClock() {
+  var p = {};
+  new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false
+  }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+  var h = p.hour === "24" ? 0 : Number(p.hour);
+  return { date: p.year + "-" + p.month + "-" + p.day, minutes: h * 60 + Number(p.minute) };
+}
+
+/* Anything marked data-until="YYYY-MM-DD", such as the "New" label beside Events
+   or the homepage's feature, shows up to and including that day in Birmingham,
+   then goes by itself. */
+(function () {
+  var today = londonClock().date;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-until]"), function (el) {
+    if (today > el.getAttribute("data-until")) el.parentNode.removeChild(el);
+  });
+})();
+
 /* Notices: short, dated announcements kept in assets/notices.json and shown
    on the homepage and the prayer times page while they are current. Each has
    a "from" and "until" date (inclusive, Europe/London), so an Eid prayer time
@@ -846,6 +867,169 @@ document.addEventListener("DOMContentLoaded", function () {
         if (videoEl) videoEl.innerHTML = msg;
         if (homeTalks) homeTalks.innerHTML = msg;
       });
+  }
+})();
+
+/* ---------------------------------------------------------------------------
+   Seerah Nights (seerah.html, masjidattarbiya.org/seerah): the next class, and
+   anything shared from past ones.
+
+   assets/seerah.json gives the start date, the weekday, the weeks off and what
+   was shared from each class. No time is typed anywhere: the class follows
+   Isha, so the time shown is that evening's Isha jama'at from the week's
+   prayer times, which come from the masjid's printed sheet. Recordings on the
+   masjid's YouTube channel with "Seerah" in the title, published from the
+   start date, are listed without anyone adding them.
+   --------------------------------------------------------------------------- */
+(function () {
+  // The class's own page, and the homepage's feature, which shows the next class too.
+  var nextEls = ["seerah-next", "feature-next"].map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+  var listEl = document.getElementById("seerah-sessions");
+  var shareBtn = document.getElementById("seerah-share");
+  if (!nextEls.length && !listEl && !shareBtn) return;
+
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  // How long after Isha's jama'at a Tuesday still counts as "tonight": once the
+  // class has had time to finish, the page looks to the next week.
+  var LATE = 75;
+  var URL = "https://masjidattarbiya.org/seerah";
+
+  function asUTC(iso) { var p = iso.split("-"); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2])); }
+  function addDays(iso, n) { var d = asUTC(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function longDate(iso, withYear) {
+    var d = asUTC(iso);
+    return DAYS[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] +
+      (withYear ? " " + d.getUTCFullYear() : "");
+  }
+  function toMinutes(hm) { var p = hm.split(":"); return p[0] * 60 + Number(p[1]); }
+
+  function ishaOn(prayers, iso) {
+    var days = (prayers && prayers.days) || [];
+    for (var i = 0; i < days.length; i++) {
+      if (days[i].date !== iso) continue;
+      return (days[i].iqamah && days[i].iqamah.isha) || (days[i].times && days[i].times.isha) || null;
+    }
+    return null;
+  }
+
+  function renderNext(nextEl, s, prayers) {
+    var now = londonClock();
+    var weekday = DAYS.indexOf(s.weekday);
+    var off = {};
+    (s.off || []).forEach(function (o) { off[o.date] = o; });
+
+    var d = now.date < s.start ? s.start : now.date;
+    while (asUTC(d).getUTCDay() !== weekday) d = addDays(d, 1);
+    if (d === now.date) {
+      var tonight = ishaOn(prayers, d);
+      if (now.minutes >= (tonight ? toMinutes(tonight) + LATE : 22 * 60)) d = addDays(d, 7);
+    }
+    for (var guard = 0; off[d] && guard < 52; guard++) d = addDays(d, 7);
+
+    if (s.end && d > s.end) {
+      nextEl.innerHTML = '<p class="next-class-label">Seerah Nights</p>' +
+        '<p class="next-class-day">The series has finished</p>' +
+        '<p class="next-class-time">Anything shared from it is under <a href="seerah#catch-up">Catch up</a>.</p>';
+      return;
+    }
+
+    var thisYear = now.date.slice(0, 4);
+    var when = d === now.date ? "Tonight, " : d === addDays(now.date, 1) ? "Tomorrow, " : "";
+    var isha = ishaOn(prayers, d);
+    // Weeks off from today until a month after the next class.
+    var gaps = (s.off || []).filter(function (o) { return o.date >= now.date && o.date <= addDays(d, 28); })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+
+    nextEl.innerHTML =
+      '<p class="next-class-label">' + (d === s.start ? "First class" : "Next class") + "</p>" +
+      '<p class="next-class-day">' + when + esc(longDate(d, d.slice(0, 4) !== thisYear)) + "</p>" +
+      '<p class="next-class-time">' + (isha
+        ? "After Isha, which is prayed at <b>" + esc(isha) + "</b>."
+        : 'After Isha. That evening&rsquo;s time goes up on the <a href="prayer-times">prayer times page</a> the week before.') +
+      "</p>" +
+      gaps.map(function (o) {
+        return '<p class="next-class-off">No class on ' + esc(longDate(o.date, o.date.slice(0, 4) !== thisYear)) +
+          (o.note ? ": " + esc(o.note) : ".") + "</p>";
+      }).join("");
+  }
+
+  function renderSessions(s, videos) {
+    var now = londonClock();
+    var byUrl = {}, used = {};
+    videos.forEach(function (v) { byUrl[v.url] = v; });
+    var items = (s.sessions || []).map(function (x) {
+      var v = x.recording && byUrl[x.recording];
+      if (v) used[v.url] = true;
+      return { date: x.date, title: x.title, summary: x.summary, recording: x.recording, notes: x.notes, thumb: v && v.thumb };
+    });
+    videos.forEach(function (v) {
+      if (used[v.url] || !/seerah/i.test(v.title) || v.published < s.start) return;
+      items.push({ date: v.published, posted: true, title: v.title, recording: v.url, thumb: v.thumb });
+    });
+    items.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+
+    if (!items.length) {
+      listEl.innerHTML = '<p class="sessions-empty">' + (now.date < s.start
+        ? "The first class is on " + esc(longDate(s.start, true)) + "."
+        : "Nothing from the classes has been shared here yet.") + "</p>";
+      return;
+    }
+    listEl.innerHTML = '<ol class="session-list">' + items.map(function (x) {
+      var links = [];
+      if (x.recording) links.push('<a href="' + esc(x.recording) + '" target="_blank" rel="noopener">Watch the recording</a>');
+      if (x.notes) links.push('<a href="' + esc(x.notes) + '">Read the notes</a>');
+      return '<li class="session' + (x.thumb ? " session--thumb" : "") + '">' +
+        (x.thumb
+          ? '<a class="session-thumb" href="' + esc(x.recording) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' +
+            '<img src="' + esc(x.thumb) + '" alt="" loading="lazy" width="480" height="270" /></a>'
+          : "") +
+        '<div class="session-body">' +
+          '<p class="session-date">' + (x.posted ? "Posted " : "") + esc(longDate(x.date, true)) + "</p>" +
+          "<h3>" + esc(x.title || "Seerah Nights") + "</h3>" +
+          (x.summary ? "<p>" + esc(x.summary) + "</p>" : "") +
+          (links.length ? '<p class="links-row">' + links.join("") + "</p>" : "") +
+        "</div></li>";
+    }).join("") + "</ol>";
+  }
+
+  var asked = getJSON("assets/seerah.json");
+  if (nextEls.length) {
+    // Without the file the card keeps its own words: every Tuesday, after Isha.
+    Promise.all([asked, prayerTimes().catch(function () { return null; })])
+      .then(function (r) { nextEls.forEach(function (el) { renderNext(el, r[0], r[1]); }); })
+      .catch(function () {});
+  }
+  if (listEl) {
+    Promise.all([asked, getJSON("assets/youtube.json").then(function (d) { return (d && d.videos) || []; }, function () { return []; })])
+      .then(function (r) { renderSessions(r[0], r[1]); })
+      .catch(function () {
+        listEl.innerHTML = '<p class="sessions-empty">This list could not be loaded. Please try again, or see the masjid&rsquo;s ' +
+          '<a href="https://www.youtube.com/@MasjidAttarbiyaBirmingham" target="_blank" rel="noopener">YouTube channel</a>.</p>';
+      });
+  }
+
+  // Share: the phone's own share sheet where there is one, else copy the link.
+  if (shareBtn) {
+    var native = typeof navigator.share === "function";
+    if (native || (navigator.clipboard && navigator.clipboard.writeText)) {
+      shareBtn.textContent = native ? "Share" : "Copy the link";
+      shareBtn.hidden = false;
+      shareBtn.addEventListener("click", function () {
+        if (native) {
+          navigator.share({
+            title: "Seerah Nights at Attarbiya Masjid",
+            text: "Seerah Nights: the life of the Prophet Muhammad ﷺ, every Tuesday after Isha at Attarbiya Masjid, in English.",
+            url: URL
+          }).catch(function () {});
+          return;
+        }
+        navigator.clipboard.writeText(URL).then(function () {
+          shareBtn.textContent = "Link copied";
+          setTimeout(function () { shareBtn.textContent = "Copy the link"; }, 2500);
+        }, function () {});
+      });
+    }
   }
 })();
 
