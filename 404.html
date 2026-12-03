@@ -6,12 +6,22 @@
 <title>Page not found | Attarbiya Masjid</title>
 <meta name="description" content="That page could not be found. Return to the Attarbiya Masjid homepage for prayer times, the madrasah, donations and contact details." />
 <meta name="robots" content="noindex" />
+<script>
+/* GitHub Pages serves seerah.html at /seerah only: /seerah/ and /Seerah land
+   here. Before saying a page is missing, try its address without the slash at
+   the end and in lower case, so a printed link such as masjidattarbiya.org/seerah
+   works however it is typed. A page that is still missing stops here. */
+(function () {
+  var p = location.pathname, q = p.replace(/\/+$/, "").toLowerCase();
+  if (q && q !== p) location.replace(q + location.search + location.hash);
+})();
+</script>
 <meta name="theme-color" content="#17808a" />
 <link rel="icon" type="image/png" href="/assets/favicon.png" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 <link rel="stylesheet" href="/css/fonts.css" />
-<link rel="stylesheet" href="/css/style.css?v=20261109" />
-<script src="/js/gate.js?v=20261109"></script>
+<link rel="stylesheet" href="/css/style.css?v=20261203" />
+<script src="/js/gate.js?v=20261203"></script>
 </head>
 <body>
 
