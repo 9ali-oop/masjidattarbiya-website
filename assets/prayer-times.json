@@ -1,50 +1,7 @@
 {
  "source": "The masjid's printed monthly timetable (scripts/timetable); Masjidbox only where no month is typed",
- "fetched": "2026-12-01T20:57:42Z",
+ "fetched": "2026-12-03T00:33:22Z",
  "days": [
-  {
-   "date": "2026-11-30",
-   "hijri": "الاثنين 20 جمادى الآخرة 1448",
-   "times": {
-    "fajr": "06:13",
-    "sunrise": "07:54",
-    "dhuhr": "12:01",
-    "asr": "13:41",
-    "maghrib": "15:59",
-    "isha": "17:34"
-   },
-   "iqamah": {
-    "fajr": "06:40",
-    "dhuhr": "12:45",
-    "asr": "14:15",
-    "maghrib": "15:59",
-    "isha": "18:30"
-   },
-   "was": {
-    "fajr": "06:30"
-   },
-   "from": "sheet"
-  },
-  {
-   "date": "2026-12-01",
-   "hijri": "الثلاثاء 21 جمادى الآخرة 1448",
-   "times": {
-    "fajr": "06:15",
-    "sunrise": "07:56",
-    "dhuhr": "12:02",
-    "asr": "13:41",
-    "maghrib": "15:58",
-    "isha": "17:34"
-   },
-   "iqamah": {
-    "fajr": "06:40",
-    "dhuhr": "12:45",
-    "asr": "14:15",
-    "maghrib": "15:58",
-    "isha": "18:30"
-   },
-   "from": "sheet"
-  },
   {
    "date": "2026-12-02",
    "hijri": "الأربعاء 22 جمادى الآخرة 1448",
@@ -185,6 +142,46 @@
     "dhuhr": "12:45",
     "asr": "14:15",
     "maghrib": "15:55",
+    "isha": "18:30"
+   },
+   "from": "sheet"
+  },
+  {
+   "date": "2026-12-09",
+   "hijri": "الأربعاء 29 جمادى الآخرة 1448",
+   "times": {
+    "fajr": "06:25",
+    "sunrise": "08:06",
+    "dhuhr": "12:05",
+    "asr": "13:39",
+    "maghrib": "15:54",
+    "isha": "17:38"
+   },
+   "iqamah": {
+    "fajr": "06:50",
+    "dhuhr": "12:45",
+    "asr": "14:15",
+    "maghrib": "15:54",
+    "isha": "18:30"
+   },
+   "from": "sheet"
+  },
+  {
+   "date": "2026-12-10",
+   "hijri": "الخميس 1 رجب 1448",
+   "times": {
+    "fajr": "06:26",
+    "sunrise": "08:07",
+    "dhuhr": "12:05",
+    "asr": "13:39",
+    "maghrib": "15:54",
+    "isha": "17:38"
+   },
+   "iqamah": {
+    "fajr": "06:50",
+    "dhuhr": "12:45",
+    "asr": "14:15",
+    "maghrib": "15:54",
     "isha": "18:30"
    },
    "from": "sheet"
