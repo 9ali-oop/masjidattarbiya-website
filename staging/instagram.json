@@ -1,8 +1,17 @@
 {
  "account": "masjid.attarbiya",
- "updated": "2026-12-06T13:14:52Z",
+ "updated": "2026-12-07T15:01:43Z",
  "note": "Staging only. Not served: _config.yml excludes staging/. Move an entry into assets/events.json by hand, with a real event date, to publish it.",
  "posts": [
+  {
+   "id": "18162855091445203",
+   "posted": "2026-12-06",
+   "type": "IMAGE",
+   "permalink": "https://www.instagram.com/p/DgnwdTxOV3e/",
+   "caption": "How well do you really know the life of the Prophet Muhammad ﷺ? 🌙\n\nHis patience, his mercy, his struggles and his victories: the Seerah is the story every Muslim should know. Come learn it with us, one night at a time.\n\n📣 First session: Tuesday 8 December. Don’t miss it!\n\nSeerah Nights with Ustadh Anas Tayib\n\n🗓️ Every Tuesday after Isha (6:30pm)\n📍 Attarbiya Masjid, Revesby Walk, Nechells\n\nIn English · Brothers & sisters welcome​​​​​​​​​​​​​​​​\n\n#masjidattarbiyah #seekingknowledge #islamiclectures #seerah #islamicremindersdaily",
+   "image": "staging/instagram/18162855091445203.jpg",
+   "promoted": false
+  },
   {
    "id": "17858523396576674",
    "posted": "2026-03-25",
