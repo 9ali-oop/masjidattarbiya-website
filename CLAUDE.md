@@ -29,7 +29,10 @@ below. Never invent a value that is not on this list.
 | YouTube | https://www.youtube.com/@MasjidAttarbiyaBirmingham |
 | Madrasah timetable | Five groups, six days a week, no classes on Friday. Group 1 Saturday 10:00 to 13:00 and Monday and Wednesday 17:00 to 19:00; Group 2 Sunday 10:00 to 13:00 and Tuesday and Thursday 17:00 to 19:00; Group 3 Saturday and Sunday 14:00 to 17:00; Group 4 (older boys and men) Monday and Wednesday 19:00 to 21:00; Group 5 (women) Sunday 14:00 to 18:00. Children learn the Qaidah, then the Qur'an, and tarbiyah. Confirmed by Malim Husain, the madrasah's management, 9 October 2026 |
 | Seerah Nights | A weekly class on the life of the Prophet Muhammad ﷺ with **Ustadh Anas Tayib**, every **Tuesday after Isha**, from **Tuesday 8 December 2026**, **in English**, brothers and sisters welcome. From the masjid's final poster, published with Ali's go-ahead on 3 December 2026. Its page is **masjidattarbiya.org/seerah**, which is printed as a QR code on the poster: see "Seerah Nights" under Events. Never name the book the class is studying |
-| Weekly class | Riyadh al-Salihin with Sheikh Abdullahi Harshi, every Saturday and Sunday between Maghrib and Isha, **taught in Somali only, for brothers and sisters** (Ali, 2 December 2026; until then the site said brothers only, as confirmed on 10 October 2026) |
+| Weekly class | Riyadh al-Salihin with **Macalin Abdullahi Hashi** (that spelling, corrected on 8 December 2026), every Saturday and Sunday after Maghrib, **taught in Somali only, for brothers and sisters** (Ali, 2 December 2026; until then the site said brothers only, as confirmed on 10 October 2026). **On Saturdays it ends at 17:30**, when the sisters' Aqeedah class starts; on Sundays it runs until Isha (Ali's brief, 8 December 2026; on the website only, not on any poster) |
+| Aqeedah class | **Sisters only.** al-Aqidah al-Wasitiyyah (العقيدة الواسطية) of Shaykh al-Islam Ibn Taymiyyah, with Macalin Abdullahi Hashi, **every Saturday at 17:30**. Page: masjidattarbiya.org/aqeedah (on a poster's QR code). Start date not yet confirmed (Ali's brief, 8 December 2026) |
+| The Names of Allah | **Sisters only.** The beautiful names of Allah (الأسماء الحسنى), their meanings and how to live by them, with **Ustadha Fardowsa**, **every Thursday from 19:30**, no end time. Page: masjidattarbiya.org/names (on a poster's QR code). Start date not yet confirmed (Ali's brief, 8 December 2026) |
+| Sisters' WhatsApp group | **masjidattarbiya.org/sisters** forwards to the group's invite (on the sisters' poster's QR code). The invite link is written only in `sisters.html`: if the group's link is reset, change it there and nowhere else |
 | Sisters | A sisters' prayer area with its own entrance: facing the masjid, sisters' entrance on the left, brothers' on the right (confirmed 7 October 2026) |
 | Jumu'ah | One Jumu'ah each Friday; khutbah usually in Arabic and English, sometimes English only (confirmed 7 October 2026) |
 | Opening | Open for Fajr and closed shortly after it; open again from Dhuhr until shortly after Isha. No fixed clock hours: they move with the prayer times (confirmed by Ali, 21 October 2026) |
@@ -192,7 +195,7 @@ python scripts/sync_chrome.py --check   # header/footer identical across pages
 python scripts/check_links.py           # no broken links or root-relative paths, balanced tags, one h1
 python scripts/check_facts.py           # contact details consistent, no hardcoded prayer times (safeguarding numbers allowed on that page)
 python scripts/check_data.py            # prayer times data valid, in order, and still current
-python scripts/check_events.py          # events evidenced, posters local, no contact details in copy; seerah.json's dates
+python scripts/check_events.py          # events evidenced, posters local, no contact details in copy; the classes' dates and times
 python scripts/check_madrasah.py        # madrasah data well formed; lists what is still a placeholder
 python scripts/check_notices.py         # notices well formed, dated, and free of contact or bank details
 ```
@@ -362,7 +365,9 @@ to photographs of people. `check_events.py` enforces the location and the alt te
 
 **Regular classes live in the markup of `events.html`, under "Every week", not in `events.json`,**
 which is for dated events. Seerah Nights comes first (newest; it has its own page, below), then
-Riyadh al-Salihin (facts table); a hairline separates them. Its book cover,
+Riyadh al-Salihin (facts table); a hairline separates them. Under them, **"For sisters"**
+(`events#sisters`, a cream band) holds the two sisters-only classes, each linking to its page,
+with a "Join the sisters' WhatsApp group" button (`/sisters`). Its book cover,
 `assets/riyadh-al-salihin.jpg`, is a Wikimedia Commons photograph of the Dar Ibn Kathir edition
 by the Commons user أبو آسر, licensed CC BY-SA 4.0, stored here at its native 490px rather than
 hotlinked (the site loads nothing from third parties). The licence requires a credit. Since
@@ -371,7 +376,48 @@ the cover: the cover links to its Commons page with the credit as its title, and
 notice ends with a "Credits" line naming the photographer and the licence. Keep both, or drop
 the picture: never the credit alone. Wikimedia rate-limited
 this session's downloads (HTTP 429); the file came through the images.weserv.nl proxy. The homepage's "What's on" and the
-prayer times aside carry a one-line mention that links to `events#weekly`.
+prayer times aside carry a one-line mention that links to `events#weekly`. Since 8 December 2026
+the homepage's "What's on" is a ruled list of the week's classes in day order (`.week-list`),
+with the sisters' WhatsApp group link beside its heading. **Every class's day and time is written
+in four places**: that list, the events page, the prayer times aside and the class's own page
+(and the facts table), so a change of time means all of them. **The Saturday Riyadh al-Salihin
+cannot keep ending at 17:30 for long**: Maghrib in Birmingham passes 17:30 around the third
+week of February, so it will need a new time before then (ask the masjid).
+
+### Classes with a page of their own (/seerah, /aqeedah, /names)
+
+Seerah Nights came first (below); the sisters' Aqeedah class (`aqeedah.html`) and the Names of
+Allah (`names.html`) followed on 8 December 2026, built the same way, each at the address on its
+poster's QR code: **never rename, move or redirect any of the three.** One script in
+`js/main.js` serves them all. Each class has a file in **`assets/classes/<id>.json`**
+(`seerah`, `aqeedah`, `names`): `title`, `page`, `weekday`, either `"after": "isha"` (Seerah
+Nights: the card shows that evening's Isha jama'at) or a `"time"` of its own (`17:30`; with
+`"open_ended": true` the card says "From 19:30" for a class with no end time), an optional
+`start` and `end`, `off`, `sessions` and, for Seerah Nights, `youtube` (the word that picks
+its recordings off the channel). In the markup, `data-next-class="<id>"` marks a "Next class"
+card, `data-sessions="<id>"` a catch-up list, and `.class-share` a share button.
+**A class without a `start` shows only its day and time** ("Weekly / Every Saturday / At
+17:30"), never a date: on 8 December 2026 nobody had said when the two sisters' classes began.
+Add `start` once the masjid says, and the card shows the date of the next class, "Today" or
+"Tonight" on the day (until 90 minutes after a fixed time), and weeks off.
+
+**The sisters' pages** say "Sisters only", send sisters to the sisters' entrance (facts table),
+and put "Join the sisters' WhatsApp group" first; they have no catch-up list. **Their posters
+are not in yet** (Ali: the final versions are still being picked). Until they are, a **title
+plate** stands where the poster goes (`.title-plate`: the heading band's teal, the Arabic title
+in gold-light under one eight-pointed star, the English title, "For sisters"), on the class's
+page and, small, on the events page. When a poster comes: put it in `assets/events/` as
+`<id>.jpg` (560px) and `<id>-large.jpg` (1200px), and a 1200x630 `<id>-og.jpg` made as Seerah
+Nights' was, replace the plate in both places with the image (copy Seerah Nights' markup), and
+point the page's `og:image` at it (it uses the site's default card until then). Check the
+poster for phone numbers and bank details first.
+
+**`/sisters`** (`sisters.html`) is not a page of the site but a forward to the sisters'
+WhatsApp group invite: a meta refresh, then a script, and a button for anyone whose browser
+stops. It has no header, is `noindex`, is left out of the sitemap and `sync_chrome.py`, and is
+the only file that holds the invite, so every link on the site goes to `sisters`, never to
+WhatsApp directly. Anyone with the link can ask to join, as with any poster: the group's admins
+should keep WhatsApp's "Approve new members" on.
 
 ### Seerah Nights (/seerah)
 
@@ -389,20 +435,22 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   and in the homepage's feature) works out the next Tuesday and shows that evening's Isha
   jama'at from `assets/prayer-times.json`, which comes from the masjid's printed sheet: change
   the sheet and the class's time follows. "Tonight" holds until 75 minutes after Isha's jama'at
-  (`LATE` in `js/main.js`), then the card moves to the next week. With no time for that day yet
+  (`LATE_AFTER_ISHA` in `js/main.js`), then the card moves to the next week. With no time for that day yet
   it says the time goes up on the prayer times page the week before.
-- **`assets/seerah.json`** holds `start` (2026-12-08), `weekday`, an optional `end` (once the
+- **`assets/classes/seerah.json`** (until 8 December 2026 `assets/seerah.json`) holds `start` (2026-12-08), `weekday`, an optional `end` (once the
   series finishes, the card says so), `off` (Tuesdays with no class: `date` and an optional
   short `note`; the card skips them and says so up to a month ahead) and `sessions` (what was
   shared from a class once it has happened: `date`, and any of `title`, `summary`, `recording`,
   a YouTube link, and `notes`, a PDF in `assets/seerah/`). **A YouTube video with "Seerah" in its
-  title, published from the start date, is listed by itself**, with its thumbnail, as "Posted"
+  title (`"youtube": "seerah"`), published from the start date, is listed by itself**, with its thumbnail, as "Posted"
   on the day it went up; give it a session entry (same `recording` link) to show it under the
-  class's date with a title. `check_events.py` fails on a date that is not a Tuesday of the
-  series, a session in the future or sharing nothing, a recording that is not YouTube, a
+  class's date with a title. `check_events.py` fails, for every class file, on a date that is
+  not the class's weekday, a time that is not HH:MM, a class with both or neither of `after` and
+  `time`, a session in the future or sharing nothing, a recording that is not YouTube, a
   missing notes file, and phone numbers, emails or bank details in any text.
 - **The address works however it is typed.** GitHub Pages serves `seerah.html` at `/seerah`
-  only; `/seerah/`, `/Seerah` and `/SEERAH/` reach `404.html`, whose first script retries the
+  only; `/seerah/`, `/Seerah` and `/SEERAH/` (and the same for `/aqeedah`, `/names` and
+  `/sisters`) reach `404.html`, whose first script retries the
   address without the slash at the end and in lower case, then gives up (see "Addresses are
   clean"). Checked live on the day.
 - **The poster** is in `assets/events/`: `seerah-nights.jpg` (560px, the thumbnails),
@@ -426,10 +474,13 @@ the feature stay, so delete them from the markup once their date has passed.
 **How to add the next event.** A one-off, dated event (a conference, a youth night, Eid) is an
 entry in `assets/events.json`, with its poster at `assets/events/<id>.jpg` about 560px wide
 (see "Posters"); the events page and the homepage list it by themselves. A new weekly class is
-an `<article class="weekly-class">` under "Every week" in `events.html` (copy Seerah Nights'),
-plus a line in "What's on" and the prayer times aside, and a row in the facts table. A class
-that needs a page of its own, as Seerah Nights did, starts from a copy of `seerah.html` and
-its section of `js/main.js`; add the page to `sync_chrome.py` and `sitemap.xml`.
+an `<article class="weekly-class">` under "Every week" (or "For sisters") in `events.html`
+(copy one that is there), plus a line in "What's on" and the prayer times aside, and a row in
+the facts table. A class that needs a page of its own starts from a copy of `aqeedah.html`
+(fixed time) or `seerah.html` (after Isha, with catch-up) and a new `assets/classes/<id>.json`;
+the script needs nothing new. Add the page to `sync_chrome.py` (and `ACTIVE_AS`) and to
+`sitemap.xml`. A short address for a poster that points somewhere else, like `/sisters`, is a
+copy of `sisters.html`.
 
 **`assets/events.json` is written by hand and reviewed before it is published.** That is
 deliberate and should stay that way. Everything on it carries an `evidence` field saying how we
@@ -1056,7 +1107,11 @@ would need their own token.
 
 **Seerah Nights.** Published on 3 December 2026 (see "Seerah Nights" under Events). Still to
 come, none of it promised on the page: recordings or notes from the classes, if the masjid
-decides to share them, and any Tuesdays off (`assets/seerah.json`).
+decides to share them, and any Tuesdays off (`assets/classes/seerah.json`).
+
+**The sisters' classes (8 December 2026).** Waiting on: the two posters (title plates stand in
+until then), when each class began or begins (`start`), and a new Saturday end time for Riyadh
+al-Salihin before Maghrib passes 17:30 in February.
 
 **Madrasah details.** `madrasah.html` has the real groups and times since 9 October 2026. It is
 still waiting on the age split of the children's groups, term dates, places and fees for

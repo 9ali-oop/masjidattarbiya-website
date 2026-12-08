@@ -1,0 +1,10 @@
+{
+  "note": "The Names of Allah, for sisters (names.html, masjidattarbiya.org/names). No end time, so the page says 'from'. Written by hand; see CLAUDE.md, 'Classes with a page of their own'. Sisters only. 'start' is left out until the masjid confirms when the class began or begins: until then the page says only the day and the time. Add 'start' (YYYY-MM-DD, a Thursday) and the card shows the date of the next class. 'off' lists Thursdays with no class (date, and an optional short note). No phone numbers, emails or bank details in any text.",
+  "title": "The Names of Allah",
+  "page": "names",
+  "weekday": "Thursday",
+  "time": "19:30",
+  "open_ended": true,
+  "off": [],
+  "sessions": []
+}

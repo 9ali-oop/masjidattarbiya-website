@@ -23,8 +23,8 @@
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="stylesheet" href="css/fonts.css" />
-<link rel="stylesheet" href="css/style.css?v=20261203" />
-<script src="js/gate.js?v=20261203"></script>
+<link rel="stylesheet" href="css/style.css?v=20261208" />
+<script src="js/gate.js?v=20261208"></script>
 </head>
 <body>
 
@@ -73,7 +73,7 @@
 <section class="section">
   <div class="container series">
     <div class="series-body">
-      <div class="next-class" id="seerah-next" aria-live="polite">
+      <div class="next-class" data-next-class="seerah" aria-live="polite">
         <p class="next-class-label">Next class</p>
         <p class="next-class-day">Every Tuesday, after Isha</p>
         <p class="next-class-time">Isha's time is on the <a href="prayer-times">prayer times page</a>.</p>
@@ -102,7 +102,7 @@
       </dl>
       <div class="btn-row share-row">
         <a class="btn btn-teal" href="https://wa.me/?text=Seerah%20Nights%3A%20the%20life%20of%20the%20Prophet%20Muhammad%20%EF%B7%BA%2C%20every%20Tuesday%20after%20Isha%20at%20Attarbiya%20Masjid%2C%20in%20English.%20https%3A%2F%2Fmasjidattarbiya.org%2Fseerah" target="_blank" rel="noopener">Share on WhatsApp</a>
-        <button type="button" class="btn btn-line" id="seerah-share" hidden>Copy the link</button>
+        <button type="button" class="btn btn-line class-share" data-share-url="https://masjidattarbiya.org/seerah" data-share-title="Seerah Nights at Attarbiya Masjid" data-share-text="Seerah Nights: the life of the Prophet Muhammad ﷺ, every Tuesday after Isha at Attarbiya Masjid, in English." hidden>Copy the link</button>
       </div>
     </div>
     <figure class="series-poster">
@@ -120,7 +120,7 @@
       </div>
       <a class="more" href="https://www.youtube.com/@MasjidAttarbiyaBirmingham" target="_blank" rel="noopener">The masjid's YouTube channel</a>
     </div>
-    <div id="seerah-sessions" class="sessions">
+    <div data-sessions="seerah" class="sessions">
       <noscript>
         <p class="sessions-empty">This list needs JavaScript to display. The masjid's recordings are on its
         <a href="https://www.youtube.com/@MasjidAttarbiyaBirmingham" target="_blank" rel="noopener">YouTube channel</a>.</p>
@@ -133,7 +133,7 @@
   <div class="container">
     <div class="prose">
     <h2>Also at the masjid</h2>
-    <p><a href="events#weekly">Riyadh al-Salihin</a>, a hadith class with Sheikh Abdullahi Harshi, every Saturday and Sunday between Maghrib and Isha. It is taught in Somali, for brothers and sisters.</p>
+    <p><a href="events#weekly">Riyadh al-Salihin</a>, a hadith class in Somali with Macalin Abdullahi Hashi, on Saturdays and Sundays after Maghrib, for brothers and sisters. And two classes for sisters only: <a href="aqeedah">Aqeedah</a> on Saturdays and <a href="names">the Names of Allah</a> on Thursdays.</p>
     <p class="links-row"><a href="events">Events and recordings</a><a href="prayer-times">Prayer times</a></p>
     </div>
   </div>
@@ -191,6 +191,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261203"></script>
+<script src="js/main.js?v=20261208"></script>
 </body>
 </html>

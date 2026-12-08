@@ -1,4 +1,4 @@
-"""Validate assets/events.json, assets/youtube.json and assets/seerah.json before they reach the site.
+"""Validate assets/events.json, assets/youtube.json and assets/classes/ before they reach the site.
 
 The events file is the one part of this site where a person types free text that
 gets published, so it is the one most likely to carry a mistake. These checks are
@@ -15,6 +15,7 @@ deliberately blunt:
     python scripts/check_events.py
 """
 
+import glob
 import json
 import os
 import re
@@ -23,7 +24,7 @@ from datetime import date
 
 EVENTS = "assets/events.json"
 VIDEOS = "assets/youtube.json"
-SEERAH = "assets/seerah.json"
+CLASSES = "assets/classes"
 
 REQUIRED = ("id", "title", "kind", "start", "summary", "evidence")
 TEXT_FIELDS = ("title", "summary", "time", "credit", "kind")
@@ -163,80 +164,97 @@ def iso_day(value):
         return None
 
 
-def check_seerah():
-    """Seerah Nights (seerah.html): the class's page works out the next class from
-    'start', 'weekday' and 'off', and lists what 'sessions' shares. A wrong date
-    here would send people to the masjid on the wrong night."""
-    try:
-        data = json.load(open(SEERAH, encoding="utf-8"))
-    except OSError:
-        problems.append(f"{SEERAH}: missing - seerah.html reads it")
-        return
-    except ValueError as e:
-        problems.append(f"{SEERAH}: cannot be read - {e}")
-        return
-
+def check_classes():
+    """Weekly classes with a page of their own (seerah.html, aqeedah.html,
+    names.html), one file each in assets/classes/. The page works out the next
+    class from 'weekday', 'start' and 'off', and shows 'time' or that evening's
+    Isha. A wrong date or time here would send people to the masjid on the wrong
+    night."""
     days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-    weekday = data.get("weekday")
-    if weekday not in days:
-        problems.append(f"{SEERAH}: weekday {weekday!r} is not a day of the week")
-        return
-    start = iso_day(data.get("start"))
-    if not start:
-        problems.append(f"{SEERAH}: start {data.get('start')!r} is not a YYYY-MM-DD date")
-        return
-    if days[start.weekday()] != weekday:
-        problems.append(f"{SEERAH}: start {start} is a {days[start.weekday()]}, not a {weekday}")
-    end = data.get("end")
-    if end is not None and (not iso_day(end) or iso_day(end) < start):
-        problems.append(f"{SEERAH}: end {end!r} is not a date on or after the start")
-
-    def text_ok(where, field, value):
-        for pattern, why in BANNED:
-            if pattern.search(str(value)):
-                problems.append(f"{SEERAH}: {where} '{field}' contains {why}")
-
-    seen = set()
-    for o in data.get("off") or []:
-        d = iso_day(o.get("date"))
-        if not d:
-            problems.append(f"{SEERAH}: a week off has no YYYY-MM-DD date: {o}")
+    files = sorted(glob.glob(os.path.join(CLASSES, "*.json")))
+    if not files:
+        problems.append(f"{CLASSES}: no class files - seerah.html, aqeedah.html and names.html read them")
+    for path in files:
+        cid = os.path.basename(path)[:-5]
+        try:
+            data = json.load(open(path, encoding="utf-8"))
+        except ValueError as e:
+            problems.append(f"{path}: cannot be read - {e}")
             continue
-        if days[d.weekday()] != weekday or d < start:
-            problems.append(f"{SEERAH}: week off {d} is not a {weekday} of the series")
-        if d in seen:
-            problems.append(f"{SEERAH}: week off {d} is listed twice")
-        seen.add(d)
-        if o.get("note"):
-            text_ok(f"week off {d}", "note", o["note"])
 
-    for x in data.get("sessions") or []:
-        d = iso_day(x.get("date"))
-        where = f"session {x.get('date')}"
-        if not d:
-            problems.append(f"{SEERAH}: {where} has no YYYY-MM-DD date")
+        if not os.path.isfile(cid + ".html"):
+            problems.append(f"{path}: there is no {cid}.html for it")
+        if not data.get("title"):
+            problems.append(f"{path}: no title")
+        weekday = data.get("weekday")
+        if weekday not in days:
+            problems.append(f"{path}: weekday {weekday!r} is not a day of the week")
             continue
-        if d < start or d > date.today():
-            problems.append(f"{SEERAH}: {where} is before the start or still to come - list a class once it has happened")
-        if not any(x.get(k) for k in ("title", "summary", "recording", "notes")):
-            problems.append(f"{SEERAH}: {where} shares nothing: give it a title, summary, recording or notes")
-        for field in ("title", "summary"):
-            if x.get(field):
-                text_ok(where, field, x[field])
-        rec = x.get("recording")
-        if rec and not re.match(r"https://(www\.)?(youtube\.com|youtu\.be)/", rec):
-            problems.append(f"{SEERAH}: {where} recording is not a YouTube link: {rec}")
-        notes = x.get("notes")
-        if notes:
-            if not str(notes).startswith("assets/seerah/"):
-                problems.append(f"{SEERAH}: {where} notes must be a file in assets/seerah/, not {notes}")
-            elif not os.path.isfile(notes):
-                problems.append(f"{SEERAH}: {where} notes file {notes} does not exist")
+        # A class follows Isha, or starts at a time of its own: one or the other.
+        if (data.get("after") == "isha") == bool(data.get("time")):
+            problems.append(f"{path}: give either \"after\": \"isha\" or a \"time\", not both or neither")
+        if data.get("after") not in (None, "isha"):
+            problems.append(f"{path}: after {data.get('after')!r} - only \"isha\" is understood")
+        if data.get("time") and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", str(data["time"])):
+            problems.append(f"{path}: time {data.get('time')!r} is not HH:MM, 24-hour")
+
+        start = None
+        if "start" in data:
+            start = iso_day(data["start"])
+            if not start:
+                problems.append(f"{path}: start {data.get('start')!r} is not a YYYY-MM-DD date")
+            elif days[start.weekday()] != weekday:
+                problems.append(f"{path}: start {start} is a {days[start.weekday()]}, not a {weekday}")
+        end = data.get("end")
+        if end is not None and (not iso_day(end) or (start and iso_day(end) < start)):
+            problems.append(f"{path}: end {end!r} is not a date on or after the start")
+
+        def text_ok(where, field, value):
+            for pattern, why in BANNED:
+                if pattern.search(str(value)):
+                    problems.append(f"{path}: {where} '{field}' contains {why}")
+
+        seen = set()
+        for o in data.get("off") or []:
+            d = iso_day(o.get("date"))
+            if not d:
+                problems.append(f"{path}: a week off has no YYYY-MM-DD date: {o}")
+                continue
+            if days[d.weekday()] != weekday or (start and d < start):
+                problems.append(f"{path}: week off {d} is not a {weekday} of the class")
+            if d in seen:
+                problems.append(f"{path}: week off {d} is listed twice")
+            seen.add(d)
+            if o.get("note"):
+                text_ok(f"week off {d}", "note", o["note"])
+
+        for x in data.get("sessions") or []:
+            d = iso_day(x.get("date"))
+            where = f"session {x.get('date')}"
+            if not d:
+                problems.append(f"{path}: {where} has no YYYY-MM-DD date")
+                continue
+            if (start and d < start) or d > date.today():
+                problems.append(f"{path}: {where} is before the start or still to come - list a class once it has happened")
+            if not any(x.get(k) for k in ("title", "summary", "recording", "notes")):
+                problems.append(f"{path}: {where} shares nothing: give it a title, summary, recording or notes")
+            for field in ("title", "summary"):
+                if x.get(field):
+                    text_ok(where, field, x[field])
+            rec = x.get("recording")
+            if rec and not re.match(r"https://(www\.)?(youtube\.com|youtu\.be)/", rec):
+                problems.append(f"{path}: {where} recording is not a YouTube link: {rec}")
+            notes = x.get("notes")
+            if notes:
+                if not str(notes).startswith(f"assets/{cid}/"):
+                    problems.append(f"{path}: {where} notes must be a file in assets/{cid}/, not {notes}")
+                elif not os.path.isfile(notes):
+                    problems.append(f"{path}: {where} notes file {notes} does not exist")
 
 
 check_events()
 check_videos()
-check_seerah()
+check_classes()
 
 for p in problems:
     print("FAIL: " + p)
