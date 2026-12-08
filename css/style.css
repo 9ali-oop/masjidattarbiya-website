@@ -1272,6 +1272,56 @@ strong { color: var(--ink); }
 
 .btn[hidden] { display: none; }
 
+/* The week's classes on the homepage: a ruled list, day and time beside each. */
+.week-list { margin: 0 0 48px; max-width: 900px; }
+.week-list > div { grid-template-columns: 250px minmax(0, 1fr); }
+.week-list dd a { font-weight: 600; }
+@media (max-width: 860px) { .week-list > div { grid-template-columns: 190px minmax(0, 1fr); } }
+@media (max-width: 560px) { .week-list > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* A class's title, set as a plate where its poster will go, until the poster comes:
+   the heading band's teal, the Arabic title in the band's gold, a fine gold frame. */
+.title-plate {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 12%;
+  container-type: inline-size;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(66, 186, 197, 0.5), transparent 45%),
+    linear-gradient(150deg, var(--green-dark) 0%, var(--green-text) 75%);
+  color: var(--white);
+  text-align: center;
+  text-decoration: none;
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(11, 18, 32, 0.2);
+  overflow: hidden;
+}
+.title-plate::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lattice) center / 56px 56px repeat; opacity: 0.08; }
+/* The book cover's link rule (display: block) must not undo the plate's layout. */
+.book-cover .title-plate { display: flex; }
+/* One eight-pointed star over the title, from the lattice's own drawing. */
+.title-plate-ar::before {
+  content: "";
+  display: block;
+  width: 1.4rem;
+  width: 8cqi;
+  aspect-ratio: 1;
+  margin: 0 auto 0.5em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath d='M36 4l9 23 23 9-23 9-9 23-9-23-23-9 23-9z' fill='%23d4ae61'/%3E%3Cpath d='M36 4l9 23 23 9-23 9-9 23-9-23-23-9 23-9z' fill='%23d4ae61' transform='rotate(45 36 36)'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.title-plate::after { content: ""; position: absolute; inset: 6%; border: 1px solid rgba(248, 240, 224, 0.45); border-radius: 2px; pointer-events: none; }
+.title-plate-ar { font: 500 1.6rem/1.35 var(--font-arabic); font-size: 15cqi; color: var(--gold-light); }
+.title-plate-en { font: 400 0.8rem/1.25 var(--font-head); font-size: 7.4cqi; color: var(--white); }
+.title-plate-for { margin-top: 0.6em; font: 700 0.5rem/1.4 var(--font-body); font-size: 3.6cqi; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); opacity: 0.85; }
+.series-poster .title-plate { border-radius: 6px; box-shadow: 0 22px 56px rgba(11, 18, 32, 0.22), 0 2px 6px rgba(11, 18, 32, 0.1); }
+.section--sand .new-chip { background: var(--white); }
+
 /* ---------- Seerah Nights: the homepage's feature, and the class's own page ---------- */
 
 /* The homepage's feature: one new thing, quietly, under today's prayer times.

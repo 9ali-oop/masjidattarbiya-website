@@ -1,0 +1,9 @@
+{
+  "note": "The sisters' Aqeedah class (aqeedah.html, masjidattarbiya.org/aqeedah). Written by hand; see CLAUDE.md, 'Classes with a page of their own'. Sisters only. 'start' is left out until the masjid confirms when the class began or begins: until then the page says only the day and the time. Add 'start' (YYYY-MM-DD, a Saturday) and the card shows the date of the next class. 'off' lists Saturdays with no class (date, and an optional short note). No phone numbers, emails or bank details in any text.",
+  "title": "Aqeedah class",
+  "page": "aqeedah",
+  "weekday": "Saturday",
+  "time": "17:30",
+  "off": [],
+  "sessions": []
+}
