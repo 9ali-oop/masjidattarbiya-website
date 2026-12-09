@@ -1248,6 +1248,8 @@ strong { color: var(--ink); }
 /* A second class under it, set apart by a hairline. */
 .weekly-class + .weekly-class { margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--border); }
 .weekly-body h3 a { color: inherit; text-decoration: none; }
+/* A class's Arabic title, on its own line under the English one. */
+.weekly-body .weekly-ar { margin: -2px 0 8px; font-size: 1.3rem; line-height: 1.5; color: var(--green-dark); }
 .weekly-body h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .poster-cover img { border-radius: 4px; box-shadow: 0 10px 28px rgba(11, 18, 32, 0.22); }
 

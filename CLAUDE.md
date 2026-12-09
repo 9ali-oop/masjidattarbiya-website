@@ -403,14 +403,19 @@ Add `start` once the masjid says, and the card shows the date of the next class,
 
 **The sisters' pages** say "Sisters only", send sisters to the sisters' entrance (facts table),
 and put "Join the sisters' WhatsApp group" first; they have no catch-up list. **Their posters
-are not in yet** (Ali: the final versions are still being picked). Until they are, a **title
-plate** stands where the poster goes (`.title-plate`: the heading band's teal, the Arabic title
-in gold-light under one eight-pointed star, the English title, "For sisters"), on the class's
-page and, small, on the events page. When a poster comes: put it in `assets/events/` as
-`<id>.jpg` (560px) and `<id>-large.jpg` (1200px), and a 1200x630 `<id>-og.jpg` made as Seerah
-Nights' was, replace the plate in both places with the image (copy Seerah Nights' markup), and
-point the page's `og:image` at it (it uses the site's default card until then). Check the
-poster for phone numbers and bank details first.
+went up on 9 December 2026** (Ali's final versions): `assets/events/aqeedah.jpg` and
+`names.jpg` (560px, the events page), `-large.jpg` (1200px, the class's page and the viewer)
+and `-og.jpg` (1200x630, the link preview). Before that a **title plate** stood in for each
+(`.title-plate`: the heading band's teal, the Arabic title in gold-light under one
+eight-pointed star, the English title, "For sisters"); its styles stay for the next class whose
+poster is late. A new poster goes in the same way: the three files, the image in place of the
+plate (copy Seerah Nights' markup), the page's `og:image`, and a look for phone numbers and bank
+details first. **The QR codes on all four posters were decoded on 9 December 2026** and point
+at `https://masjidattarbiya.org/seerah`, `/aqeedah`, `/names` and `/sisters`, all live. The
+sisters' WhatsApp group poster (`sisters-whatsapp.jpg`, `-large.jpg`) is the third entry under
+"For sisters" on the events page, with its own line: "A space for the sisters of our masjid to
+connect, share and stay informed." On the events page each class's Arabic title has a line of
+its own under the English one (`.weekly-ar`), as Ali's brief asked.
 
 **`/sisters`** (`sisters.html`) is not a page of the site but a forward to the sisters'
 WhatsApp group invite: a meta refresh, then a script, and a button for anyone whose browser
@@ -1109,9 +1114,10 @@ would need their own token.
 come, none of it promised on the page: recordings or notes from the classes, if the masjid
 decides to share them, and any Tuesdays off (`assets/classes/seerah.json`).
 
-**The sisters' classes (8 December 2026).** Waiting on: the two posters (title plates stand in
-until then), when each class began or begins (`start`), and a new Saturday end time for Riyadh
-al-Salihin before Maghrib passes 17:30 in February.
+**The sisters' classes (8 December 2026).** Posters up on 9 December. Waiting on: when each
+class began or begins (`start`; the teacher said on 9 December she would come back with the
+dates), and a new Saturday end time for Riyadh al-Salihin before Maghrib passes 17:30 in
+February.
 
 **Madrasah details.** `madrasah.html` has the real groups and times since 9 October 2026. It is
 still waiting on the age split of the children's groups, term dates, places and fees for
