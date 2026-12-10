@@ -30,8 +30,8 @@ below. Never invent a value that is not on this list.
 | Madrasah timetable | Five groups, six days a week, no classes on Friday. Group 1 Saturday 10:00 to 13:00 and Monday and Wednesday 17:00 to 19:00; Group 2 Sunday 10:00 to 13:00 and Tuesday and Thursday 17:00 to 19:00; Group 3 Saturday and Sunday 14:00 to 17:00; Group 4 (older boys and men) Monday and Wednesday 19:00 to 21:00; Group 5 (women) Sunday 14:00 to 18:00. Children learn the Qaidah, then the Qur'an, and tarbiyah. Confirmed by Malim Husain, the madrasah's management, 9 October 2026 |
 | Seerah Nights | A weekly class on the life of the Prophet Muhammad ﷺ with **Ustadh Anas Tayib**, every **Tuesday after Isha**, from **Tuesday 8 December 2026**, **in English**, brothers and sisters welcome. From the masjid's final poster, published with Ali's go-ahead on 3 December 2026. Its page is **masjidattarbiya.org/seerah**, which is printed as a QR code on the poster: see "Seerah Nights" under Events. Never name the book the class is studying |
 | Weekly class | Riyadh al-Salihin with **Macalin Abdullahi Hashi** (that spelling, corrected on 8 December 2026), every Saturday and Sunday after Maghrib, **taught in Somali only, for brothers and sisters** (Ali, 2 December 2026; until then the site said brothers only, as confirmed on 10 October 2026). **On Saturdays it ends at 17:30**, when the sisters' Aqeedah class starts; on Sundays it runs until Isha (Ali's brief, 8 December 2026; on the website only, not on any poster) |
-| Aqeedah class | **Sisters only.** al-Aqidah al-Wasitiyyah (العقيدة الواسطية) of Shaykh al-Islam Ibn Taymiyyah, with Macalin Abdullahi Hashi, **every Saturday at 17:30**. Page: masjidattarbiya.org/aqeedah (on a poster's QR code). Start date not yet confirmed (Ali's brief, 8 December 2026) |
-| The Names of Allah | **Sisters only.** The beautiful names of Allah (الأسماء الحسنى), their meanings and how to live by them, with **Ustadha Fardowsa**, **every Thursday from 19:30**, no end time. Page: masjidattarbiya.org/names (on a poster's QR code). Start date not yet confirmed (Ali's brief, 8 December 2026) |
+| Aqeedah class | **Sisters only.** al-Aqidah al-Wasitiyyah (العقيدة الواسطية) of Shaykh al-Islam Ibn Taymiyyah, with Macalin Abdullahi Hashi, **every Saturday at 17:30**. Page: masjidattarbiya.org/aqeedah (on a poster's QR code). The class began on 1 August 2026 and **finishes this book on Saturday 26 December 2026**; **the next book is al-Aqidah al-Tahawiyyah (العقيدة الطحاوية)**, start date not yet given. It pauses for Ramadan (the teacher's dates, through Ali, 10 December 2026) |
+| The Names of Allah | **Sisters only.** The beautiful names of Allah (الأسماء الحسنى), their meanings and how to live by them, with **Ustadha Fardowsa**, **every Thursday from 19:30**, no end time. Page: masjidattarbiya.org/names (on a poster's QR code). **The current series ends on Thursday 7 January 2027**; the class goes on after it in some form (it pauses for Ramadan), but what follows is not yet known. The teacher gave 26 July 2026 as its start, which was a Sunday; that date is shown nowhere (through Ali, 10 December 2026) |
 | Sisters' WhatsApp group | **masjidattarbiya.org/sisters** forwards to the group's invite (on the sisters' poster's QR code). The invite link is written only in `sisters.html`: if the group's link is reset, change it there and nowhere else |
 | Sisters | A sisters' prayer area with its own entrance: facing the masjid, sisters' entrance on the left, brothers' on the right (confirmed 7 October 2026) |
 | Jumu'ah | One Jumu'ah each Friday; khutbah usually in Arabic and English, sometimes English only (confirmed 7 October 2026) |
@@ -397,9 +397,19 @@ Nights: the card shows that evening's Isha jama'at) or a `"time"` of its own (`1
 its recordings off the channel). In the markup, `data-next-class="<id>"` marks a "Next class"
 card, `data-sessions="<id>"` a catch-up list, and `.class-share` a share button.
 **A class without a `start` shows only its day and time** ("Weekly / Every Saturday / At
-17:30"), never a date: on 8 December 2026 nobody had said when the two sisters' classes began.
-Add `start` once the masjid says, and the card shows the date of the next class, "Today" or
-"Tonight" on the day (until 90 minutes after a fixed time), and weeks off.
+17:30"), never a date. With a `start` the card shows the date of the next class, "Today" or
+"Tonight" on the day (until 90 minutes after a fixed time), and weeks off. A start already past
+is never shown, so it need not fall on the class's day; one still to come must.
+**When a book or a series finishes** (the teacher's dates for the two sisters' classes came on
+10 December 2026): `end` is the last class; `end_note` is the card's line about it, with
+`{date}` where the date goes ("This book finishes on {date}."); and `ended` (`title`, `note`) is
+what the card says once that class is over, **with no date, because nobody has given one**
+("al-Aqidah al-Tahawiyyah is next / The date it starts is still to be confirmed."). When the
+masjid gives the new start: set `start` to it, take `end`, `end_note` and `ended` out, and
+change the book wherever it is named (the class's page: description, lede and "Book"; the events
+page; "What's on"; the facts table; and the poster). **Ramadan:** both sisters' classes pause
+for it and their pages say so; add the weeks to `off` once the masjid gives them (it moves with
+the moon, about 8 February to 9 March 2027).
 
 **The sisters' pages** say "Sisters only", send sisters to the sisters' entrance (facts table),
 and put "Join the sisters' WhatsApp group" first; they have no catch-up list. **Their posters
@@ -1114,10 +1124,14 @@ would need their own token.
 come, none of it promised on the page: recordings or notes from the classes, if the masjid
 decides to share them, and any Tuesdays off (`assets/classes/seerah.json`).
 
-**The sisters' classes (8 December 2026).** Posters up on 9 December. Waiting on: when each
-class began or begins (`start`; the teacher said on 9 December she would come back with the
-dates), and a new Saturday end time for Riyadh al-Salihin before Maghrib passes 17:30 in
-February.
+**The sisters' classes (8 December 2026).** Posters up on 9 December, the teacher's dates on
+10 December. Waiting on, both asked through Ali on 10 December: **the date al-Aqidah
+al-Tahawiyyah starts** (and that it stays Saturdays at 17:30 with the same teacher), and **what
+follows the Names of Allah series after 7 January 2027**. Until then each card says, once its
+last class is over, that the next step is still to be confirmed. **The Aqeedah poster on the
+site names al-Aqidah al-Wasitiyyah**: Ali is holding its print run and having it redone for the
+new book; put the new one up when it comes. Also waiting on the Ramadan weeks off, and a new
+Saturday end time for Riyadh al-Salihin before Maghrib passes 17:30 in February.
 
 **Madrasah details.** `madrasah.html` has the real groups and times since 9 October 2026. It is
 still waiting on the age split of the children's groups, term dates, places and fees for

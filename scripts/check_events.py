@@ -203,16 +203,34 @@ def check_classes():
             start = iso_day(data["start"])
             if not start:
                 problems.append(f"{path}: start {data.get('start')!r} is not a YYYY-MM-DD date")
-            elif days[start.weekday()] != weekday:
+            # A start still to come is shown as the first class, so it must fall on
+            # the class's day. One already past is never shown: the class may have
+            # met on another day back then.
+            elif days[start.weekday()] != weekday and start >= date.today():
                 problems.append(f"{path}: start {start} is a {days[start.weekday()]}, not a {weekday}")
         end = data.get("end")
-        if end is not None and (not iso_day(end) or (start and iso_day(end) < start)):
-            problems.append(f"{path}: end {end!r} is not a date on or after the start")
+        if end is not None:
+            last = iso_day(end)
+            if not last or (start and last < start):
+                problems.append(f"{path}: end {end!r} is not a date on or after the start")
+            elif days[last.weekday()] != weekday:
+                problems.append(f"{path}: end {last} is a {days[last.weekday()]}, not a {weekday}: the card names it as the last class")
+        elif data.get("end_note") or data.get("ended"):
+            problems.append(f"{path}: 'end_note' and 'ended' need an 'end' date")
+        if data.get("end_note") and "{date}" not in data["end_note"]:
+            problems.append(f"{path}: end_note has no {{date}} for the end date to go in")
 
         def text_ok(where, field, value):
             for pattern, why in BANNED:
                 if pattern.search(str(value)):
                     problems.append(f"{path}: {where} '{field}' contains {why}")
+
+        if data.get("end_note"):
+            text_ok("the class", "end_note", data["end_note"])
+        for field, value in (data.get("ended") or {}).items():
+            if field not in ("title", "note"):
+                problems.append(f"{path}: ended.{field} is not understood - use 'title' and 'note'")
+            text_ok("ended", field, value)
 
         seen = set()
         for o in data.get("off") or []:

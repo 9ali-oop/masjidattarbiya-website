@@ -1,10 +1,17 @@
 {
-  "note": "The Names of Allah, for sisters (names.html, masjidattarbiya.org/names). No end time, so the page says 'from'. Written by hand; see CLAUDE.md, 'Classes with a page of their own'. Sisters only. 'start' is left out until the masjid confirms when the class began or begins: until then the page says only the day and the time. Add 'start' (YYYY-MM-DD, a Thursday) and the card shows the date of the next class. 'off' lists Thursdays with no class (date, and an optional short note). No phone numbers, emails or bank details in any text.",
+  "note": "The Names of Allah, for sisters (names.html, masjidattarbiya.org/names). No end time, so the page says 'from'. Written by hand; see CLAUDE.md, 'Classes with a page of their own'. Sisters only. 'start' and 'end' are the teacher's dates (through Ali, 10 December 2026). 'end_note' is the card's line about the end, with {date} where the date goes; 'ended' is what the card says after it (a title and a note), with no date until the masjid gives one. 'off' lists weeks with no class (date, and an optional short note): add the Ramadan weeks once the masjid gives them. No phone numbers, emails or bank details in any text. The teacher gave 26 July 2026 as the start, which was a Sunday; the class is on Thursdays, and the date is not shown anywhere. The current series ends on 7 January 2027 and the class goes on after it in some form (it pauses for Ramadan): what follows is not yet known.",
   "title": "The Names of Allah",
   "page": "names",
   "weekday": "Thursday",
   "time": "19:30",
   "open_ended": true,
+  "start": "2026-07-26",
+  "end": "2027-01-07",
+  "end_note": "The current series runs until {date}.",
+  "ended": {
+    "title": "This series has finished",
+    "note": "What follows it is still to be confirmed."
+  },
   "off": [],
   "sessions": []
 }
