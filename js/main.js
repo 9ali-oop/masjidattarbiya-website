@@ -880,7 +880,9 @@ document.addEventListener("DOMContentLoaded", function () {
    weeks off and what was shared from each class. A class that follows Isha shows
    that evening's Isha jama'at from the week's prayer times, which come from the
    masjid's printed sheet, so no prayer time is typed anywhere. Until a class has
-   a start date its card says only what is known: the day and the time.
+   a start date its card says only what is known: the day and the time. With an
+   "end" the card says when the book or series finishes ("end_note"), and after
+   it what comes next ("ended"), never a date nobody has given.
 
    In the markup: data-next-class="<id>" on a card (the class's page, and the
    homepage's feature), data-sessions="<id>" on the catch-up list, and a
@@ -954,10 +956,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     for (var guard = 0; off[d] && guard < 52; guard++) d = addDays(d, 7);
 
+    // Past the last class: what the file says comes next ("ended"), and no date,
+    // since nobody has given one.
     if (c.end && d > c.end) {
+      var ended = c.ended || {};
       el.innerHTML = '<p class="next-class-label">' + esc(c.title) + "</p>" +
-        '<p class="next-class-day">The series has finished</p>' +
-        (c.page ? '<p class="next-class-time">Anything shared from it is on <a href="' + esc(c.page) + '">its page</a>.</p>' : "");
+        '<p class="next-class-day">' + esc(ended.title || "This series has finished") + "</p>" +
+        (ended.note ? '<p class="next-class-time">' + esc(ended.note) + "</p>" : "");
       return;
     }
 
@@ -974,7 +979,12 @@ document.addEventListener("DOMContentLoaded", function () {
       gaps.map(function (o) {
         return '<p class="next-class-off">No class on ' + esc(longDate(o.date, o.date.slice(0, 4) !== thisYear)) +
           (o.note ? ": " + esc(o.note) : ".") + "</p>";
-      }).join("");
+      }).join("") +
+      // When the book or the series finishes, in the file's own words around the date.
+      (c.end
+        ? '<p class="next-class-off">' + esc(String(c.end_note || "The last class is on {date}.")
+            .replace("{date}", longDate(c.end, c.end.slice(0, 4) !== thisYear))) + "</p>"
+        : "");
   }
 
   function renderSessions(el, c, videos) {
