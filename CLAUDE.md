@@ -427,6 +427,30 @@ sisters' WhatsApp group poster (`sisters-whatsapp.jpg`, `-large.jpg`) is the thi
 connect, share and stay informed." On the events page each class's Arabic title has a line of
 its own under the English one (`.weekly-ar`), as Ali's brief asked.
 
+**The Aqeedah class's second poster, and the switch on 27 December 2026.** Ali's poster for the
+next book, al-Aqidah al-Tahawiyyah, came on 11 December 2026 ("Sisters only, our next book",
+every Saturday 5:30 PM with Macalin Abdullahi Hashi, "Following al-Wasitiyyah", no date; its QR
+code decodes to `/aqeedah`): `assets/events/aqeedah-tahawiyyah.jpg`, `-large.jpg` and
+`-og.jpg`. It is the one being printed; the al-Wasitiyyah poster is for online use until that
+book finishes. So the page changes by date, with nobody touching it (`data-until="2026-12-26"`
+and `data-from="2026-12-27"`, see "New things" below): until 26 December the al-Wasitiyyah
+poster is the page's poster and the new one sits under it in a cream "Next book" band
+(`#next-book`, `.next-book`); from 27 December the new poster takes its place on the page and on
+the events page, the band goes, and the Arabic title in the heading band and on the events page
+becomes العقيدة الطحاوية. The lines that name the book say both ("al-Aqidah al-Wasitiyyah until
+26 December 2026, then al-Aqidah al-Tahawiyyah"), so they are right either side of the date.
+**One thing cannot switch by itself: the page's `og:image`** (the picture WhatsApp shows for the
+link), which is still `aqeedah-og.jpg`: change it to `aqeedah-tahawiyyah-og.jpg` after 26
+December. Once the new book has started, tidy up: delete the old poster's markup and the band,
+drop the `data-from` and `hidden` from the new one, and name only the new book.
+**Two things about that poster to settle with Ali, both raised with him on 11 December 2026:**
+the cover on it is a commentary, Sharh al-Aqidah al-Tahawiyyah by Ibn Abi al-Izz (the al-Risalah
+edition), while the teacher said only "العقيدة الطحاوية", so the site names the text and never
+the commentary until she says which she is reading; and the cover photograph came from the
+SifatuSafwa bookshop's website, set so that the shop's watermark falls outside the frame. It is
+the shop's photograph: ask the shop, or photograph a copy of the book, and swap the image if
+either changes it.
+
 **`/sisters`** (`sisters.html`) is not a page of the site but a forward to the sisters'
 WhatsApp group invite: a meta refresh, then a script, and a button for anyone whose browser
 stops. It has no header, is `noindex`, is left out of the sitemap and `sync_chrome.py`, and is
@@ -477,7 +501,10 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   "Every week", the prayer times aside, and a "New" label beside Events in the menu.
 
 **New things, and how they go away by themselves.** Anything with `data-until="YYYY-MM-DD"` is
-removed by `js/main.js` after that day (Birmingham time): the "New" label beside Events
+removed by `js/main.js` after that day (Birmingham time), and anything with
+`data-from="YYYY-MM-DD"` (written into the page with `hidden`) appears on that day; a pair of
+them swaps one thing for another on a date, as the Aqeedah class's posters do. Marked
+`data-until`: the "New" label beside Events
 (`.nav-new`, in `partials/header.html`), the one on the events page (`.new-chip`) and the
 homepage's feature (`.feature`), all set to **2027-01-31** for Seerah Nights. The feature sits
 under today's prayer times: the poster, what the class is, and the live next class with a
@@ -1128,10 +1155,11 @@ decides to share them, and any Tuesdays off (`assets/classes/seerah.json`).
 10 December. Waiting on, both asked through Ali on 10 December: **the date al-Aqidah
 al-Tahawiyyah starts** (and that it stays Saturdays at 17:30 with the same teacher), and **what
 follows the Names of Allah series after 7 January 2027**. Until then each card says, once its
-last class is over, that the next step is still to be confirmed. **The Aqeedah poster on the
-site names al-Aqidah al-Wasitiyyah**: Ali is holding its print run and having it redone for the
-new book; put the new one up when it comes. Also waiting on the Ramadan weeks off, and a new
-Saturday end time for Riyadh al-Salihin before Maghrib passes 17:30 in February.
+last class is over, that the next step is still to be confirmed. **The new Aqeedah poster, for
+al-Aqidah al-Tahawiyyah, is up** and takes over on 27 December by itself; after 26 December
+change the page's `og:image` by hand, and see the two open points about its cover (above). Also
+waiting on the Ramadan weeks off, and a new Saturday end time for Riyadh al-Salihin before
+Maghrib passes 17:30 in February.
 
 **Madrasah details.** `madrasah.html` has the real groups and times since 9 October 2026. It is
 still waiting on the age split of the children's groups, term dates, places and fees for

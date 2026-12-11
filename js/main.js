@@ -38,11 +38,16 @@ function londonClock() {
 
 /* Anything marked data-until="YYYY-MM-DD", such as the "New" label beside Events
    or the homepage's feature, shows up to and including that day in Birmingham,
-   then goes by itself. */
+   then goes by itself. Its opposite, data-from, sits in the page with `hidden`
+   and appears on that day: together they change a poster or a line on a date
+   (the Aqeedah class's book) without anyone touching the page. */
 (function () {
   var today = londonClock().date;
   Array.prototype.forEach.call(document.querySelectorAll("[data-until]"), function (el) {
     if (today > el.getAttribute("data-until")) el.parentNode.removeChild(el);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-from]"), function (el) {
+    if (today >= el.getAttribute("data-from")) el.hidden = false;
   });
 })();
 
