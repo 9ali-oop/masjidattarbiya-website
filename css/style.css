@@ -1273,6 +1273,8 @@ strong { color: var(--ink); }
 .saw { font-family: "Geeza Pro", "Noto Naskh Arabic", "Segoe UI", Tahoma, serif; font-weight: 400; white-space: nowrap; }
 
 .btn[hidden] { display: none; }
+/* Things that appear on a date (data-from) stay out of the page until then. */
+[data-from][hidden] { display: none !important; }
 
 /* The week's classes on the homepage: a ruled list, day and time beside each. */
 .week-list { margin: 0 0 48px; max-width: 900px; }
@@ -1388,6 +1390,20 @@ strong { color: var(--ink); }
 @media (max-width: 820px) {
   .series { grid-template-columns: minmax(0, 1fr); grid-template-areas: "body" "poster"; gap: 40px; }
   .series-poster { width: 100%; max-width: 420px; justify-self: center; }
+}
+
+/* A class's next book, on its page until that book becomes the class's poster. */
+.next-book { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 48px; align-items: center; }
+.next-book-poster { margin: 0; }
+.next-book-poster a { display: block; border-radius: 6px; }
+.next-book-poster img { width: 100%; border-radius: 6px; box-shadow: 0 16px 40px rgba(11, 18, 32, 0.22); }
+.next-book-body { max-width: 34rem; }
+.next-book h2 { margin-bottom: 2px; }
+.next-book .next-book-ar { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.5; color: var(--green-dark); }
+.next-book-body p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .next-book { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .next-book-poster { max-width: 300px; }
 }
 
 /* The next class: the one thing a returning visitor comes for. */
