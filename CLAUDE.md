@@ -460,6 +460,20 @@ should keep WhatsApp's "Approve new members" on.
 
 ### Seerah Nights (/seerah)
 
+**Live questions: masjidattarbiya.org/seerah/ask (15 December 2026).** Ali asked during the
+second class for a way for the room to send questions to Ustadh Anas. They go through **Slido**
+(a live list with upvotes, anonymous by default, no account needed to ask), in an event Ali
+created and runs from his phone; nobody else can sign in to it. **`ask.html`** (at `/ask`) is a
+forward like `sisters.html` and the only file that holds the Slido link: change it there for a
+new event. **`/seerah/ask`**, the address said aloud in the class, is not a file: `404.html`
+sends it to `/ask` (the `SHORT` map in its first script), because a `seerah/` folder could stop
+GitHub Pages serving `seerah.html` at `/seerah`, the poster's QR code. **Never create a
+`seerah/` folder.** On the Seerah page a cream box under the next-class card ("A question for
+Ustadh Anas?", `.ask-box`) has an "Ask a question" button to `ask`. The privacy notice says,
+under "If you contact us", that what people type goes to Slido and the person passing the
+questions on. Slido is opened by choice, like a WhatsApp link, so the site still loads nothing
+from it.
+
 Built on 3 December 2026, when Ali gave the go-ahead with the final poster. **`seerah.html` is
 the class's own page, at masjidattarbiya.org/seerah, the address printed as a QR code on the
 poster: never rename, move or redirect it.** It is the place people go after a class to keep
