@@ -1406,6 +1406,12 @@ strong { color: var(--ink); }
   .next-book-poster { max-width: 300px; }
 }
 
+/* Seerah Nights: live questions during the class (/ask, on Slido). */
+.ask-box { display: flex; align-items: center; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; margin-top: 16px; padding: 16px 20px; background: var(--gold-light); border: 1px solid #ead9b3; border-radius: var(--radius); }
+.ask-box p { flex: 1 1 260px; margin: 0; color: var(--ink); }
+.ask-box .btn { flex-shrink: 0; }
+@media (max-width: 480px) { .ask-box .btn { width: 100%; } }
+
 /* The next class: the one thing a returning visitor comes for. */
 .next-class {
   position: relative;
