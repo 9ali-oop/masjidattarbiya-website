@@ -4,16 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Ask a question | Attarbiya Masjid</title>
-<meta name="description" content="Ask a question at a class at Attarbiya Masjid, Nechells, Birmingham." />
+<meta name="description" content="Ask a question at Seerah Nights, Attarbiya Masjid, Nechells, Birmingham." />
 <meta name="robots" content="noindex" />
 <!--
-  masjidattarbiya.org/ask (and /seerah/ask, which 404.html sends here): the
-  live questions for a class, on Slido. The "Ask a question" button on the
-  Seerah Nights page comes here too, so the Slido link lives only in this file.
-  For a new Slido, change it in BOTH places below (this line and the link in
-  the page), and nothing else on the site.
+  masjidattarbiya.org/ask (and /seerah/ask, which 404.html sends here): the live
+  questions for Seerah Nights, on Slido. The Slido link and the day its event
+  ends are in assets/classes/seerah.json ("questions"), not here. This page
+  forwards to it only while a class is on (the same rule as the box on the
+  Seerah page, questionsOpen in js/main.js); the rest of the week it says when
+  the questions open.
 -->
-<meta http-equiv="refresh" content="0; url=https://app.sli.do/event/jFixadzJyWi2XaiPK3oVMT/live/questions" />
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <style>
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
@@ -31,10 +31,35 @@
 <body>
 <main id="main">
   <h1>Ask a question</h1>
-  <p>Taking you to the class's questions, where you can ask one. You don't need to give your name.</p>
-  <p><a class="go" id="go" href="https://app.sli.do/event/jFixadzJyWi2XaiPK3oVMT/live/questions">Ask a question</a></p>
+  <p id="say">One moment&hellip;</p>
+  <noscript><p>Questions for Ustadh Anas open during Seerah Nights, every Tuesday after Isha.</p></noscript>
+  <p><a class="go" id="go" href="seerah">Seerah Nights</a></p>
   <small><a href="/">Attarbiya Masjid</a>, registered charity no. 1142204</small>
 </main>
-<script>location.replace(document.getElementById("go").href);</script>
+<script>
+(function () {
+  var say = document.getElementById("say"), go = document.getElementById("go");
+  var CLOSED = "Questions for Ustadh Anas open during Seerah Nights, every Tuesday after Isha.";
+  function json(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  function minutes(hm) { var p = hm.split(":"); return p[0] * 60 + Number(p[1]); }
+  var parts = {};
+  new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", weekday: "long", hour12: false })
+    .formatToParts(new Date()).forEach(function (x) { parts[x.type] = x.value; });
+  var today = parts.year + "-" + parts.month + "-" + parts.day;
+  var now = (parts.hour === "24" ? 0 : Number(parts.hour)) * 60 + Number(parts.minute);
+  Promise.all([json("assets/classes/seerah.json"), json("assets/prayer-times.json").catch(function () { return null; })])
+    .then(function (r) {
+      var c = r[0], q = c.questions || {}, days = (r[1] && r[1].days) || [], isha = null;
+      days.forEach(function (d) { if (d.date === today) isha = (d.iqamah && d.iqamah.isha) || (d.times && d.times.isha); });
+      var open = q.url && !(q.until && today > q.until) && parts.weekday === c.weekday &&
+        !(c.off || []).some(function (o) { return o.date === today; }) &&
+        now >= (isha ? minutes(isha) - 30 : 18 * 60) && now < (isha ? minutes(isha) + 180 : 24 * 60);
+      if (open) { say.textContent = "Taking you to the questions."; go.href = q.url; go.textContent = "Ask a question"; location.replace(q.url); }
+      else say.textContent = CLOSED;
+    })
+    .catch(function () { say.textContent = CLOSED; });
+})();
+</script>
 </body>
 </html>

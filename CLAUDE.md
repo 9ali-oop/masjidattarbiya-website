@@ -463,9 +463,17 @@ should keep WhatsApp's "Approve new members" on.
 **Live questions: masjidattarbiya.org/seerah/ask (15 December 2026).** Ali asked during the
 second class for a way for the room to send questions to Ustadh Anas. They go through **Slido**
 (a live list with upvotes, anonymous by default, no account needed to ask), in an event Ali
-created and runs from his phone; nobody else can sign in to it. **`ask.html`** (at `/ask`) is a
-forward like `sisters.html` and the only file that holds the Slido link: change it there for a
-new event. **`/seerah/ask`**, the address said aloud in the class, is not a file: `404.html`
+created and runs from his phone; nobody else can sign in to it. **It opens by itself during each
+class and is closed the rest of the week** (Ali, 15 December 2026, after the class: "turn off the
+Q&A because the lesson's ended"; he chose automatic each Tuesday). The Slido link and the day its
+event ends are `questions` (`url`, `until`) in `assets/classes/seerah.json`. The box on the Seerah
+page (`data-ask="seerah"`, written `hidden`) shows, and **`ask.html`** (at `/ask`) forwards to the
+Slido, only on the class's day, not in a week off, from 30 minutes before Isha's jama'at until
+three hours after it (`LATE_AFTER_ISHA`: the class has no end time, and Ali asked for none to be
+shown), and only up to `until`, so nobody is sent to a closed event; otherwise `/ask` says the
+questions open during the class. `questionsOpen` in `js/main.js` and the script in `ask.html`
+make the same decision: change both together. **Ali's first Slido ended on 17 December 2026**:
+when he extends it (in Slido, the event's dates) or makes a new one, set `until` (and `url`). **`/seerah/ask`**, the address said aloud in the class, is not a file: `404.html`
 sends it to `/ask` (the `SHORT` map in its first script), because a `seerah/` folder could stop
 GitHub Pages serving `seerah.html` at `/seerah`, the poster's QR code. **Never create a
 `seerah/` folder.** On the Seerah page a cream box under the next-class card ("A question for
@@ -492,12 +500,24 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   it says the time goes up on the prayer times page the week before.
 - **`assets/classes/seerah.json`** (until 8 December 2026 `assets/seerah.json`) holds `start` (2026-12-08), `weekday`, an optional `end` (once the
   series finishes, the card says so), `off` (Tuesdays with no class: `date` and an optional
-  short `note`; the card skips them and says so up to a month ahead) and `sessions` (what was
-  shared from a class once it has happened: `date`, and any of `title`, `summary`, `recording`,
-  a YouTube link, and `notes`, a PDF in `assets/seerah/`). **A YouTube video with "Seerah" in its
-  title (`"youtube": "seerah"`), published from the start date, is listed by itself**, with its thumbnail, as "Posted"
-  on the day it went up; give it a session entry (same `recording` link) to show it under the
-  class's date with a title. `check_events.py` fails, for every class file, on a date that is
+  short `note`; the card skips them and says so up to a month ahead; **29 December 2026 and 5
+  January 2027 are off**, Ali, 15 December), `questions` (above) and `sessions`, **the lessons**.
+- **"The lessons"** (`#lessons`, which was "Catch up" until 15 December 2026) lists each lesson in
+  order, "Lesson 1" and its date, each with its own link (`seerah#lesson-2`), so someone who
+  missed a Tuesday can find it. A session is `date`, `lesson` (its number), `pending: true`
+  while there is nothing to show (the page then says "Clips being edited" with a slow ring), and
+  later any of `title`, `summary`, `clips` (YouTube links), `notes` (a PDF in `assets/seerah/`).
+  **The masjid is not sharing full recordings of the lessons for now, only short clips, which
+  are being edited** (Ali, 15 December 2026, after a sister asked when the recordings would be
+  out); the section says so in a line, and **where the clips will be posted is not decided**.
+  Ali has transcripts of each lesson and will send them: the lesson titles and details stay off
+  the page until then. **Next: an overview and a short interactive quiz for each lesson**, which
+  Ali announced in the class (tonight's quiz questions on the site, and a live quiz from the next
+  class "so brothers and sisters alike can take part", put together with Ustadh Anas); a
+  lesson's space on the page has room for both. **A YouTube video with "Seerah" in its title
+  (`"youtube": "seerah"`), published from the start date, files itself under the lesson its
+  title names ("Lesson 2")**; one with no lesson number is listed after the lessons as "Posted"
+  on the day it went up. `check_events.py` fails, for every class file, on a date that is
   not the class's weekday, a time that is not HH:MM, a class with both or neither of `after` and
   `time`, a session in the future or sharing nothing, a recording that is not YouTube, a
   missing notes file, and phone numbers, emails or bank details in any text.

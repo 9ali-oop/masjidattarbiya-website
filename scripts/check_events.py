@@ -227,6 +227,17 @@ def check_classes():
 
         if data.get("end_note"):
             text_ok("the class", "end_note", data["end_note"])
+        # Live questions during the class: a Slido link, and the day its event ends,
+        # after which the box and /seerah/ask stay closed.
+        q = data.get("questions")
+        if q is not None:
+            if not str(q.get("url", "")).startswith("https://app.sli.do/event/"):
+                problems.append(f"{path}: questions.url {q.get('url')!r} is not a Slido participant link (https://app.sli.do/event/...)")
+            if not iso_day(q.get("until")):
+                problems.append(f"{path}: questions.until {q.get('until')!r} is not the YYYY-MM-DD day the Slido event ends")
+        lessons = [x.get("lesson") for x in data.get("sessions") or [] if x.get("lesson") is not None]
+        if len(lessons) != len(set(lessons)):
+            problems.append(f"{path}: a lesson number is listed twice")
         for field, value in (data.get("ended") or {}).items():
             if field not in ("title", "note"):
                 problems.append(f"{path}: ended.{field} is not understood - use 'title' and 'note'")
@@ -254,8 +265,16 @@ def check_classes():
                 continue
             if (start and d < start) or d > date.today():
                 problems.append(f"{path}: {where} is before the start or still to come - list a class once it has happened")
-            if not any(x.get(k) for k in ("title", "summary", "recording", "notes")):
-                problems.append(f"{path}: {where} shares nothing: give it a title, summary, recording or notes")
+            if not x.get("pending") and not any(x.get(k) for k in ("title", "summary", "recording", "clips", "notes")):
+                problems.append(f"{path}: {where} shares nothing: give it a title, summary, clips or notes, or mark it pending")
+            lesson = x.get("lesson")
+            if lesson is not None and (not isinstance(lesson, int) or isinstance(lesson, bool) or lesson < 1):
+                problems.append(f"{path}: {where} lesson {lesson!r} is not a lesson number")
+            if "pending" in x and not isinstance(x["pending"], bool):
+                problems.append(f"{path}: {where} pending must be true or false")
+            for clip in x.get("clips") or []:
+                if not re.match(r"https://(www\.)?(youtube\.com|youtu\.be)/", str(clip)):
+                    problems.append(f"{path}: {where} clip is not a YouTube link: {clip}")
             for field in ("title", "summary"):
                 if x.get(field):
                     text_ok(where, field, x[field])

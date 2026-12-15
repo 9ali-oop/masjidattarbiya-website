@@ -890,19 +890,23 @@ document.addEventListener("DOMContentLoaded", function () {
    it what comes next ("ended"), never a date nobody has given.
 
    In the markup: data-next-class="<id>" on a card (the class's page, and the
-   homepage's feature), data-sessions="<id>" on the catch-up list, and a
+   homepage's feature), data-sessions="<id>" on the list of lessons,
+   data-ask="<id>" on the live-questions box (written with hidden), and a
    .class-share button with data-share-url, -title and -text.
    --------------------------------------------------------------------------- */
 (function () {
   var nextEls = document.querySelectorAll("[data-next-class]");
   var listEls = document.querySelectorAll("[data-sessions]");
   var shareBtns = document.querySelectorAll(".class-share");
-  if (!nextEls.length && !listEls.length && !shareBtns.length) return;
+  var askEls = document.querySelectorAll("[data-ask]");
+  if (!nextEls.length && !listEls.length && !shareBtns.length && !askEls.length) return;
 
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   // How long after it begins a class still counts as "today": once it has had
   // time to finish, the card looks to the next week. After Isha, from Isha's jama'at.
-  var LATE_AFTER_ISHA = 75, LATE_FIXED = 90;
+  // The classes have no end time, so these are generous: Seerah Nights has run
+  // long after Isha (15 December 2026). Nothing shows them on the page.
+  var LATE_AFTER_ISHA = 180, LATE_FIXED = 90;
 
   function asUTC(iso) { var p = iso.split("-"); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2])); }
   function addDays(iso, n) { var d = asUTC(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
@@ -992,47 +996,97 @@ document.addEventListener("DOMContentLoaded", function () {
         : "");
   }
 
+  /* The class's lessons, in order: "Lesson 1" and its date, then whatever there
+     is for it (a title, a few lines, clips, notes). A lesson marked "pending" has
+     nothing to show yet and says its clips are being edited. Clips on the
+     masjid's YouTube channel whose title names the class ("youtube") and the
+     lesson ("Lesson 2") file themselves under it; others with the class's name
+     are listed after the lessons. */
   function renderSessions(el, c, videos) {
     var now = londonClock();
     var byUrl = {}, used = {};
     videos.forEach(function (v) { byUrl[v.url] = v; });
-    var items = (c.sessions || []).map(function (x) {
-      var v = x.recording && byUrl[x.recording];
-      if (v) used[v.url] = true;
-      return { date: x.date, title: x.title, summary: x.summary, recording: x.recording, notes: x.notes, thumb: v && v.thumb };
-    });
-    // Recordings on the channel whose title names the class list themselves.
+    var lessons = (c.sessions || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; })
+      .map(function (x) {
+        var clips = (x.clips || []).concat(x.recording ? [x.recording] : []).map(function (url) {
+          var v = byUrl[url];
+          used[url] = true;
+          return { url: url, title: v ? v.title : "", thumb: v && v.thumb };
+        });
+        return { lesson: x.lesson, date: x.date, title: x.title, summary: x.summary, notes: x.notes,
+                 pending: x.pending, clips: clips };
+      });
+    var extras = [];
     var word = String(c.youtube || "").toLowerCase();
     if (word) {
       videos.forEach(function (v) {
         if (used[v.url] || v.title.toLowerCase().indexOf(word) === -1 || (c.start && v.published < c.start)) return;
-        items.push({ date: v.published, posted: true, title: v.title, recording: v.url, thumb: v.thumb });
+        var m = /lesson\s*(\d+)/i.exec(v.title);
+        var home = m && lessons.filter(function (l) { return l.lesson === Number(m[1]); })[0];
+        if (home) home.clips.push({ url: v.url, title: v.title, thumb: v.thumb });
+        else extras.push(v);
       });
     }
-    items.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
 
-    if (!items.length) {
+    if (!lessons.length && !extras.length) {
       el.innerHTML = '<p class="sessions-empty">' + (c.start && now.date < c.start
         ? "The first class is on " + esc(longDate(c.start, true)) + "."
         : "Nothing from the classes has been shared here yet.") + "</p>";
       return;
     }
-    el.innerHTML = '<ol class="session-list">' + items.map(function (x) {
-      var links = [];
-      if (x.recording) links.push('<a href="' + esc(x.recording) + '" target="_blank" rel="noopener">Watch the recording</a>');
-      if (x.notes) links.push('<a href="' + esc(x.notes) + '">Read the notes</a>');
-      return '<li class="session' + (x.thumb ? " session--thumb" : "") + '">' +
-        (x.thumb
-          ? '<a class="session-thumb" href="' + esc(x.recording) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' +
-            '<img src="' + esc(x.thumb) + '" alt="" loading="lazy" width="480" height="270" /></a>'
-          : "") +
-        '<div class="session-body">' +
-          '<p class="session-date">' + (x.posted ? "Posted " : "") + esc(longDate(x.date, true)) + "</p>" +
-          "<h3>" + esc(x.title || c.title) + "</h3>" +
-          (x.summary ? "<p>" + esc(x.summary) + "</p>" : "") +
-          (links.length ? '<p class="links-row">' + links.join("") + "</p>" : "") +
-        "</div></li>";
-    }).join("") + "</ol>";
+
+    function clipHtml(k) {
+      return '<li><a class="lesson-clip" href="' + esc(k.url) + '" target="_blank" rel="noopener">' +
+        (k.thumb ? '<img src="' + esc(k.thumb) + '" alt="" loading="lazy" width="480" height="270" />' : "") +
+        "<span>" + esc(k.title || "Watch the clip") + "</span></a></li>";
+    }
+
+    el.innerHTML =
+      (lessons.length ? '<ol class="lesson-list">' + lessons.map(function (x) {
+        var waiting = x.pending && !x.clips.length && !x.title && !x.summary && !x.notes;
+        return '<li class="lesson"' + (x.lesson ? ' id="lesson-' + esc(x.lesson) + '"' : "") + ">" +
+          '<div class="lesson-head">' +
+            "<h3>" + (x.lesson ? "Lesson " + esc(x.lesson) : esc(c.title)) + "</h3>" +
+            '<p class="lesson-date">' + esc(longDate(x.date, true)) + "</p>" +
+          "</div>" +
+          '<div class="lesson-body">' +
+            (x.title ? '<p class="lesson-title">' + esc(x.title) + "</p>" : "") +
+            (x.summary ? "<p>" + esc(x.summary) + "</p>" : "") +
+            (x.clips.length ? '<ul class="lesson-clips">' + x.clips.map(clipHtml).join("") + "</ul>" : "") +
+            (x.notes ? '<p class="links-row"><a href="' + esc(x.notes) + '">Read the notes</a></p>' : "") +
+            (waiting ? '<p class="lesson-pending"><span class="pending-chip">Clips being edited</span></p>' : "") +
+          "</div></li>";
+      }).join("") + "</ol>" : "") +
+      (extras.length ? '<ul class="session-list">' + extras.map(function (v) {
+        return '<li class="session' + (v.thumb ? " session--thumb" : "") + '">' +
+          (v.thumb ? '<a class="session-thumb" href="' + esc(v.url) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' +
+            '<img src="' + esc(v.thumb) + '" alt="" loading="lazy" width="480" height="270" /></a>' : "") +
+          '<div class="session-body"><p class="session-date">Posted ' + esc(longDate(v.published, true)) + "</p>" +
+          "<h3>" + esc(v.title) + '</h3><p class="links-row"><a href="' + esc(v.url) + '" target="_blank" rel="noopener">Watch it</a></p>' +
+          "</div></li>";
+      }).join("") + "</ul>" : "");
+
+    // A link such as seerah#lesson-2 arrives before the list exists: go there now.
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && el.contains(target)) target.scrollIntoView();
+  }
+
+  /* Live questions (/seerah/ask, on Slido): the box shows only while a class is
+     on, from half an hour before it begins (Isha's jama'at, or its own time)
+     until LATE_* minutes after, on the class's day, not in a week off, and only
+     until "questions.until", the day the Slido event ends, so it never leads to
+     a closed event. ask.html makes the same decision for the address itself. */
+  function questionsOpen(c, prayers) {
+    var q = c.questions;
+    if (!q || !q.url) return false;
+    var now = londonClock();
+    if ((q.until && now.date > q.until) || (c.start && now.date < c.start) || (c.end && now.date > c.end)) return false;
+    if (asUTC(now.date).getUTCDay() !== DAYS.indexOf(c.weekday)) return false;
+    if ((c.off || []).some(function (o) { return o.date === now.date; })) return false;
+    var begins = c.after === "isha" ? ishaOn(prayers, now.date) : c.time;
+    var from = begins ? toMinutes(begins) - 30 : 18 * 60;
+    var to = begins ? toMinutes(begins) + (c.after === "isha" ? LATE_AFTER_ISHA : LATE_FIXED) : 24 * 60;
+    return now.minutes >= from && now.minutes < to;
   }
 
   // Each class's file is asked for once, however many parts of the page use it.
@@ -1045,6 +1099,17 @@ document.addEventListener("DOMContentLoaded", function () {
     // Without the file the card keeps its own words from the markup.
     Promise.all([classData(el.getAttribute("data-next-class")), prayerTimes().catch(function () { return null; })])
       .then(function (r) { renderNext(el, r[0], r[1]); })
+      .catch(function () {});
+  });
+
+  // The live-questions box, checked again each minute while the page is open.
+  Array.prototype.forEach.call(askEls, function (el) {
+    Promise.all([classData(el.getAttribute("data-ask")), prayerTimes().catch(function () { return null; })])
+      .then(function (r) {
+        function check() { el.hidden = !questionsOpen(r[0], r[1]); }
+        check();
+        setInterval(check, 60000);
+      })
       .catch(function () {});
   });
 
