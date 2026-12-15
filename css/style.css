@@ -1441,6 +1441,27 @@ strong { color: var(--ink); }
 .session-body p:last-child { margin-bottom: 0; }
 .session-date { font: 600 0.82rem/1.4 var(--font-body); letter-spacing: 0.04em; color: var(--gold-text); }
 .session h3 { font-size: 1.3rem; margin: 0 0 6px; }
+/* The lessons, in order: number and date on the left, whatever there is on the right. */
+.lesson-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(26, 112, 120, 0.18); }
+.lesson { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 10px 32px; align-items: start; padding: 22px 0; border-bottom: 1px solid rgba(26, 112, 120, 0.18); scroll-margin-top: 110px; }
+.lesson-head h3 { margin: 0; font-size: 1.45rem; }
+.lesson-date { margin: 2px 0 0; font: 600 0.82rem/1.4 var(--font-body); letter-spacing: 0.04em; color: var(--gold-text); }
+.lesson-body { min-width: 0; padding-top: 4px; }
+.lesson-body > p { margin: 0 0 8px; }
+.lesson-body > p:last-child { margin-bottom: 0; }
+.lesson-title { font: 400 1.15rem/1.35 var(--font-head); color: var(--green-dark); }
+.lesson-clips { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.lesson-clip { display: block; color: var(--ink); text-decoration: none; font-size: 0.88rem; line-height: 1.35; }
+.lesson-clip img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 6px; background: var(--green-ink); }
+.lesson-clip:hover span { color: var(--green-dark); text-decoration: underline; }
+/* Nothing to show yet: a quiet "being edited" label with a slow ring, still for reduced motion. */
+.pending-chip { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--border); font: 600 0.86rem/1.3 var(--font-body); color: var(--ink-soft); }
+.pending-chip::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(26, 112, 120, 0.2); border-top-color: var(--green-dark); animation: pending-turn 1.4s linear infinite; }
+@keyframes pending-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pending-chip::before { animation: none; } }
+@media (max-width: 560px) { .lesson { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+/* The live-questions box is written hidden and shown only during a class. */
+[data-ask][hidden] { display: none !important; }
 .sessions-empty { margin: 0; padding: 20px 22px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); color: var(--ink-soft); }
 @media (max-width: 560px) { .session--thumb { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 

@@ -1,11 +1,15 @@
 {
-  "note": "Seerah Nights (seerah.html, masjidattarbiya.org/seerah). Written by hand; see CLAUDE.md, 'Classes with a page of their own'. The class follows Isha, so the page shows that evening's Isha jama'at from assets/prayer-times.json and no time is typed here. 'off' lists Tuesdays with no class (date, and an optional short note). 'sessions' lists what was shared from a class once it has happened: date, and any of title, summary, recording (a YouTube link) and notes (a PDF in assets/seerah/). YouTube videos with the 'youtube' word in their title, published from the start date, are listed without being added here. No phone numbers, emails or bank details in any text.",
+  "note": "Seerah Nights (seerah.html, masjidattarbiya.org/seerah). Written by hand; see CLAUDE.md, 'Seerah Nights'. The class follows Isha, so the page shows that evening's Isha jama'at from assets/prayer-times.json and no time is typed here. 'off' lists Tuesdays with no class (date, and an optional short note). 'sessions' lists the lessons once they have happened, in order: date and lesson number, 'pending': true while there is nothing to show (the page says the clips are being edited), then any of title, summary, clips (YouTube links) and notes (a PDF in assets/seerah/); take 'pending' out once there is. YouTube videos with the 'youtube' word in the title file themselves under the lesson their title names ('Lesson 2'). 'questions' is the live Slido for questions during the class: its participant link, and 'until', the day the Slido event ends; the box and masjidattarbiya.org/seerah/ask open only during a class, up to that day. No phone numbers, emails or bank details in any text.",
   "title": "Seerah Nights",
   "page": "seerah",
   "weekday": "Tuesday",
   "after": "isha",
   "start": "2026-12-08",
   "youtube": "seerah",
+  "questions": {
+    "url": "https://app.sli.do/event/jFixadzJyWi2XaiPK3oVMT/live/questions",
+    "until": "2026-12-17"
+  },
   "off": [
     {
       "date": "2026-12-29"
@@ -14,5 +18,16 @@
       "date": "2027-01-05"
     }
   ],
-  "sessions": []
+  "sessions": [
+    {
+      "date": "2026-12-08",
+      "lesson": 1,
+      "pending": true
+    },
+    {
+      "date": "2026-12-15",
+      "lesson": 2,
+      "pending": true
+    }
+  ]
 }
