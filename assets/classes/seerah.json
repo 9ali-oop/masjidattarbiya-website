@@ -1,5 +1,5 @@
 {
-  "note": "Seerah Nights (seerah.html, masjidattarbiya.org/seerah). Written by hand; see CLAUDE.md, 'Seerah Nights'. The class follows Isha, so the page shows that evening's Isha jama'at from assets/prayer-times.json and no time is typed here. 'off' lists Tuesdays with no class (date, and an optional short note): a Tuesday with no class must be listed, because 'numbered' makes the page count every other Tuesday from the start as a lesson (Lesson 1, 2, 3...), list each one under 'The lessons' by itself, and show the next one's number on the card. 'sessions' adds what was shared from a lesson, by its date: 'lesson' (its number, which must match the count), then any of title, summary, clips (YouTube links) and notes (a PDF in assets/seerah/). Until a lesson has any, the page says its clips are being edited. YouTube videos with the 'youtube' word in the title file themselves under the lesson their title names ('Lesson 2'). 'questions' is the live Slido for questions during the class: its participant link, and 'until', the day the Slido event ends; the box and masjidattarbiya.org/seerah/ask open only during a class, up to that day. No phone numbers, emails or bank details in any text.",
+  "note": "Seerah Nights (seerah.html, masjidattarbiya.org/seerah). Written by hand; see CLAUDE.md, 'Seerah Nights'. The class follows Isha, so the page shows that evening's Isha jama'at from assets/prayer-times.json and no time is typed here. 'off' lists Tuesdays with no class (date, and an optional short note): a Tuesday with no class must be listed, because 'numbered' makes the page count every other Tuesday from the start as a lesson (Lesson 1, 2, 3...), list each one under 'The lessons' by itself, and show the next one's number on the card. 'sessions' adds what was shared from a lesson, by its date: 'lesson' (its number, which must match the count), then any of title, summary, clips (YouTube links) and notes (a PDF in assets/seerah/). Until a lesson has any, the page says its clips are being edited. YouTube videos with the 'youtube' word in the title file themselves under the lesson their title names ('Lesson 2'). 'questions' (switched off on 22 December 2026, so not here now) is a live Slido for questions during the class: its participant link, and 'until', the day the Slido event ends; with it, the box and masjidattarbiya.org/seerah/ask open only during a class, up to that day. Without it they stay closed. No phone numbers, emails or bank details in any text.",
   "title": "Seerah Nights",
   "page": "seerah",
   "weekday": "Tuesday",
@@ -7,10 +7,6 @@
   "start": "2026-12-08",
   "numbered": true,
   "youtube": "seerah",
-  "questions": {
-    "url": "https://app.sli.do/event/jFixadzJyWi2XaiPK3oVMT/live/questions",
-    "until": "2026-12-17"
-  },
   "off": [
     {
       "date": "2026-12-29"

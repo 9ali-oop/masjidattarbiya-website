@@ -460,7 +460,11 @@ should keep WhatsApp's "Approve new members" on.
 
 ### Seerah Nights (/seerah)
 
-**Live questions: masjidattarbiya.org/seerah/ask (15 December 2026).** Ali asked during the
+**Live questions: masjidattarbiya.org/seerah/ask (15 December 2026). Switched off on 22
+December 2026** (Ali, after Lesson 3, with two weeks off ahead: "close off the [Slido]... we're
+not using that anymore"): `questions` was taken out of `assets/classes/seerah.json`, so the box
+never shows and `/ask` says "Questions aren't open at the moment." Everything below still works:
+to bring it back, put `questions` (`url`, `until`) back with a live Slido. Ali asked during the
 second class for a way for the room to send questions to Ustadh Anas. They go through **Slido**
 (a live list with upvotes, anonymous by default, no account needed to ask), in an event Ali
 created and runs from his phone; nobody else can sign in to it. **It opens by itself during each
@@ -502,8 +506,8 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   **sets out a break week by week** (Ali, 22 December 2026, the night of Lesson 3: the break
   "needs to be somewhere visible"): weeks off straight after the next class go in a cream box,
   "After tonight, two weeks off", one row a week ("No class") down to the class it ends with
-  ("Back for Lesson 4, in sha Allah"); during a break it says "On a break" and which weeks; any
-  other week off within a month is a line of its own. All of it comes from `off`, on the page
+  ("Back for Lesson 4, in sha Allah"); during a break the same box says "On a break" over the
+  weeks left and the class it ends with; any other week off within a month is a line of its own. All of it comes from `off`, on the page
   and in the homepage's feature, and goes by itself once the break is over.
 - **`assets/classes/seerah.json`** (until 8 December 2026 `assets/seerah.json`) holds `start` (2026-12-08), `weekday`, an optional `end` (once the
   series finishes, the card says so), `off` (Tuesdays with no class: `date` and an optional
@@ -527,8 +531,15 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   out); the section says so in a line, and **where the clips will be posted is not decided**.
 - **"Bring a pen and paper"** (`#notes`), a cream band between the class and its lessons (Ali,
   22 December 2026): to take notes, since there is usually a short quiz at the end of the
-  lesson. **Ali has a scholar's saying about writing notes to go in it**: add it there,
-  in his words and with the name he gives, once he sends it; never one of our choosing.
+  lesson. Under it, a saying on writing knowledge down, which Ali asked us to find (22 December
+  2026): **Anas ibn Malik to his sons, "يا بني قيدوا العلم بالكتاب", "My sons, bind knowledge
+  by writing it down"**, cited to Abu Khaythama's Kitab al-Ilm (no. 120, through his grandson
+  Thumama ibn Abdullah ibn Anas; al-Mu'allimi: its narrators are trustworthy; al-Bayhaqi in
+  al-Madkhal says the version raised to the Prophet ﷺ is the weak one, so it stands as Anas's
+  own words). Two better-known lines were left out on purpose: "العلم صيد والكتابة قيده"
+  ("knowledge is game and writing its fetter") is credited to al-Shafi'i, but no early source
+  confirms the attribution; and the same words as Anas's credited to Umar ibn al-Khattab (al-Darimi
+  514) have a weak chain. Never put a saying on the site under a name its sources don't support.
   Ali has transcripts of each lesson and will send them: the lesson titles and details stay off
   the page until then. **Next: an overview and a short interactive quiz for each lesson**, which
   Ali announced in the class (tonight's quiz questions on the site, and a live quiz from the next
