@@ -20,7 +20,7 @@ import json
 import os
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 
 EVENTS = "assets/events.json"
 VIDEOS = "assets/youtube.json"
@@ -238,6 +238,13 @@ def check_classes():
         lessons = [x.get("lesson") for x in data.get("sessions") or [] if x.get("lesson") is not None]
         if len(lessons) != len(set(lessons)):
             problems.append(f"{path}: a lesson number is listed twice")
+        # "numbered": the page counts every class from the start, weeks off left out,
+        # as Lesson 1, 2, 3... and lists each one by itself.
+        numbered = data.get("numbered")
+        if numbered is not None and not isinstance(numbered, bool):
+            problems.append(f"{path}: numbered must be true or false")
+        if numbered and not start:
+            problems.append(f"{path}: numbered needs a start date to count the lessons from")
         for field, value in (data.get("ended") or {}).items():
             if field not in ("title", "note"):
                 problems.append(f"{path}: ended.{field} is not understood - use 'title' and 'note'")
@@ -270,6 +277,19 @@ def check_classes():
             lesson = x.get("lesson")
             if lesson is not None and (not isinstance(lesson, int) or isinstance(lesson, bool) or lesson < 1):
                 problems.append(f"{path}: {where} lesson {lesson!r} is not a lesson number")
+            # The page lists the lessons by counting the classes: a session must be
+            # one of them, and carry the number the count gives it.
+            if numbered and start:
+                if days[d.weekday()] != weekday or d in seen:
+                    problems.append(f"{path}: {where} is not a class: it is a {days[d.weekday()]}"
+                                    + (" listed as a week off" if d in seen else ""))
+                elif d >= start:
+                    first = start + timedelta(days=(days.index(weekday) - start.weekday()) % 7)
+                    count = sum(1 for k in range(0, (d - first).days + 1, 7)
+                                if first + timedelta(days=k) not in seen)
+                    if lesson is not None and lesson != count:
+                        problems.append(f"{path}: {where} is lesson {count} by the count of classes since {start}, "
+                                        f"not {lesson}: is a week off missing from 'off'?")
             if "pending" in x and not isinstance(x["pending"], bool):
                 problems.append(f"{path}: {where} pending must be true or false")
             for clip in x.get("clips") or []:
