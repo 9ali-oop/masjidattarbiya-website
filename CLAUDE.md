@@ -495,21 +495,40 @@ nothing has been shared yet. **Do not name the book the class is studying.**
 - **No time is typed anywhere.** The class follows Isha, so the "Next class" card (on the page
   and in the homepage's feature) works out the next Tuesday and shows that evening's Isha
   jama'at from `assets/prayer-times.json`, which comes from the masjid's printed sheet: change
-  the sheet and the class's time follows. "Tonight" holds until 75 minutes after Isha's jama'at
-  (`LATE_AFTER_ISHA` in `js/main.js`), then the card moves to the next week. With no time for that day yet
-  it says the time goes up on the prayer times page the week before.
+  the sheet and the class's time follows. "Tonight" holds until three hours after Isha's jama'at
+  (`LATE_AFTER_ISHA` in `js/main.js`: the class has no end time), then the card moves to the next
+  week. With no time for that day yet it says the time goes up on the prayer times page the week before.
+- **The card shows the lesson's number** ("Next class" with a teal "Lesson 3" beside it) and
+  **sets out a break week by week** (Ali, 22 December 2026, the night of Lesson 3: the break
+  "needs to be somewhere visible"): weeks off straight after the next class go in a cream box,
+  "After tonight, two weeks off", one row a week ("No class") down to the class it ends with
+  ("Back for Lesson 4, in sha Allah"); during a break it says "On a break" and which weeks; any
+  other week off within a month is a line of its own. All of it comes from `off`, on the page
+  and in the homepage's feature, and goes by itself once the break is over.
 - **`assets/classes/seerah.json`** (until 8 December 2026 `assets/seerah.json`) holds `start` (2026-12-08), `weekday`, an optional `end` (once the
   series finishes, the card says so), `off` (Tuesdays with no class: `date` and an optional
   short `note`; the card skips them and says so up to a month ahead; **29 December 2026 and 5
-  January 2027 are off**, Ali, 15 December), `questions` (above) and `sessions`, **the lessons**.
+  January 2027 are off**, Ali, 15 December), `numbered` (below), `questions` (above) and
+  `sessions`, what was shared from each lesson.
 - **"The lessons"** (`#lessons`, which was "Catch up" until 15 December 2026) lists each lesson in
   order, "Lesson 1" and its date, each with its own link (`seerah#lesson-2`), so someone who
-  missed a Tuesday can find it. A session is `date`, `lesson` (its number), `pending: true`
-  while there is nothing to show (the page then says "Clips being edited" with a slow ring), and
-  later any of `title`, `summary`, `clips` (YouTube links), `notes` (a PDF in `assets/seerah/`).
+  missed a Tuesday can find it. **With `"numbered": true` the list builds itself** (since 22
+  December 2026): every Tuesday from the start that is not in `off` is a lesson, numbered in
+  order, down to the next one, which is marked with a gold "Tonight" (or "Tomorrow", or "Next
+  class") and its time. **So a Tuesday with no class must go in `off`, or it is counted as a
+  lesson** and every number after it is wrong. A session in `sessions` adds what was shared, by
+  its `date`: `lesson` (its number, which `check_events.py` checks against the count), then any
+  of `title`, `summary`, `clips` (YouTube links), `notes` (a PDF in `assets/seerah/`). A lesson
+  with nothing shared says, in one plain line, "Short clips from this lesson are being edited
+  and will be uploaded soon, in sha Allah." (Ali asked for that in place of the "Clips being
+  edited" chip with its turning ring, which he found silly.) `pending` is no longer needed.
   **The masjid is not sharing full recordings of the lessons for now, only short clips, which
   are being edited** (Ali, 15 December 2026, after a sister asked when the recordings would be
   out); the section says so in a line, and **where the clips will be posted is not decided**.
+- **"Bring a pen and paper"** (`#notes`), a cream band between the class and its lessons (Ali,
+  22 December 2026): to take notes, since there is usually a short quiz at the end of the
+  lesson. **Ali has a scholar's saying about writing notes to go in it**: add it there,
+  in his words and with the name he gives, once he sends it; never one of our choosing.
   Ali has transcripts of each lesson and will send them: the lesson titles and details stay off
   the page until then. **Next: an overview and a short interactive quiz for each lesson**, which
   Ali announced in the class (tonight's quiz questions on the site, and a live quiz from the next
@@ -519,7 +538,8 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   title names ("Lesson 2")**; one with no lesson number is listed after the lessons as "Posted"
   on the day it went up. `check_events.py` fails, for every class file, on a date that is
   not the class's weekday, a time that is not HH:MM, a class with both or neither of `after` and
-  `time`, a session in the future or sharing nothing, a recording that is not YouTube, a
+  `time`, a session in the future or sharing nothing, a session that is not one of the class's
+  Tuesdays or whose lesson number disagrees with the count, a recording that is not YouTube, a
   missing notes file, and phone numbers, emails or bank details in any text.
 - **The address works however it is typed.** GitHub Pages serves `seerah.html` at `/seerah`
   only; `/seerah/`, `/Seerah` and `/SEERAH/` (and the same for `/aqeedah`, `/names` and

@@ -939,9 +939,54 @@ document.addEventListener("DOMContentLoaded", function () {
     return (c.open_ended ? "From" : "At") + " <b>" + esc(c.time) + "</b>.";
   }
 
+  function isOff(c, iso) { return (c.off || []).some(function (o) { return o.date === iso; }); }
+  function offNote(c, iso) {
+    var o = (c.off || []).filter(function (x) { return x.date === iso; })[0];
+    return (o && o.note) || "";
+  }
+  function isEvening(c) { return c.after === "isha" || c.time >= "18:00"; }
+
+  /* When a class has had time to finish: after that the next class is a week on. */
+  function overAt(c, prayers, iso) {
+    var isha = ishaOn(prayers, iso);
+    return c.after === "isha"
+      ? (isha ? toMinutes(isha) + LATE_AFTER_ISHA : 22 * 60)
+      : toMinutes(c.time) + LATE_FIXED;
+  }
+
+  /* The day of the next class: today until it has had time to finish, then the
+     class's next weekday, skipping the weeks off. */
+  function nextClassDay(c, prayers, now) {
+    var weekday = DAYS.indexOf(c.weekday);
+    var d = now.date < c.start ? c.start : now.date;
+    while (asUTC(d).getUTCDay() !== weekday) d = addDays(d, 1);
+    if (d === now.date && now.minutes >= overAt(c, prayers, d)) d = addDays(d, 7);
+    for (var guard = 0; isOff(c, d) && guard < 52; guard++) d = addDays(d, 7);
+    return d;
+  }
+
+  /* Every class from the start up to a day, weeks off left out: the lessons, in
+     order, so that the third of them is Lesson 3. A week with no class must be in
+     "off", or it is counted. */
+  function classDays(c, upTo) {
+    var weekday = DAYS.indexOf(c.weekday), out = [], d = c.start;
+    while (asUTC(d).getUTCDay() !== weekday) d = addDays(d, 1);
+    for (var guard = 0; d <= upTo && guard < 600; guard++, d = addDays(d, 7)) {
+      if (c.end && d > c.end) break;
+      if (!isOff(c, d)) out.push(d);
+    }
+    return out;
+  }
+
+  function orList(items) {
+    return items.length < 2 ? items.join("") : items.slice(0, -1).join(", ") + " or " + items[items.length - 1];
+  }
+  var COUNT = ["", "a week", "two weeks", "three weeks", "four weeks", "five weeks", "six weeks"];
+
   function renderNext(el, c, prayers) {
     var now = londonClock();
     var thisYear = now.date.slice(0, 4);
+    function dated(iso) { return esc(longDate(iso, iso.slice(0, 4) !== thisYear)); }
 
     // No start date yet: the day and the time, and nothing that could be wrong.
     if (!c.start) {
@@ -951,19 +996,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    var weekday = DAYS.indexOf(c.weekday);
-    var off = {};
-    (c.off || []).forEach(function (o) { off[o.date] = o; });
-    var d = now.date < c.start ? c.start : now.date;
-    while (asUTC(d).getUTCDay() !== weekday) d = addDays(d, 1);
-    if (d === now.date) {
-      var isha = ishaOn(prayers, d);
-      var over = c.after === "isha"
-        ? (isha ? toMinutes(isha) + LATE_AFTER_ISHA : 22 * 60)
-        : toMinutes(c.time) + LATE_FIXED;
-      if (now.minutes >= over) d = addDays(d, 7);
-    }
-    for (var guard = 0; off[d] && guard < 52; guard++) d = addDays(d, 7);
+    var d = nextClassDay(c, prayers, now);
 
     // Past the last class: what the file says comes next ("ended"), and no date,
     // since nobody has given one.
@@ -975,19 +1008,55 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    var evening = c.after === "isha" || c.time >= "18:00";
+    var evening = isEvening(c);
     var when = d === now.date ? (evening ? "Tonight, " : "Today, ") : d === addDays(now.date, 1) ? "Tomorrow, " : "";
-    // Weeks off from today until a month after the next class.
-    var gaps = (c.off || []).filter(function (o) { return o.date >= now.date && o.date <= addDays(d, 28); })
-      .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var lesson = c.numbered ? classDays(c, d).length : 0;
+
+    // The weeks off. Those between today and the next class: a break we are in.
+    // Those straight after it: a break coming, set out week by week down to the
+    // class it ends with. Any others within a month: a line each, as before.
+    var offs = (c.off || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var during = offs.filter(function (o) { return o.date >= now.date && o.date < d; });
+    var after = [], back = addDays(d, 7);
+    for (; isOff(c, back) && after.length < 12; back = addDays(back, 7)) after.push(back);
+    if (c.end && back > c.end) back = null;
+    var later = offs.filter(function (o) {
+      return o.date > d && o.date <= addDays(d, 28) && after.indexOf(o.date) === -1;
+    });
+
+    var breakNow = "";
+    if (during.length) {
+      var today = during[0].date === now.date ? (evening ? "tonight" : "today") : "";
+      var rest = during.filter(function (o) { return o.date !== now.date; }).map(function (o) { return dated(o.date); });
+      breakNow = '<p class="next-class-off"><b>On a break.</b> No class ' +
+        (today ? today + (rest.length ? " or on " + orList(rest) : "") : "on " + orList(rest)) + ".</p>";
+    }
+
+    var breakSoon = "";
+    if (after.length) {
+      breakSoon = '<div class="class-break">' +
+        '<p class="class-break-title">' + (d === now.date ? (evening ? "After tonight, " : "After today, ") : "Then ") +
+          (COUNT[after.length] || after.length + " weeks") + " off</p>" +
+        '<ul class="class-break-weeks">' +
+          after.map(function (w) {
+            var note = offNote(c, w);
+            return '<li><span class="class-break-date">' + dated(w) + '</span><span class="class-break-what">No class' +
+              (note ? ": " + esc(note) : "") + "</span></li>";
+          }).join("") +
+          (back ? '<li class="class-break-back"><span class="class-break-date">' + dated(back) +
+            '</span><span class="class-break-what">Back' + (lesson ? " for Lesson " + (lesson + 1) : "") +
+            ", in sha Allah</span></li>" : "") +
+        "</ul></div>";
+    }
 
     el.innerHTML =
-      '<p class="next-class-label">' + (d === c.start ? "First class" : "Next class") + "</p>" +
-      '<p class="next-class-day">' + when + esc(longDate(d, d.slice(0, 4) !== thisYear)) + "</p>" +
+      '<p class="next-class-label">' + (d === c.start ? "First class" : "Next class") +
+        (lesson ? '<span class="next-class-no">Lesson ' + lesson + "</span>" : "") + "</p>" +
+      '<p class="next-class-day">' + when + dated(d) + "</p>" +
       '<p class="next-class-time">' + timeLine(c, prayers, d) + "</p>" +
-      gaps.map(function (o) {
-        return '<p class="next-class-off">No class on ' + esc(longDate(o.date, o.date.slice(0, 4) !== thisYear)) +
-          (o.note ? ": " + esc(o.note) : ".") + "</p>";
+      breakNow + breakSoon +
+      later.map(function (o) {
+        return '<p class="next-class-off">No class on ' + dated(o.date) + (o.note ? ": " + esc(o.note) : ".") + "</p>";
       }).join("") +
       // When the book or the series finishes, in the file's own words around the date.
       (c.end
@@ -997,16 +1066,32 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* The class's lessons, in order: "Lesson 1" and its date, then whatever there
-     is for it (a title, a few lines, clips, notes). A lesson marked "pending" has
-     nothing to show yet and says its clips are being edited. Clips on the
+     is for it (a title, a few lines, clips, notes). With "numbered", every class
+     lists itself, from the start to the next one, which is marked "Tonight" (or
+     its day); "sessions" only adds what was shared from one, by its date. A
+     lesson with nothing to show yet says its clips are on the way. Clips on the
      masjid's YouTube channel whose title names the class ("youtube") and the
      lesson ("Lesson 2") file themselves under it; others with the class's name
      are listed after the lessons. */
-  function renderSessions(el, c, videos) {
+  function renderSessions(el, c, videos, prayers) {
     var now = londonClock();
     var byUrl = {}, used = {};
     videos.forEach(function (v) { byUrl[v.url] = v; });
-    var lessons = (c.sessions || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; })
+    var next = c.start ? nextClassDay(c, prayers, now) : null;
+    if (next && c.end && next > c.end) next = null;
+    var given = {};
+    var rows = (c.sessions || []).map(function (x) {
+      var copy = {};
+      for (var k in x) copy[k] = x[k];
+      return (given[x.date] = copy);
+    });
+    if (c.numbered && c.start) {
+      classDays(c, next || now.date).forEach(function (iso, i) {
+        if (!given[iso]) rows.push({ date: iso, lesson: i + 1 });
+        else if (given[iso].lesson == null) given[iso].lesson = i + 1;
+      });
+    }
+    var lessons = rows.sort(function (a, b) { return a.date < b.date ? -1 : 1; })
       .map(function (x) {
         var clips = (x.clips || []).concat(x.recording ? [x.recording] : []).map(function (url) {
           var v = byUrl[url];
@@ -1014,7 +1099,7 @@ document.addEventListener("DOMContentLoaded", function () {
           return { url: url, title: v ? v.title : "", thumb: v && v.thumb };
         });
         return { lesson: x.lesson, date: x.date, title: x.title, summary: x.summary, notes: x.notes,
-                 pending: x.pending, clips: clips };
+                 coming: x.date === next, clips: clips };
       });
     var extras = [];
     var word = String(c.youtube || "").toLowerCase();
@@ -1041,20 +1126,29 @@ document.addEventListener("DOMContentLoaded", function () {
         "<span>" + esc(k.title || "Watch the clip") + "</span></a></li>";
     }
 
+    var evening = isEvening(c);
+    function comingTag(iso) {
+      return iso === now.date ? (evening ? "Tonight" : "Today")
+        : iso === addDays(now.date, 1) ? "Tomorrow" : "Next class";
+    }
+
     el.innerHTML =
       (lessons.length ? '<ol class="lesson-list">' + lessons.map(function (x) {
-        var waiting = x.pending && !x.clips.length && !x.title && !x.summary && !x.notes;
-        return '<li class="lesson"' + (x.lesson ? ' id="lesson-' + esc(x.lesson) + '"' : "") + ">" +
+        var waiting = !x.coming && !x.clips.length && !x.title && !x.summary && !x.notes;
+        return '<li class="lesson' + (x.coming ? " lesson--coming" : "") + '"' +
+            (x.lesson ? ' id="lesson-' + esc(x.lesson) + '"' : "") + ">" +
           '<div class="lesson-head">' +
             "<h3>" + (x.lesson ? "Lesson " + esc(x.lesson) : esc(c.title)) + "</h3>" +
             '<p class="lesson-date">' + esc(longDate(x.date, true)) + "</p>" +
           "</div>" +
           '<div class="lesson-body">' +
+            (x.coming ? '<p class="lesson-coming"><span class="lesson-tag">' + comingTag(x.date) + "</span>" +
+              timeLine(c, prayers, x.date) + "</p>" : "") +
             (x.title ? '<p class="lesson-title">' + esc(x.title) + "</p>" : "") +
             (x.summary ? "<p>" + esc(x.summary) + "</p>" : "") +
             (x.clips.length ? '<ul class="lesson-clips">' + x.clips.map(clipHtml).join("") + "</ul>" : "") +
             (x.notes ? '<p class="links-row"><a href="' + esc(x.notes) + '">Read the notes</a></p>' : "") +
-            (waiting ? '<p class="lesson-pending"><span class="pending-chip">Clips being edited</span></p>' : "") +
+            (waiting ? '<p class="lesson-soon">Short clips from this lesson are being edited and will be uploaded soon, in sha Allah.</p>' : "") +
           "</div></li>";
       }).join("") + "</ol>" : "") +
       (extras.length ? '<ul class="session-list">' + extras.map(function (v) {
@@ -1116,8 +1210,8 @@ document.addEventListener("DOMContentLoaded", function () {
   if (listEls.length) {
     var videos = getJSON("assets/youtube.json").then(function (d) { return (d && d.videos) || []; }, function () { return []; });
     Array.prototype.forEach.call(listEls, function (el) {
-      Promise.all([classData(el.getAttribute("data-sessions")), videos])
-        .then(function (r) { renderSessions(el, r[0], r[1]); })
+      Promise.all([classData(el.getAttribute("data-sessions")), videos, prayerTimes().catch(function () { return null; })])
+        .then(function (r) { renderSessions(el, r[0], r[1], r[2]); })
         .catch(function () {
           el.innerHTML = '<p class="sessions-empty">This list could not be loaded. Please try again, or see the masjid&rsquo;s ' +
             '<a href="https://www.youtube.com/@MasjidAttarbiyaBirmingham" target="_blank" rel="noopener">YouTube channel</a>.</p>';

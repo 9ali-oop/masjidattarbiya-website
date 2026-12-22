@@ -1357,6 +1357,9 @@ strong { color: var(--ink); }
 .feature-next .next-class-day { font-size: 1.4rem; }
 .feature-next .next-class-time { font-size: 0.92rem; }
 .feature-next .next-class-off { margin-top: 10px !important; padding-top: 10px; font-size: 0.85rem; }
+.feature-next .class-break { margin-top: 12px; padding: 10px 14px 4px; }
+.feature-next .class-break-title { font-size: 1rem; }
+.feature-next .class-break-weeks li { padding: 6px 0; font-size: 0.84rem; }
 .feature-next .btn { align-self: flex-start; }
 @media (max-width: 960px) {
   .feature { grid-template-columns: 132px minmax(0, 1fr); gap: 22px 26px; }
@@ -1406,6 +1409,12 @@ strong { color: var(--ink); }
   .next-book-poster { max-width: 300px; }
 }
 
+/* Seerah Nights: bring a pen and paper, a band of its own between the class and its lessons. */
+.take-notes { text-align: center; }
+.take-notes-inner { max-width: 40rem; margin: 0 auto; }
+.take-notes h2 { margin-bottom: 10px; }
+.take-notes p { margin: 0; color: var(--ink-soft); }
+
 /* Seerah Nights: live questions during the class (/ask, on Slido). */
 .ask-box { display: flex; align-items: center; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; margin-top: 16px; padding: 16px 20px; background: var(--gold-light); border: 1px solid #ead9b3; border-radius: var(--radius); }
 .ask-box p { flex: 1 1 260px; margin: 0; color: var(--ink); }
@@ -1429,6 +1438,18 @@ strong { color: var(--ink); }
 .next-class-time b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 .next-class-off { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.92rem; color: var(--ink-soft); }
 .next-class-off + .next-class-off { margin-top: 4px !important; padding-top: 0; border-top: 0; }
+.next-class-off b { color: var(--ink); }
+/* The lesson's number beside "Next class". */
+.next-class-no { display: inline-block; margin-left: 10px; padding: 2px 9px; border-radius: 999px; background: var(--green-dark); color: var(--white); letter-spacing: 0.1em; vertical-align: 1px; }
+/* A break straight after the next class, week by week, down to the class it ends with. */
+.class-break { margin-top: 16px; padding: 14px 18px 8px; background: var(--gold-light); border: 1px solid #ead9b3; border-radius: 8px; }
+.next-class .class-break-title { font: 400 1.15rem/1.3 var(--font-head); color: var(--green-dark); text-wrap: balance; }
+.class-break-weeks { list-style: none; margin: 8px 0 0; padding: 0; }
+.class-break-weeks li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 8px 0; border-top: 1px solid #ead9b3; font-size: 0.92rem; }
+.class-break-date { color: var(--ink); font-weight: 600; }
+.class-break-what { color: var(--ink-soft); }
+.class-break-back .class-break-what { color: var(--green-dark); font-weight: 600; }
+.next-class-off + .class-break, .class-break + .next-class-off { margin-top: 14px !important; }
 @media (max-width: 480px) { .next-class { padding: 22px 20px 20px; } .next-class::before { left: 20px; } }
 
 /* Catch up: what was shared from each class, newest first. */
@@ -1454,11 +1475,11 @@ strong { color: var(--ink); }
 .lesson-clip { display: block; color: var(--ink); text-decoration: none; font-size: 0.88rem; line-height: 1.35; }
 .lesson-clip img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 6px; background: var(--green-ink); }
 .lesson-clip:hover span { color: var(--green-dark); text-decoration: underline; }
-/* Nothing to show yet: a quiet "being edited" label with a slow ring, still for reduced motion. */
-.pending-chip { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--border); font: 600 0.86rem/1.3 var(--font-body); color: var(--ink-soft); }
-.pending-chip::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(26, 112, 120, 0.2); border-top-color: var(--green-dark); animation: pending-turn 1.4s linear infinite; }
-@keyframes pending-turn { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .pending-chip::before { animation: none; } }
+/* Nothing shared yet: one quiet line. The next lesson: a "Tonight" tag and its time. */
+.lesson-soon { color: var(--ink-soft); font-size: 0.95rem; }
+.lesson-coming { color: var(--ink-soft); }
+.lesson-coming b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.lesson-tag { display: inline-block; margin-right: 10px; padding: 3px 10px; border-radius: 999px; background: var(--gold); color: var(--ink); font: 700 0.68rem/1.4 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 1px; }
 @media (max-width: 560px) { .lesson { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 /* The live-questions box is written hidden and shown only during a class. */
 [data-ask][hidden] { display: none !important; }
