@@ -978,9 +978,6 @@ document.addEventListener("DOMContentLoaded", function () {
     return out;
   }
 
-  function orList(items) {
-    return items.length < 2 ? items.join("") : items.slice(0, -1).join(", ") + " or " + items[items.length - 1];
-  }
   var COUNT = ["", "a week", "two weeks", "three weeks", "four weeks", "five weeks", "six weeks"];
 
   function renderNext(el, c, prayers) {
@@ -1024,30 +1021,27 @@ document.addEventListener("DOMContentLoaded", function () {
       return o.date > d && o.date <= addDays(d, 28) && after.indexOf(o.date) === -1;
     });
 
-    var breakNow = "";
-    if (during.length) {
-      var today = during[0].date === now.date ? (evening ? "tonight" : "today") : "";
-      var rest = during.filter(function (o) { return o.date !== now.date; }).map(function (o) { return dated(o.date); });
-      breakNow = '<p class="next-class-off"><b>On a break.</b> No class ' +
-        (today ? today + (rest.length ? " or on " + orList(rest) : "") : "on " + orList(rest)) + ".</p>";
-    }
-
-    var breakSoon = "";
-    if (after.length) {
-      breakSoon = '<div class="class-break">' +
-        '<p class="class-break-title">' + (d === now.date ? (evening ? "After tonight, " : "After today, ") : "Then ") +
-          (COUNT[after.length] || after.length + " weeks") + " off</p>" +
+    // A break set out week by week, down to the class it ends with.
+    function breakBox(title, weeks, backOn, backLesson) {
+      return '<div class="class-break"><p class="class-break-title">' + title + "</p>" +
         '<ul class="class-break-weeks">' +
-          after.map(function (w) {
+          weeks.map(function (w) {
             var note = offNote(c, w);
-            return '<li><span class="class-break-date">' + dated(w) + '</span><span class="class-break-what">No class' +
+            return '<li><span class="class-break-date">' + dated(w) + '</span><span class="class-break-what">' +
+              (w === now.date ? (evening ? "No class tonight" : "No class today") : "No class") +
               (note ? ": " + esc(note) : "") + "</span></li>";
           }).join("") +
-          (back ? '<li class="class-break-back"><span class="class-break-date">' + dated(back) +
-            '</span><span class="class-break-what">Back' + (lesson ? " for Lesson " + (lesson + 1) : "") +
+          (backOn ? '<li class="class-break-back"><span class="class-break-date">' + dated(backOn) +
+            '</span><span class="class-break-what">Back' + (backLesson ? " for Lesson " + backLesson : "") +
             ", in sha Allah</span></li>" : "") +
         "</ul></div>";
     }
+    var breakNow = during.length
+      ? breakBox("On a break", during.map(function (o) { return o.date; }), d, lesson) : "";
+    var breakSoon = after.length
+      ? breakBox((d === now.date ? (evening ? "After tonight, " : "After today, ") : "Then ") +
+          (COUNT[after.length] || after.length + " weeks") + " off", after, back, lesson ? lesson + 1 : 0)
+      : "";
 
     el.innerHTML =
       '<p class="next-class-label">' + (d === c.start ? "First class" : "Next class") +

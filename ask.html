@@ -56,7 +56,7 @@
         !(c.off || []).some(function (o) { return o.date === today; }) &&
         now >= (isha ? minutes(isha) - 30 : 18 * 60) && now < (isha ? minutes(isha) + 180 : 24 * 60);
       if (open) { say.textContent = "Taking you to the questions."; go.href = q.url; go.textContent = "Ask a question"; location.replace(q.url); }
-      else say.textContent = CLOSED;
+      else say.textContent = q.url ? CLOSED : "Questions aren't open at the moment.";
     })
     .catch(function () { say.textContent = CLOSED; });
 })();
