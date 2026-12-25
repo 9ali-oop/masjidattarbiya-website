@@ -728,6 +728,8 @@ document.addEventListener("DOMContentLoaded", function () {
     return { upcoming: upcoming, past: past };
   }
 
+  /* An event with a page of its own (photographs, a film) carries "page", the
+     page's clean address, and "page_label", the words of the link to it. */
   function eventHtml(ev) {
     return '<li class="event">' +
       '<div class="event-when">' +
@@ -736,12 +738,13 @@ document.addEventListener("DOMContentLoaded", function () {
       "</div>" +
       '<div class="event-body">' +
         (ev.kind ? '<span class="event-kind">' + esc(ev.kind) + "</span>" : "") +
-        "<h3>" + esc(ev.title) + "</h3>" +
+        "<h3>" + (ev.page ? '<a href="' + esc(ev.page) + '">' + esc(ev.title) + "</a>" : esc(ev.title)) + "</h3>" +
         "<p>" + esc(ev.summary) + "</p>" +
         (ev.credit ? '<span class="event-with">' + esc(ev.credit) + "</span>" : "") +
+        (ev.page ? '<p class="event-more"><a class="more" href="' + esc(ev.page) + '">' + esc(ev.page_label || "More about this event") + "</a></p>" : "") +
       "</div>" +
       (ev.image
-        ? '<a class="event-poster" href="' + esc(ev.image) + '" title="Open the poster full size">' +
+        ? '<a class="event-poster" href="' + esc(ev.page || ev.image) + '" title="' + (ev.page ? esc(ev.page_label || ev.title) : "Open the poster full size") + '">' +
           '<img src="' + esc(ev.image) + '" alt="' + esc(ev.image_alt || "") + '" loading="lazy" width="560" height="700" /></a>'
         : "") +
     "</li>";
@@ -796,7 +799,7 @@ document.addEventListener("DOMContentLoaded", function () {
         (ev.image
           ? '<img class="feed-thumb" src="' + esc(ev.image) + '" alt="" loading="lazy" width="72" height="90" />'
           : dateLeaf(ev)) +
-        "<div><h4>" + esc(ev.title) + "</h4>" +
+        "<div><h4>" + (ev.page ? '<a href="' + esc(ev.page) + '">' + esc(ev.title) + "</a>" : esc(ev.title)) + "</h4>" +
         '<p class="feed-meta"><b>' + (upcoming ? "Coming up" : esc(ev.kind)) + "</b> &middot; " +
         esc(formatWhen(ev)) + "</p></div></li>";
     }).join("") + "</ul>";

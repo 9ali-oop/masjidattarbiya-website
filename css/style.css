@@ -2068,6 +2068,48 @@ html.lb-open { overflow: hidden; }
 }
 
 /* ==========================================================================
+   An event's own page (graduation-2026.html)
+   Photographs from one day, in a few parts, and a short film. Each row of
+   pictures is as tall as its pictures allow: every picture keeps its own
+   shape (--r is its width over its height), so nothing is cropped and no two
+   rows look the same. Square corners, no frames, no captions.
+   ========================================================================== */
+.event-body .event-more { margin-top: 10px; }
+.event-body h3 a, .feed-item h4 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.event-body h3 a:hover, .feed-item h4 a:hover { color: var(--green-dark); }
+
+.grad { max-width: 940px; }
+.grad-jump ul { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 34px; padding: 0 0 18px; list-style: none; border-bottom: 1px solid var(--border); }
+.grad-jump a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--green-dark); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.grad-jump a:hover { color: var(--green-ink); }
+.grad-part { padding-bottom: 44px; scroll-margin-top: 96px; }
+.grad-part + .grad-part { padding-top: 40px; border-top: 1px solid var(--border); }
+.grad-part h2 { margin: 0 0 12px; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); line-height: 1.1; }
+.grad-part > p { max-width: 38em; margin: 0 0 14px; }
+.grad-row { display: flex; align-items: flex-start; gap: 8px; }
+.grad-row + .grad-row { margin-top: 8px; }
+.g { position: relative; flex: calc(var(--r) * 10) 1 0; min-width: 0; margin: 0; aspect-ratio: var(--r); overflow: hidden; background: var(--green-light); }
+.g a { position: absolute; inset: 0; display: block; cursor: zoom-in; }
+.g img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.g a:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.grad .set-note { margin-top: 0; }
+
+.grad-film { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: center; scroll-margin-top: 96px; }
+.grad-film h2 { margin-bottom: 12px; }
+.grad-film p { max-width: 34em; }
+.grad-film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: var(--green-ink); }
+
+@media (max-width: 640px) {
+  /* On a phone a row breaks where it must: two upright pictures share a line,
+     a wide one takes a line to itself. */
+  .grad-row { flex-wrap: wrap; gap: 6px; }
+  .grad-row + .grad-row { margin-top: 6px; }
+  .g { flex-basis: calc(var(--r) * 140px); }
+  .grad-film { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .grad-film video { max-width: 300px; margin: 0 auto; }
+}
+
+/* ==========================================================================
    Motion
    ========================================================================== */
 

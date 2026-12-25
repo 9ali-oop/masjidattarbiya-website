@@ -384,6 +384,45 @@ in four places**: that list, the events page, the prayer times aside and the cla
 cannot keep ending at 17:30 for long**: Maghrib in Birmingham passes 17:30 around the third
 week of February, so it will need a new time before then (ask the masjid).
 
+### An event with a page of its own (/graduation-2026) - DRAFT, not yet approved
+
+Drafted 25 December 2026 for Ali, who asked for a photo gallery of the madrasah's graduation
+(Saturday 19 December 2026), the highlights film on the same page, and a way in from the events
+page. **Not approved for publishing until Ali says so; the open questions are at the end.**
+
+- **An event links to its page with two new fields in `assets/events.json`:** `page` (the
+  page's clean address, e.g. `graduation-2026`) and `page_label` (the link's words,
+  "Photographs and film"). `eventHtml` then links the title, adds the labelled link under the
+  summary and sends the poster to the page; the homepage's feed links the title.
+  `check_events.py` checks the page exists. Events without `page` are unchanged.
+- **`graduation-2026.html`** (in `sync_chrome.py` under Events, and in the sitemap): the teal
+  heading band, links to the page's parts, 23 photographs in four parts (the hall, recitation
+  and talks, certificates and prizes, completing the Qur'an), then the film. The photographs
+  are in `assets/graduation-2026/` (long edge 1920 at most, never enlarged) with 960px copies
+  in `g/`, no camera data. Rows are `.grad-row` with `.g` figures: each carries `--r`, its
+  width over its height, so a row's pictures share a height and **nothing is cropped**; on a
+  phone a row wraps. All 23 open in the viewer as one set (`data-lightbox="graduation"`).
+- **Faces yes, names no** (Ali, 24 December 2026; he confirmed the parents' permission on 23
+  December). Every certificate whose name could be read is blurred in the photograph itself,
+  and each was checked close up. No student or teacher is named in the copy, the alt text or
+  the file names. The page carries the "Ask us to remove a photo" line.
+- **The film** is the masjid's own two-minute reel, `highlights.mp4` (720x1280, 29.5MB, with
+  sound), with `highlights.jpg` as its poster: a plain `<video controls preload="none">`, so
+  nothing downloads until a visitor presses play, and nothing comes from a third party. It is
+  **the one video with sound on the site**, against "Clips are silent loops" below, because
+  Ali asked for the film to be watched on the page.
+- The facts on the page (12 students completed the Qur'an, over 40 completed the Qaidah) are
+  Ali's, 23 December 2026. Say "completed the Qur'an", never "memorised" or "hafiz".
+- The event's card `assets/events/graduation-2026.jpg` and the link preview `-og.jpg` are the
+  ceremony's banner over the stage, with nobody in them.
+- **Open, for Ali, before this is published:** (1) the film shows certificate names, and Ali
+  said on 25 December 2026 that they stay ("show cert names"), so it is the reel as it is; it
+  also carries one teacher's name tag, and its nasheeds have no permission on record; the
+  photographs keep their name blurs (Ali, the same day); (2) the teachers and volunteers in the photographs, him
+  included, should be content to be shown; (3) settled: the prizes for Islamic Studies are in
+  Ali's own words to camera on the day (top performers, full marks in the exam); (4) whether a video with sound on the site is what he
+  wants, or a link to YouTube.
+
 ### Classes with a page of their own (/seerah, /aqeedah, /names)
 
 Seerah Nights came first (below); the sisters' Aqeedah class (`aqeedah.html`) and the Names of
