@@ -19,6 +19,36 @@ function getJSON(url) {
   });
 }
 
+/* Drafts: work that is finished but not yet approved (a lesson's text, clips and
+   quiz) is kept in assets/drafts/ and shown only on a device that has opened a
+   page once with ?preview=<the word below>; ?preview=off undoes it. Everyone else
+   gets the page exactly as published. This hides drafts from ordinary visitors
+   and nothing more: the files are public, and the word is readable here. */
+var DRAFTS = (function () {
+  var WORD = "scOYrIdLwrhP", KEY = "atb-drafts", q = null, on = false;
+  try { q = new URLSearchParams(location.search).get("preview"); } catch (e) { /* old browser: no drafts */ }
+  try {
+    if (q === WORD) localStorage.setItem(KEY, "1");
+    if (q === "off") localStorage.removeItem(KEY);
+    on = localStorage.getItem(KEY) === "1";
+  } catch (e) { /* no storage: the link still works for this one visit */ }
+  return q === WORD || (on && q !== "off");
+})();
+
+(function () {
+  if (!DRAFTS) return;
+  // What the published page says and what the draft says, side by side in the markup.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-drafts]"), function (el) {
+    el.hidden = el.getAttribute("data-drafts") !== "show";
+  });
+  var note = document.createElement("p");
+  note.className = "drafts-note";
+  note.setAttribute("role", "note");
+  note.innerHTML = "<b>Preview.</b> You are seeing drafts that are not on the public website yet. " +
+    '<a href="?preview=off">Leave the preview</a>';
+  document.body.insertBefore(note, document.body.firstChild);
+})();
+
 /* The week's prayer times, asked for once however many parts of a page use them. */
 var prayerTimesAsked;
 function prayerTimes() {
@@ -1062,6 +1092,102 @@ document.addEventListener("DOMContentLoaded", function () {
         : "");
   }
 
+  /* A lesson's quiz: multiple-choice questions from "quiz" in the class's file
+     (q, options, answer: which option is right, and an optional "why" and
+     "source" shown once it is answered). Every time it starts, the questions
+     and each question's answers are put in a new order, so no two goes look
+     alike. One question shows at a time, the right answer is marked as soon as
+     one is chosen (in words, never by colour alone), and the score comes at the
+     end. Nothing is stored and nothing is sent anywhere. */
+  function shuffled(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function quizIntro(box, quiz, name) {
+    box.innerHTML = '<h4 class="quiz-title">Test yourself</h4>' +
+      '<p class="quiz-lede">' + quiz.length + " questions on " + esc(name) +
+      ". Your score is shown at the end.</p>" +
+      '<button type="button" class="btn btn-teal btn-small">Start the quiz</button>';
+    box.querySelector("button").addEventListener("click", function () { quizRun(box, quiz, name); });
+  }
+
+  function quizRun(box, quiz, name) {
+    var order = shuffled(quiz), at = 0, score = 0;
+
+    function ask() {
+      var item = order[at];
+      var options = shuffled(item.options.map(function (text, i) {
+        return { text: text, right: i === item.answer };
+      }));
+      box.innerHTML = '<p class="quiz-count">Question ' + (at + 1) + " of " + order.length + "</p>" +
+        '<h4 class="quiz-q" tabindex="-1">' + esc(item.q) + "</h4>" +
+        '<ul class="quiz-options">' + options.map(function (o, i) {
+          return '<li><button type="button" class="quiz-option" data-i="' + i + '"><span>' + esc(o.text) + "</span></button></li>";
+        }).join("") + "</ul>" +
+        '<div class="quiz-after" aria-live="polite"></div>';
+      var buttons = box.querySelectorAll(".quiz-option");
+      Array.prototype.forEach.call(buttons, function (b) {
+        b.addEventListener("click", function () {
+          if (box.querySelector(".quiz-option[aria-disabled]")) return;   // already answered
+          var chosen = options[Number(b.getAttribute("data-i"))];
+          if (chosen.right) score++;
+          Array.prototype.forEach.call(buttons, function (other) {
+            var o = options[Number(other.getAttribute("data-i"))];
+            other.setAttribute("aria-disabled", "true");
+            if (o.right) {
+              other.className += " is-right";
+              other.insertAdjacentHTML("beforeend", '<b class="quiz-mark">Correct answer</b>');
+            } else if (other === b) {
+              other.className += " is-wrong";
+              other.insertAdjacentHTML("beforeend", '<b class="quiz-mark">Your answer</b>');
+            }
+          });
+          var last = at === order.length - 1;
+          var after = box.querySelector(".quiz-after");
+          after.innerHTML = '<p class="quiz-result"><b>' + (chosen.right ? "Correct." : "Not quite.") + "</b>" +
+              (item.why ? " " + esc(item.why) : "") + "</p>" +
+            (item.source ? '<p class="quiz-source">' + esc(item.source) + "</p>" : "") +
+            '<button type="button" class="btn btn-teal btn-small">' + (last ? "See your score" : "Next question") + "</button>";
+          var next = after.querySelector("button");
+          next.addEventListener("click", function () {
+            at++;
+            if (at < order.length) ask(); else finish();
+          });
+          next.focus({ preventScroll: true });
+        });
+      });
+      if (at > 0) box.querySelector(".quiz-q").focus({ preventScroll: true });
+      keepInView();
+    }
+
+    function finish() {
+      var all = score === order.length;
+      box.innerHTML = '<p class="quiz-count">' + esc(name) + "</p>" +
+        '<h4 class="quiz-score" tabindex="-1">You scored ' + score + " out of " + order.length + "</h4>" +
+        '<p class="quiz-lede">' + (all ? "Full marks, ma sha Allah."
+          : "Have another go whenever you like.") + "</p>" +
+        '<button type="button" class="btn ' + (all ? "btn-line" : "btn-teal") + ' btn-small">Try again</button>';
+      box.querySelector("button").addEventListener("click", function () { quizRun(box, quiz, name); });
+      box.querySelector(".quiz-score").focus({ preventScroll: true });
+      keepInView();
+    }
+
+    // A long question after a short one can leave the box's top above the screen.
+    function keepInView() {
+      var r = box.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.6) {
+        box.scrollIntoView({ block: "start", behavior: "auto" });
+      }
+    }
+
+    ask();
+  }
+
   /* The class's lessons, in order: "Lesson 1" and its date, then whatever there
      is for it (a title, a few lines, clips, notes). With "numbered", every class
      lists itself, from the start to the next one, which is marked "Tonight" (or
@@ -1096,6 +1222,7 @@ document.addEventListener("DOMContentLoaded", function () {
           return { url: url, title: v ? v.title : "", thumb: v && v.thumb };
         });
         return { lesson: x.lesson, date: x.date, title: x.title, summary: x.summary, notes: x.notes,
+                 points: x.points || [], quiz: x.quiz || [], films: x.films || [],
                  coming: x.date === next, clips: clips };
       });
     var extras = [];
@@ -1123,6 +1250,20 @@ document.addEventListener("DOMContentLoaded", function () {
         "<span>" + esc(k.title || "Watch the clip") + "</span></a></li>";
     }
 
+    // A lesson's own short clips, kept on this site: upright videos in a row that
+    // scrolls sideways. Nothing downloads until a visitor presses play.
+    function filmsHtml(x) {
+      var n = x.films.length;
+      return '<div class="lesson-films">' +
+        '<p class="films-head">' + (n === 1 ? "A short clip from this lesson" : n + " short clips from this lesson") + "</p>" +
+        '<ul class="films" tabindex="0" aria-label="Clips from lesson ' + esc(x.lesson || "") + '">' +
+        x.films.map(function (f) {
+          return "<li><video controls playsinline preload=\"none\" poster=\"" + esc(f.poster) + "\" width=\"720\" height=\"1280\"" +
+            " aria-label=\"" + esc(f.title) + "\"><source src=\"" + esc(f.src) + "\" type=\"video/mp4\" /></video>" +
+            '<p class="film-title">' + esc(f.title) + (f.length ? ' <span>' + esc(f.length) + "</span>" : "") + "</p></li>";
+        }).join("") + "</ul></div>";
+    }
+
     var evening = isEvening(c);
     function comingTag(iso) {
       return iso === now.date ? (evening ? "Tonight" : "Today")
@@ -1131,7 +1272,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     el.innerHTML =
       (lessons.length ? '<ol class="lesson-list">' + lessons.map(function (x) {
-        var waiting = !x.coming && !x.clips.length && !x.title && !x.summary && !x.notes;
+        // A lesson that has happened and has no clips yet says they are on the way,
+        // whatever else it has (a title, its key points, a quiz).
+        var waiting = !x.coming && !x.clips.length && !x.films.length;
         return '<li class="lesson' + (x.coming ? " lesson--coming" : "") + '"' +
             (x.lesson ? ' id="lesson-' + esc(x.lesson) + '"' : "") + ">" +
           '<div class="lesson-head">' +
@@ -1143,9 +1286,13 @@ document.addEventListener("DOMContentLoaded", function () {
               timeLine(c, prayers, x.date) + "</p>" : "") +
             (x.title ? '<p class="lesson-title">' + esc(x.title) + "</p>" : "") +
             (x.summary ? "<p>" + esc(x.summary) + "</p>" : "") +
+            (x.points.length ? '<details class="lesson-points"><summary>Key points</summary><ul>' +
+              x.points.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></details>" : "") +
+            (x.films.length ? filmsHtml(x) : "") +
             (x.clips.length ? '<ul class="lesson-clips">' + x.clips.map(clipHtml).join("") + "</ul>" : "") +
             (x.notes ? '<p class="links-row"><a href="' + esc(x.notes) + '">Read the notes</a></p>' : "") +
             (waiting ? '<p class="lesson-soon">Short clips from this lesson are being edited and will be uploaded soon, in sha Allah.</p>' : "") +
+            (x.quiz.length ? '<div class="quiz" data-quiz="' + esc(x.lesson || x.date) + '"></div>' : "") +
           "</div></li>";
       }).join("") + "</ol>" : "") +
       (extras.length ? '<ul class="session-list">' + extras.map(function (v) {
@@ -1156,6 +1303,17 @@ document.addEventListener("DOMContentLoaded", function () {
           "<h3>" + esc(v.title) + '</h3><p class="links-row"><a href="' + esc(v.url) + '" target="_blank" rel="noopener">Watch it</a></p>' +
           "</div></li>";
       }).join("") + "</ul>" : "");
+
+    // One clip at a time: starting one pauses the others.
+    el.addEventListener("play", function (e) {
+      if (!e.target.matches || !e.target.matches(".films video")) return;
+      Array.prototype.forEach.call(el.querySelectorAll(".films video"), function (v) { if (v !== e.target) v.pause(); });
+    }, true);
+
+    lessons.forEach(function (x) {
+      var box = x.quiz.length && el.querySelector('[data-quiz="' + (x.lesson || x.date) + '"]');
+      if (box) quizIntro(box, x.quiz, x.lesson ? "Lesson " + x.lesson : c.title);
+    });
 
     // A link such as seerah#lesson-2 arrives before the list exists: go there now.
     var target = location.hash && document.getElementById(location.hash.slice(1));
@@ -1183,7 +1341,11 @@ document.addEventListener("DOMContentLoaded", function () {
   // Each class's file is asked for once, however many parts of the page use it.
   var files = {};
   function classData(id) {
-    return files[id] || (files[id] = getJSON("assets/classes/" + encodeURIComponent(id) + ".json"));
+    if (files[id]) return files[id];
+    var name = encodeURIComponent(id) + ".json";
+    function published() { return getJSON("assets/classes/" + name); }
+    // In a preview, the class's draft file stands in for the published one, where there is one.
+    return (files[id] = DRAFTS ? getJSON("assets/drafts/" + name).then(null, published) : published());
   }
 
   Array.prototype.forEach.call(nextEls, function (el) {
