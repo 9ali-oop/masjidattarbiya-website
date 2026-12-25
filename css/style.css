@@ -1567,6 +1567,22 @@ strong { color: var(--ink); }
 .whats-new small { display: block; font-size: 0.85rem; line-height: 1.4; color: var(--ink-soft); }
 .whats-new a:hover strong { color: var(--green-ink); }
 @media (max-width: 560px) { .whats-new { right: 12px; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; } }
+.whats-new:focus { outline: none; }
+/* Opened from "What's new" in the top bar, it hangs under that link and scrolls away with the page. */
+.whats-new--drop { position: absolute; bottom: auto; z-index: 70; }
+.topbar-new { display: inline-flex; align-items: center; gap: 7px; height: 100%; padding: 0; border: 0; background: none; color: var(--white); font: 600 0.84rem/1 var(--font-body); white-space: nowrap; cursor: pointer; }
+.topbar-new:hover { text-decoration: underline; }
+.new-count { display: inline-block; min-width: 19px; padding: 0 5px; border-radius: 999px; background: var(--gold-light); color: var(--gold-text); font: 700 0.7rem/19px var(--font-body); text-align: center; box-shadow: inset 0 0 0 1px #ead9b3; }
+.new-count[hidden] { display: none; }
+.nav-new-item { display: none; }
+.nav-new-open { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 14px 0; border: 0; background: none; color: var(--ink); font: 600 1rem/1.5 var(--font-body); text-align: left; cursor: pointer; }
+.nav-toggle { position: relative; }
+.nav-toggle-count { position: absolute; top: -7px; right: -7px; display: none; }
+@media (max-width: 640px) {
+  .topbar-new { display: none; }
+  .nav-new-item { display: block; }
+  .nav-toggle-count:not([hidden]) { display: inline-block; }
+}
 @media print { .whats-new { display: none; } }
 
 /* The same notice as a pop-up, the first time a device meets it. Closed, it

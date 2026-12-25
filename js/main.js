@@ -98,12 +98,14 @@ function londonClock() {
    see timesChange below.
 
    A notice with a "new" name says that something has been added to the site
-   (a lesson's clips, an event's photographs). Those show together as one small
-   card in the corner of every page, each a link to its page, until the visitor
-   closes the card, follows the link or opens that page; that is remembered on
-   the device (atb-closed-new-<name>). Without storage it is not shown at all,
-   so nobody gets it on every page. One marked "draft" shows only in a preview
-   (DRAFTS, above), for news of something that is itself still a draft. */
+   (a lesson's clips, an event's photographs). The first time a device meets
+   one, they show together as one small card in the corner, each a link to its
+   page (atb-seen-new-<name>). After that they live under "What's new" in the
+   top bar (the phone menu on a small screen), with a count of those not yet
+   opened; closing the card, following a link, opening the list or opening that
+   page counts as opened (atb-closed-new-<name>). Without storage there is only
+   the link. One marked "draft" shows only in a preview (DRAFTS, above), for
+   news of something that is itself still a draft. */
 (function () {
   var boxes = document.querySelectorAll(".notices");
   var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -196,43 +198,128 @@ function londonClock() {
     if (!still && card.animate) card.animate([{ transform: "scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "ease-out" });
   }
 
-  function showNew(items) {
-    if (!store || fromPayment) return;
-    var here = location.pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/, "") || "index";
-    items = items.filter(function (n) {
-      if (!n.link || (n.draft && !(typeof DRAFTS !== "undefined" && DRAFTS))) return false;
-      if (store.getItem("atb-closed-new-" + n["new"])) return false;
-      // Someone already on the page it points to has seen what is new.
-      if ((n.link.split(/[?#]/)[0] || "index") === here) { remember("atb-closed-new-" + n["new"]); return false; }
-      return true;
+  function showNew(all) {
+    all = all.filter(function (n) {
+      return n.link && (!n.draft || (typeof DRAFTS !== "undefined" && DRAFTS));
     }).slice(0, 3);
-    if (!items.length) return;
-    var card = document.createElement("aside");
-    card.className = "whats-new";
-    card.setAttribute("aria-label", "New on the site");
-    card.innerHTML = '<p class="whats-new-head">New on the site</p>' +
-      '<button type="button" class="whats-new-close" aria-label="Close"><span aria-hidden="true">&times;</span></button><ul>' +
-      items.map(function (n, i) {
-        return '<li><a href="' + esc(n.link) + '" data-i="' + i + '">' +
-          (n.image ? '<img src="' + esc(n.image) + '" alt="" width="48" height="48">' : "") +
-          "<span><strong>" + esc(n.title) + "</strong>" + (n.text ? "<small>" + esc(n.text) + "</small>" : "") + "</span></a></li>";
-      }).join("") + "</ul>";
-    card.querySelector(".whats-new-close").addEventListener("click", function () {
-      items.forEach(function (n) { remember("atb-closed-new-" + n["new"]); });
-      card.parentNode.removeChild(card);
-    });
-    card.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest("a[data-i]");
-      if (a) remember("atb-closed-new-" + items[+a.getAttribute("data-i")]["new"]);
-    });
-    // It waits a moment, and for any pop-up to be closed, so it never lands on top of one.
-    function show() {
-      var open = document.querySelector("dialog[open]");
-      if (open) { open.addEventListener("close", function () { setTimeout(show, 600); }, { once: true }); return; }
-      document.body.appendChild(card);
-      if (!still && card.animate) card.animate([{ transform: "translateY(14px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "ease-out" });
+    if (!all.length) return;
+    var here = location.pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/, "") || "index";
+    function key(kind, n) { return "atb-" + kind + "-new-" + n["new"]; }
+    // Without storage everything counts as seen: no card and no count, only the link.
+    function has(kind, n) { return !store || !!store.getItem(key(kind, n)); }
+    function unseen() { return all.filter(function (n) { return !has("closed", n); }); }
+    function drop(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+    // Someone already on the page an item points to has seen what is new.
+    all.forEach(function (n) { if ((n.link.split(/[?#]/)[0] || "index") === here) remember(key("closed", n)); });
+
+    // The count of what this device has not opened yet, wherever it is shown.
+    var marks = [];
+    function mark(cls) { var m = document.createElement("span"); m.className = cls; marks.push(m); return m; }
+    function refresh() {
+      var c = unseen().length;
+      marks.forEach(function (m) {
+        m.hidden = !c;
+        m.innerHTML = c ? '<span aria-hidden="true">' + c + '</span><span class="visually-hidden"> (' + c + " new)</span>" : "";
+      });
     }
-    setTimeout(show, 1200);
+
+    function build(items, onClose) {
+      var el = document.createElement("aside");
+      el.className = "whats-new";
+      el.setAttribute("aria-label", "New on the site");
+      el.innerHTML = '<p class="whats-new-head">New on the site</p>' +
+        '<button type="button" class="whats-new-close" aria-label="Close"><span aria-hidden="true">&times;</span></button><ul>' +
+        items.map(function (n, i) {
+          return '<li><a href="' + esc(n.link) + '" data-i="' + i + '">' +
+            (n.image ? '<img src="' + esc(n.image) + '" alt="" width="48" height="48">' : "") +
+            "<span><strong>" + esc(n.title) + "</strong>" + (n.text ? "<small>" + esc(n.text) + "</small>" : "") + "</span></a></li>";
+        }).join("") + "</ul>";
+      el.querySelector(".whats-new-close").addEventListener("click", onClose);
+      el.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[data-i]");
+        if (a) { remember(key("closed", items[+a.getAttribute("data-i")])); refresh(); }
+      });
+      return el;
+    }
+    function rise(el) {
+      if (!still && el.animate) el.animate([{ transform: "translateY(10px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 280, easing: "ease-out" });
+    }
+
+    /* The list's home: "What's new" in the top bar, and in the phone menu where
+       the top bar has no room (the count then sits on the menu button). It lists
+       everything current, opened or not, so a card closed by accident is not lost. */
+    var card = null, panel = null, from = null;
+    var toggle = document.querySelector(".nav-toggle");
+    function shut(back) {
+      drop(panel); panel = null;
+      if (from) {
+        from.setAttribute("aria-expanded", "false");
+        if (back !== false) (from.offsetParent ? from : toggle || from).focus();
+      }
+      from = null;
+    }
+    function open(btn) {
+      drop(card); card = null;
+      var inMenu = btn.className === "nav-new-open";
+      if (inMenu && toggle && toggle.getAttribute("aria-expanded") === "true") toggle.click();
+      panel = build(all, function () { shut(); });
+      panel.tabIndex = -1;
+      var r = btn.getBoundingClientRect();
+      if (!inMenu && r.width) {
+        panel.className += " whats-new--drop";
+        panel.style.top = Math.round(r.bottom + window.pageYOffset + 8) + "px";
+        panel.style.right = Math.max(12, Math.round(document.documentElement.clientWidth - r.right)) + "px";
+      }
+      document.body.appendChild(panel);
+      from = btn;
+      btn.setAttribute("aria-expanded", "true");
+      all.forEach(function (n) { remember(key("seen", n)); remember(key("closed", n)); });
+      refresh();
+      panel.focus();
+      rise(panel);
+    }
+    function opener(cls) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = cls;
+      b.setAttribute("aria-expanded", "false");
+      b.appendChild(document.createTextNode("What's new"));
+      b.appendChild(mark("new-count"));
+      b.addEventListener("click", function () { if (panel) shut(); else open(b); });
+      return b;
+    }
+    var bar = document.querySelector(".topbar-inner"), menu = document.querySelector("#main-nav ul");
+    if (bar) bar.insertBefore(opener("topbar-new"), bar.querySelector(".topbar-madrasah"));
+    if (menu) {
+      var li = document.createElement("li");
+      li.className = "nav-new-item";
+      li.appendChild(opener("nav-new-open"));
+      menu.appendChild(li);
+    }
+    if (toggle) toggle.appendChild(mark("new-count nav-toggle-count"));
+    refresh();
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel) shut(); });
+    document.addEventListener("click", function (e) {
+      if (panel && !panel.contains(e.target) && !(from && from.contains(e.target))) shut(false);
+    });
+
+    /* The card: once on a device for each new thing, a moment after the page
+       loads and never on top of a pop-up. After that the count carries it. */
+    var fresh = fromPayment ? [] : unseen().filter(function (n) { return !has("seen", n); });
+    if (!fresh.length) return;
+    setTimeout(function show() {
+      var dlg = document.querySelector("dialog[open]");
+      if (dlg) { dlg.addEventListener("close", function () { setTimeout(show, 600); }, { once: true }); return; }
+      if (panel) return;
+      card = build(fresh, function () {
+        fresh.forEach(function (n) { remember(key("closed", n)); });
+        drop(card); card = null;
+        refresh();
+      });
+      document.body.appendChild(card);
+      fresh.forEach(function (n) { remember(key("seen", n)); });
+      rise(card);
+    }, 1200);
   }
 
   function showBanner(n) {
