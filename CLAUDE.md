@@ -341,16 +341,26 @@ never see it.
 **"New on the site": a notice with a `new` name** (Ali, 25 December 2026: "a mini pop up /
 notification, so that someone would know there is new activity... alertful but subtle"). It
 says something has been added (a lesson's clips, an event's photographs) and needs a `link` to
-a page of this site, with an optional `image` under `assets/`. All current ones show together
-as one small white card in the bottom corner of every page (`.whats-new`: a gold line on top,
-"New on the site", each item a thumbnail, a title and one short line), a moment after the page
-loads and never over a pop-up. It goes for good on that device when the visitor closes it,
-follows the link or opens that page (`atb-closed-new-<name>`); without storage it is never
-shown. Keep titles under 48 characters and text under 70; `check_notices.py` checks that, the
-link and the image. **`"draft": true` shows it only in a preview** (see "Drafts, and the
-preview link"). Both of the first two, the graduation page and Seerah Nights lesson 2, are
-drafts: Ali asked for the notification "just [on the] preview link" for now. To show one to
-everyone, delete its `draft` line (the lesson 2 one only once lesson 2 itself is published).
+a page of this site, with an optional `image` under `assets/`. It works like a notification,
+in two parts, both made by `showNew` in `js/main.js`:
+- **The card.** The first time a device meets a new thing, the current ones show together as
+  one small white card in the bottom corner (`.whats-new`: a gold line on top, "New on the
+  site", each item a thumbnail, a title and one short line), a moment after the page loads and
+  never over a pop-up. Once per device for each item (`atb-seen-new-<name>`), not on every page.
+- **Its home, "What's new".** While any are current, a "What's new" button sits in the top bar
+  (on a phone, last in the menu, with the count on the menu button), with a small count of the
+  items this device has not opened. It opens the same list, everything current, so a card closed
+  by accident is not lost: under the button on a wide screen, at the bottom on a phone; Escape,
+  the cross or a tap outside closes it. Closing the card, following a link, opening the list or
+  opening an item's page counts as opened (`atb-closed-new-<name>`) and clears the count. With
+  nothing current there is no button at all, and without script or storage no card and no count.
+Keep it rare: three at most, a few weeks each (`until`), only for things added to the site; a
+changed time is a banner. Titles under 48 characters, text under 70; `check_notices.py` checks
+that, the link and the image. **`"draft": true` shows an item only in a preview** (see "Drafts,
+and the preview link"). Both of the first two, the graduation page and Seerah Nights lesson 2,
+are drafts, so for now the card and the button exist only in the preview: Ali asked for it "just
+[on the] preview link". To show one to everyone, delete its `draft` line (the lesson 2 one only
+once lesson 2 itself is published).
 
 **A jama'at time that moves gets the same banner by itself** (Ali, 9 November 2026: "if a
 prayer time is going to change the next day, add a little pop-up warning that the user can X").
