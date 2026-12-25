@@ -567,7 +567,7 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   edited" chip with its turning ring, which he found silly.) `pending` is no longer needed.
   **The masjid is not sharing full recordings of the lessons for now, only short clips, which
   are being edited** (Ali, 15 December 2026, after a sister asked when the recordings would be
-  out); the section says so in a line, and **where the clips will be posted is not decided**.
+  out); the section said so in a line until 25 December 2026, when Ali asked for that sentence to go; the clips are kept on this site (`films`, below).
 - **"Bring a pen and paper"** (`#notes`), a cream band between the class and its lessons (Ali,
   22 December 2026): to take notes, since there is usually a short quiz at the end of the
   lesson. Under it, a saying on writing knowledge down, which Ali asked us to find (22 December
@@ -591,6 +591,49 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   `time`, a session in the future or sharing nothing, a session that is not one of the class's
   Tuesdays or whose lesson number disagrees with the count, a recording that is not YouTube, a
   missing notes file, and phone numbers, emails or bank details in any text.
+- **Drafts, and the preview link (25 December 2026).** Ali asked for a link on the masjid's own
+  address that shows work waiting for approval, to send to the people reviewing it, while
+  everyone else sees the page as published. `DRAFTS` at the top of `js/main.js` is true on a
+  device that has opened any page once with `?preview=<the word written there>` (remembered in
+  `localStorage` as `atb-drafts`; `?preview=off`, or the "Leave the preview" link in the cream
+  line at the top, undoes it). In a preview a class page reads `assets/drafts/<id>.json` in
+  place of `assets/classes/<id>.json` (and falls back to it where there is no draft), and any
+  element marked `data-drafts="show"` (written `hidden`) is shown while `data-drafts="hide"` is
+  hidden, so a sentence can have its published and its draft wording side by side in the markup.
+  **It hides, it does not protect:** the draft file and its clips are public files in a public
+  repository and the word is readable in the script, so nothing goes in a draft that must not
+  be seen at all. This word is a different one from the maintenance notice's (`js/gate.js`).
+  `check_events.py` checks a draft like a published class file and fails if it differs from
+  the published one in anything but `sessions`. **To publish a draft:** move its `sessions`
+  into the published file (for Seerah Nights, `DRAFT = False` in the lessons script, which
+  is kept outside this repo), delete the draft, and make the `data-drafts="show"` wording
+  the page's own. **Now in draft:** Seerah Nights lessons 1 and 2 (titles, summaries, key
+  points, quizzes) and lesson 2's six clips, waiting for Ustadh Anas's review and Ali's yes.
+- **A lesson's key points and quiz (drafted 25 December 2026, DRAFT until Ustadh Anas has
+  reviewed them and Ali says publish).** Ali, 25 December 2026: no full-length lecture goes
+  online, because a long recording can be cut up and taken out of context; each lesson gets a
+  title, what it covered, its key points, short clips and a short multiple-choice quiz whose
+  order changes every time and which shows a score at the end. A session in `sessions` can
+  carry `points` (a list of sentences, shown under a "Key points" link that opens in place)
+  and `quiz`: a list of questions, each with `q`, `options` (3 or 4 answers), `answer` (the
+  place of the right one, 0 for the first), `why` (a line shown once it is answered) and
+  `source` (where the answer was checked; required, and shown under the answer). `quizRun` in
+  `js/main.js` shuffles the questions and each question's answers on every start, shows one
+  question at a time, marks the right answer in words as well as colour, and gives the score
+  with "Try again". Nothing is stored or sent. The answers are in the JSON for anyone who
+  looks: it is for learning, not for prizes. `check_events.py` checks the shape, refuses an
+  answer that leans on its place ("all of the above") and a question with no source. A lesson
+  with no clips still says its clips are being edited, whatever else it has. **A lesson's own
+  short clips are `films`** (drafted 25 December 2026): a list of `title`, `src` (an MP4 under
+  `assets/seerah/lesson-N/`), `poster` (a JPEG beside it) and `length` ("3:27"). They show as a
+  row of upright videos that scrolls sideways (`.films`), each a plain `<video controls
+  preload="none">`, so nothing downloads until a visitor presses play, and starting one pauses
+  the others. They have sound, like the graduation film, because Ali asked for the clips to be
+  watched on the page and not on YouTube. Each is 720x1280 and under 31 MB; `check_events.py`
+  checks the files exist and refuses one over 95 MB (GitHub refuses 100 MB). **Every quiz
+  answer and key point is checked against a named source (the Qur'an, a hadith collection by
+  number, or Ibn Hisham's Seerah) before it goes in**; the lesson text is written from the
+  masjid's own transcript of the lesson, which is not in this repo.
 - **The address works however it is typed.** GitHub Pages serves `seerah.html` at `/seerah`
   only; `/seerah/`, `/Seerah` and `/SEERAH/` (and the same for `/aqeedah`, `/names` and
   `/sisters`) reach `404.html`, whose first script retries the

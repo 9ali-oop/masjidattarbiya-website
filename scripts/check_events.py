@@ -180,7 +180,9 @@ def check_classes():
     Isha. A wrong date or time here would send people to the masjid on the wrong
     night."""
     days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-    files = sorted(glob.glob(os.path.join(CLASSES, "*.json")))
+    # A class's draft (assets/drafts/<id>.json) is checked like the published file it stands in for.
+    drafts = sorted(glob.glob(os.path.join("assets", "drafts", "*.json")))
+    files = sorted(glob.glob(os.path.join(CLASSES, "*.json"))) + drafts
     if not files:
         problems.append(f"{CLASSES}: no class files - seerah.html, aqeedah.html and names.html read them")
     for path in files:
@@ -193,6 +195,18 @@ def check_classes():
 
         if not os.path.isfile(cid + ".html"):
             problems.append(f"{path}: there is no {cid}.html for it")
+        if path in drafts:
+            # A draft may differ from the published file only in what it shares from the lessons.
+            try:
+                live = json.load(open(os.path.join(CLASSES, cid + ".json"), encoding="utf-8"))
+            except (OSError, ValueError):
+                live = None
+            if live is None:
+                problems.append(f"{path}: there is no published {cid}.json for this draft")
+            else:
+                for key in sorted(set(live) | set(data)):
+                    if key != "sessions" and live.get(key) != data.get(key):
+                        problems.append(f"{path}: '{key}' differs from the published file; only 'sessions' may")
         if not data.get("title"):
             problems.append(f"{path}: no title")
         weekday = data.get("weekday")
@@ -281,8 +295,8 @@ def check_classes():
                 continue
             if (start and d < start) or d > date.today():
                 problems.append(f"{path}: {where} is before the start or still to come - list a class once it has happened")
-            if not x.get("pending") and not any(x.get(k) for k in ("title", "summary", "recording", "clips", "notes")):
-                problems.append(f"{path}: {where} shares nothing: give it a title, summary, clips or notes, or mark it pending")
+            if not x.get("pending") and not any(x.get(k) for k in ("title", "summary", "points", "quiz", "recording", "clips", "films", "notes")):
+                problems.append(f"{path}: {where} shares nothing: give it a title, summary, key points, a quiz, clips or notes, or mark it pending")
             lesson = x.get("lesson")
             if lesson is not None and (not isinstance(lesson, int) or isinstance(lesson, bool) or lesson < 1):
                 problems.append(f"{path}: {where} lesson {lesson!r} is not a lesson number")
@@ -304,9 +318,74 @@ def check_classes():
             for clip in x.get("clips") or []:
                 if not re.match(r"https://(www\.)?(youtube\.com|youtu\.be)/", str(clip)):
                     problems.append(f"{path}: {where} clip is not a YouTube link: {clip}")
+            # The lesson's own short clips, kept on this site: a title, an MP4 and its poster.
+            for n, film in enumerate(x.get("films") or [], 1):
+                spot = f"{where} film {n}"
+                if not isinstance(film, dict) or not all(isinstance(film.get(k), str) and film.get(k) for k in ("title", "src", "poster")):
+                    problems.append(f"{path}: {spot} needs a title, src and poster")
+                    continue
+                text_ok(spot, "title", film["title"])
+                for k, ends in (("src", (".mp4",)), ("poster", (".jpg", ".jpeg"))):
+                    if not film[k].startswith("assets/seerah/") or not film[k].endswith(ends):
+                        problems.append(f"{path}: {spot} {k} must be a {ends[0]} file under assets/seerah/: {film[k]}")
+                    elif not os.path.isfile(film[k]):
+                        problems.append(f"{path}: {spot} {k} is missing: {film[k]}")
+                    elif os.path.getsize(film[k]) > 95 * 1024 * 1024:
+                        problems.append(f"{path}: {spot} {k} is over 95 MB, and GitHub refuses files over 100 MB: {film[k]}")
+                if film.get("length") and not re.fullmatch(r"\d{1,2}:\d{2}", str(film["length"])):
+                    problems.append(f"{path}: {spot} length should look like 2:07: {film['length']}")
             for field in ("title", "summary"):
                 if x.get(field):
                     text_ok(where, field, x[field])
+            # The lesson's key points: a list of plain sentences.
+            points = x.get("points")
+            if points is not None:
+                if not isinstance(points, list) or not points or not all(isinstance(t, str) and t.strip() for t in points):
+                    problems.append(f"{path}: {where} points must be a list of sentences")
+                else:
+                    for t in points:
+                        text_ok(where, "points", t)
+            # Its quiz: each question has 3 or 4 different answers, 'answer' says
+            # which is right (0 is the first), and 'source' says how we know: the
+            # page shuffles questions and answers, so no answer may lean on its
+            # place ("all of the above").
+            quiz = x.get("quiz")
+            if quiz is not None:
+                if not isinstance(quiz, list) or not quiz:
+                    problems.append(f"{path}: {where} quiz must be a list of questions")
+                    quiz = []
+                asked = set()
+                for n, item in enumerate(quiz, 1):
+                    q = f"{where} quiz question {n}"
+                    if not isinstance(item, dict) or not str(item.get("q", "")).strip():
+                        problems.append(f"{path}: {q} has no 'q'")
+                        continue
+                    if item["q"] in asked:
+                        problems.append(f"{path}: {q} is asked twice")
+                    asked.add(item["q"])
+                    options = item.get("options")
+                    if (not isinstance(options, list) or not 3 <= len(options) <= 4
+                            or not all(isinstance(o, str) and o.strip() for o in options)):
+                        problems.append(f"{path}: {q} needs 3 or 4 answers in 'options'")
+                        continue
+                    if len(set(o.strip().lower() for o in options)) != len(options):
+                        problems.append(f"{path}: {q} gives the same answer twice")
+                    answer = item.get("answer")
+                    if not isinstance(answer, int) or isinstance(answer, bool) or not 0 <= answer < len(options):
+                        problems.append(f"{path}: {q} 'answer' must be the place of the right answer, 0 to {len(options) - 1}")
+                    if not str(item.get("source", "")).strip():
+                        problems.append(f"{path}: {q} has no 'source': say where the answer was checked")
+                    for o in options:
+                        if re.search(r"\b(all|none|both) of the (above|below)\b|\bthe above\b", o, re.I):
+                            problems.append(f"{path}: {q} has an answer that depends on the order ({o!r}); the page shuffles them")
+                    for field in ("q", "why", "source"):
+                        if item.get(field):
+                            text_ok(q, field, item[field])
+                    for o in options:
+                        text_ok(q, "options", o)
+                    for field in item:
+                        if field not in ("q", "options", "answer", "why", "source"):
+                            problems.append(f"{path}: {q} '{field}' is not understood")
             rec = x.get("recording")
             if rec and not re.match(r"https://(www\.)?(youtube\.com|youtu\.be)/", rec):
                 problems.append(f"{path}: {where} recording is not a YouTube link: {rec}")

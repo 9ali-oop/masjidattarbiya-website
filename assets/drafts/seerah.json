@@ -1,0 +1,330 @@
+{
+  "note": "Seerah Nights (seerah.html, masjidattarbiya.org/seerah). Written by hand; see CLAUDE.md, 'Seerah Nights'. The class follows Isha, so the page shows that evening's Isha jama'at from assets/prayer-times.json and no time is typed here. 'off' lists Tuesdays with no class (date, and an optional short note): a Tuesday with no class must be listed, because 'numbered' makes the page count every other Tuesday from the start as a lesson (Lesson 1, 2, 3...), list each one under 'The lessons' by itself, and show the next one's number on the card. 'sessions' adds what was shared from a lesson, by its date: 'lesson' (its number, which must match the count), then any of title, summary, clips (YouTube links) and notes (a PDF in assets/seerah/). Until a lesson has any, the page says its clips are being edited. YouTube videos with the 'youtube' word in the title file themselves under the lesson their title names ('Lesson 2'). 'questions' (switched off on 22 December 2026, so not here now) is a live Slido for questions during the class: its participant link, and 'until', the day the Slido event ends; with it, the box and masjidattarbiya.org/seerah/ask open only during a class, up to that day. Without it they stay closed. No phone numbers, emails or bank details in any text.",
+  "title": "Seerah Nights",
+  "page": "seerah",
+  "weekday": "Tuesday",
+  "after": "isha",
+  "start": "2026-12-08",
+  "numbered": true,
+  "youtube": "seerah",
+  "off": [
+    {
+      "date": "2026-12-29"
+    },
+    {
+      "date": "2027-01-05"
+    }
+  ],
+  "sessions": [
+    {
+      "date": "2026-12-08",
+      "lesson": 1,
+      "title": "Why we study the Seerah, and how Makkah began",
+      "summary": "The first lesson set out why a Muslim studies the life of the Prophet ﷺ and where it is taken from, then went back to the beginning: Ibrahim leaving Hajar and Isma'il in an empty valley, the people who settled around Zamzam, how idol worship later reached Makkah, and who still held to the religion of Ibrahim when the Prophet ﷺ was sent.",
+      "points": [
+        "The Seerah is how we come to know the Prophet ﷺ and to love him, and how we see the Qur'an and the Sunnah lived out. Its first source is the Qur'an, read with its explanation and the reasons its verses were revealed, and then the hadith.",
+        "Ibrahim left Hajar and Isma'il in the valley of Makkah by Allah's command. Her trust, her search between Safa and Marwah and the water of Zamzam are remembered in every Hajj and Umrah.",
+        "The tribe of Jurhum settled beside Zamzam with Hajar's permission. Isma'il grew up among them, learnt Arabic from them and married from them, and the lineage of the Prophet ﷺ goes back to him.",
+        "Idol worship was brought to Makkah later, by Amr ibn Luhayy. Among the people of Nuh it had begun with statues made to remember righteous men: a wrong can start with a good intention and do its harm generations later.",
+        "As they built the Ka'bah, Ibrahim and Isma'il asked Allah to accept it from them, and Ibrahim asked for a messenger to be sent to its people. A good deed still needs Allah's acceptance, so ask for it.",
+        "A few people in Makkah still refused the idols, among them Zayd ibn Amr ibn Nufayl. And Waraqah ibn Nawfal told the Prophet ﷺ what every messenger meets first: rejection by his own people."
+      ],
+      "quiz": [
+        {
+          "q": "Which source for the Seerah did the lesson name first?",
+          "options": [
+            "The Qur'an",
+            "The books of the historians",
+            "The poetry of the Arabs",
+            "The accounts of travellers"
+          ],
+          "answer": 0,
+          "why": "The Qur'an comes first, read with its explanation and the reasons for revelation, and then the hadith.",
+          "source": "From the lesson"
+        },
+        {
+          "q": "When Ibrahim told Hajar that Allah had commanded him to leave her and Isma'il in the valley, what did she say?",
+          "options": [
+            "Then He will not neglect us",
+            "Then take us back with you",
+            "Then leave more water with us",
+            "Then send someone to stay with us"
+          ],
+          "answer": 0,
+          "why": "She asked, \"Has Allah commanded you to do this?\" He said yes, and that was her answer.",
+          "source": "Sahih al-Bukhari 3364"
+        },
+        {
+          "q": "Hajar went between Safa and Marwah seven times, looking for help. Which act of Hajj and Umrah comes from this?",
+          "options": [
+            "Sa'y, walking between Safa and Marwah",
+            "Tawaf, going around the Ka'bah",
+            "Standing at Arafah",
+            "Stoning the pillars at Mina"
+          ],
+          "answer": 0,
+          "why": "The Prophet ﷺ said this is the sa'y that people make between the two hills.",
+          "source": "Sahih al-Bukhari 3364"
+        },
+        {
+          "q": "Which tribe asked Hajar's permission to settle beside the water of Zamzam?",
+          "options": [
+            "Jurhum",
+            "Quraysh",
+            "Khuza'ah",
+            "Thaqif"
+          ],
+          "answer": 0,
+          "why": "They were travelling by and saw that there was water. Isma'il grew up among them and learnt Arabic from them.",
+          "source": "Sahih al-Bukhari 3364"
+        },
+        {
+          "q": "Who brought idol worship to the people of Makkah?",
+          "options": [
+            "Amr ibn Luhayy",
+            "Abrahah",
+            "Abu Lahab",
+            "Umayyah ibn Khalaf"
+          ],
+          "answer": 0,
+          "why": "He changed the religion the people had from Isma'il, and the Prophet ﷺ saw him being punished in the Fire.",
+          "source": "Ibn Hisham's Seerah, from Ibn Ishaq. His punishment: Sahih al-Bukhari 3521, Sahih Muslim 2856"
+        },
+        {
+          "q": "Wadd, Suwa', Yaghuth, Ya'uq and Nasr were worshipped as idols by the people of Nuh. What were they at first?",
+          "options": [
+            "The names of righteous men, whose statues were made to remember them",
+            "The names of stars the people used to follow",
+            "The names of kings who ruled the people",
+            "The names of mountains near their land"
+          ],
+          "answer": 0,
+          "why": "Ibn Abbas explained that later generations forgot why the statues were made and began to worship them.",
+          "source": "Qur'an 71:23, and Ibn Abbas in Sahih al-Bukhari 4920"
+        },
+        {
+          "q": "What did Ibrahim and Isma'il say as they raised the foundations of the Ka'bah?",
+          "options": [
+            "Our Lord, accept this from us",
+            "Our Lord, make this house the greatest of houses",
+            "Our Lord, give us our reward in this life",
+            "Our Lord, let our names be remembered"
+          ],
+          "answer": 0,
+          "why": "They were doing what Allah had commanded, and still asked Him to accept it.",
+          "source": "Qur'an 2:127"
+        },
+        {
+          "q": "At the Ka'bah, Ibrahim and Isma'il made a du'a for its people that was answered with the sending of the Prophet ﷺ. What did they ask for?",
+          "options": [
+            "A messenger from among them, to recite Allah's verses to them",
+            "A king from among them, to rule over them",
+            "A wall around their city, to keep it safe",
+            "A river in their valley, to water their crops"
+          ],
+          "answer": 0,
+          "why": "The Prophet ﷺ said, \"I am the supplication of my father Ibrahim.\"",
+          "source": "Qur'an 2:129; Musnad Ahmad 17150 and 22261"
+        },
+        {
+          "q": "Before the Prophet ﷺ was sent, Zayd ibn Amr ibn Nufayl was known in Makkah for what?",
+          "options": [
+            "Refusing the idols and holding to the religion of Ibrahim",
+            "Looking after the well of Zamzam",
+            "Leading the trade caravans to ash-Sham",
+            "Keeping the keys of the Ka'bah"
+          ],
+          "answer": 0,
+          "why": "He would say that nobody among Quraysh but him was on the religion of Ibrahim.",
+          "source": "Sahih al-Bukhari 3828"
+        },
+        {
+          "q": "Who was the cousin of Khadijah who heard what the Prophet ﷺ had seen at the first revelation and told him his people would drive him out?",
+          "options": [
+            "Waraqah ibn Nawfal",
+            "Zayd ibn Amr ibn Nufayl",
+            "Abu Talib",
+            "Hakim ibn Hizam"
+          ],
+          "answer": 0,
+          "why": "He said that nobody has ever brought what the Prophet ﷺ brought without being opposed.",
+          "source": "Sahih al-Bukhari 3"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "lesson": 2,
+      "title": "His lineage, his birth and his early years",
+      "summary": "The second lesson introduced the Prophet ﷺ himself: his lineage and his family, the Year of the Elephant in which he was born, his childhood as an orphan and the signs that surrounded it, his name for honesty among Quraysh, and what the people of Makkah believed and did before Islam.",
+      "points": [
+        "His lineage is known with certainty back to Adnan, a descendant of Isma'il. He was from Banu Hashim of Quraysh, a respected family that had led Makkah, and that family later stood between him and those who wanted to harm him.",
+        "He was born in the Year of the Elephant, when Abrahah marched on the Ka'bah and Allah destroyed his army. The books of Seerah report Abdul Muttalib's words to him: the camels are mine, and the House has a Lord who will protect it.",
+        "He grew up an orphan. His father died before he was born, as most scholars hold, his mother when he was about six and his grandfather when he was about eight. Then his uncle Abu Talib raised him.",
+        "The signs began long before the revelation: his chest was opened while he was a small child in the desert, and the books of Seerah tell of a monk, Bahira, who recognised him on a journey towards ash-Sham.",
+        "Quraysh knew him as truthful and trustworthy. They were glad to have him judge over the Black Stone, and Abu Sufyan, then his enemy, would not lie about him to the ruler of Rome.",
+        "The people of Makkah believed that Allah is the Creator, but worshipped others beside Him. They added a partner to the talbiyah, many went around the Ka'bah unclothed and some buried their daughters alive. Islam put an end to each of these."
+      ],
+      "quiz": [
+        {
+          "q": "How far back is the lineage of the Prophet ﷺ known for certain?",
+          "options": [
+            "Back to Adnan, a descendant of Isma'il",
+            "Back to Nuh",
+            "Back to Adam",
+            "Only back to his grandfather, Abdul Muttalib"
+          ],
+          "answer": 0,
+          "why": "The scholars agree that Adnan descends from Isma'il, and differ over the names between the two.",
+          "source": "Ibn Kathir, al-Sirah al-Nabawiyyah"
+        },
+        {
+          "q": "\"Allah chose Kinanah from the children of Isma'il, and chose Quraysh from Kinanah...\" Whom did He choose from Quraysh?",
+          "options": [
+            "Banu Hashim",
+            "Banu Umayyah",
+            "Banu Makhzum",
+            "Banu Zuhrah"
+          ],
+          "answer": 0,
+          "why": "The hadith ends, \"and He chose me from Banu Hashim.\"",
+          "source": "Sahih Muslim 2276"
+        },
+        {
+          "q": "The Prophet ﷺ was born in the Year of the Elephant. What is that year named after?",
+          "options": [
+            "Abrahah's army, which came with an elephant to destroy the Ka'bah",
+            "An elephant given to Quraysh as a gift",
+            "A mountain near Makkah called the Elephant",
+            "A trade caravan that came from Abyssinia"
+          ],
+          "answer": 0,
+          "why": "The Qur'an calls them the people of the elephant.",
+          "source": "Jami' at-Tirmidhi 3619; Qur'an, Surah al-Fil (105)"
+        },
+        {
+          "q": "The books of Seerah report that Abrahah had taken Abdul Muttalib's camels. When Abdul Muttalib asked only for his camels, what did he say about the Ka'bah?",
+          "options": [
+            "The House has a Lord who will protect it",
+            "Quraysh will fight for it to the last man",
+            "He would pay any price to save it",
+            "It can be built again if it falls"
+          ],
+          "answer": 0,
+          "why": "He said, \"I am the lord of the camels, and the House has a Lord who will protect it.\"",
+          "source": "Ibn Hisham's Seerah, from Ibn Ishaq; Tafsir Ibn Kathir on Surah al-Fil"
+        },
+        {
+          "q": "What happened to the army of the elephant?",
+          "options": [
+            "Allah sent birds against them that pelted them with stones",
+            "Quraysh defeated them in battle outside Makkah",
+            "They turned back after an agreement with Quraysh",
+            "They lost their way in the desert"
+          ],
+          "answer": 0,
+          "why": "The books of Seerah add that the elephant itself refused to walk towards Makkah.",
+          "source": "Qur'an, Surah al-Fil (105); Ibn Hisham's Seerah"
+        },
+        {
+          "q": "Who nursed the Prophet ﷺ in the desert as a small child?",
+          "options": [
+            "Halimah as-Sa'diyyah",
+            "Umm Ayman",
+            "Fatimah bint Asad",
+            "Aminah bint Wahb"
+          ],
+          "answer": 0,
+          "why": "It was the custom of the Arabs of Makkah to send their small children to be raised in the desert.",
+          "source": "Ibn Hisham's Seerah"
+        },
+        {
+          "q": "After his mother and then his grandfather had died, who raised the Prophet ﷺ?",
+          "options": [
+            "His uncle Abu Talib",
+            "His uncle Hamzah",
+            "His uncle al-Abbas",
+            "His uncle Abu Lahab"
+          ],
+          "answer": 0,
+          "why": "His mother died when he was about six, and his grandfather Abdul Muttalib when he was about eight.",
+          "source": "Ibn Hisham's Seerah"
+        },
+        {
+          "q": "Abu Sufyan, then an enemy of the Prophet ﷺ, was questioned about him by Heraclius, the ruler of Rome. Why did he answer truthfully?",
+          "options": [
+            "He did not want his companions to call him a liar",
+            "Heraclius had promised him a reward",
+            "He had already accepted Islam in secret",
+            "He did not understand what he was being asked"
+          ],
+          "answer": 0,
+          "why": "He said that, but for that, he would have lied about him. Truthfulness was prized among Quraysh, and they knew the Prophet ﷺ for it.",
+          "source": "Sahih al-Bukhari 7"
+        },
+        {
+          "q": "When Quraysh rebuilt the Ka'bah and argued over who would set the Black Stone in its place, how did the Prophet ﷺ settle it?",
+          "options": [
+            "He put the stone on a cloth, each tribe held a part of it, and he set the stone with his own hands",
+            "He drew lots between the tribes",
+            "He gave the honour to the eldest man among them",
+            "He asked the tribes to take it in turns"
+          ],
+          "answer": 0,
+          "why": "They had agreed to accept the first man to walk in, and were glad when it was him: the trustworthy one.",
+          "source": "Ibn Hisham's Seerah; Musnad Ahmad 15504"
+        },
+        {
+          "q": "In the talbiyah, the people of Makkah used to say \"You have no partner\", and then add something. What did they add?",
+          "options": [
+            "\"Except a partner who is Yours\"",
+            "\"And neither do we\"",
+            "\"And You have no need of us\"",
+            "\"Except the one You have sent\""
+          ],
+          "answer": 0,
+          "why": "They called on Allah and gave Him partners in the same breath. When they reached \"You have no partner\", the Prophet ﷺ would say: enough, stop there.",
+          "source": "Sahih Muslim 1185"
+        }
+      ],
+      "films": [
+        {
+          "title": "Chosen from the best",
+          "src": "assets/seerah/lesson-2/1-chosen-from-the-best.mp4",
+          "poster": "assets/seerah/lesson-2/1-chosen-from-the-best.jpg",
+          "length": "1:11"
+        },
+        {
+          "title": "\"This House has a Lord\"",
+          "src": "assets/seerah/lesson-2/2-this-house-has-a-lord.mp4",
+          "poster": "assets/seerah/lesson-2/2-this-house-has-a-lord.jpg",
+          "length": "3:27"
+        },
+        {
+          "title": "Raised an orphan",
+          "src": "assets/seerah/lesson-2/3-raised-an-orphan.mp4",
+          "poster": "assets/seerah/lesson-2/3-raised-an-orphan.jpg",
+          "length": "2:14"
+        },
+        {
+          "title": "Even his enemy would not lie about him",
+          "src": "assets/seerah/lesson-2/4-even-his-enemy-would-not-lie-about-him.mp4",
+          "poster": "assets/seerah/lesson-2/4-even-his-enemy-would-not-lie-about-him.jpg",
+          "length": "2:32"
+        },
+        {
+          "title": "The Black Stone",
+          "src": "assets/seerah/lesson-2/5-the-black-stone.mp4",
+          "poster": "assets/seerah/lesson-2/5-the-black-stone.jpg",
+          "length": "1:45"
+        },
+        {
+          "title": "\"For what sin was she killed?\"",
+          "src": "assets/seerah/lesson-2/6-for-what-sin-was-she-killed.mp4",
+          "poster": "assets/seerah/lesson-2/6-for-what-sin-was-she-killed.jpg",
+          "length": "2:11"
+        }
+      ]
+    }
+  ]
+}
