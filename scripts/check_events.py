@@ -120,7 +120,16 @@ def check_events():
             if not ev.get("image_alt"):
                 problems.append(f"{where}: an image needs 'image_alt' describing it")
 
-        for field in TEXT_FIELDS + ("image_alt",):
+        # An event with a page of its own names it by its clean address, and the
+        # page has to be there: a dead link from the events list is worse than none.
+        if ev.get("page"):
+            page = str(ev["page"])
+            if "/" in page or "." in page or not os.path.exists(page + ".html"):
+                problems.append(f"{where}: page {page!r} must be the clean address of a page in the site's root")
+            if not ev.get("page_label"):
+                problems.append(f"{where}: a page needs 'page_label', the words of the link to it")
+
+        for field in TEXT_FIELDS + ("image_alt", "page_label"):
             value = ev.get(field)
             if not isinstance(value, str):
                 continue

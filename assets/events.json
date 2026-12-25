@@ -2,6 +2,19 @@
   "note": "Written by hand and reviewed before publishing. See scripts/check_events.py for the rules. Every entry must carry an 'evidence' field saying how we know it happened - do not add an event without one.",
   "events": [
     {
+      "id": "graduation-2026",
+      "title": "Madrasah Al Furqan graduation ceremony",
+      "kind": "Madrasah",
+      "start": "2026-12-19",
+      "precision": "day",
+      "summary": "The madrasah's graduation at the masjid: recitation of the Qur'an, lines from the Shatibiyyah, talks, and certificates and prizes for the students. Twelve students completed the Qur'an and over forty completed the Qaidah.",
+      "evidence": "Filmed at the masjid on the day, Saturday 19 December 2026, by one of the masjid's volunteers, who was there; the film on the event's page shows the day, and the two numbers were confirmed by him on 23 December 2026.",
+      "image": "assets/events/graduation-2026.jpg",
+      "image_alt": "The stage at the graduation: the Madrasah Al Furqan Graduation Ceremony banner over a table dressed in teal and gold.",
+      "page": "graduation-2026",
+      "page_label": "Photographs and film"
+    },
+    {
       "id": "youth-night-2026-04",
       "title": "Youth Night",
       "kind": "Youth",
