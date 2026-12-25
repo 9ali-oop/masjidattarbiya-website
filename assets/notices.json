@@ -1,5 +1,5 @@
 {
-  "_how": "Short announcements shown on the homepage and prayer times page while current. Each: kind (e.g. Eid, Ramadan, Notice), title, text, optional link and link_text, from and until as YYYY-MM-DD (inclusive, UK dates). Keep to three live at once. No phone numbers or bank details in text: link to the contact or donate page instead. Add banner (a short name, e.g. clocks-2026-10) for something nobody should miss: it then shows as a gold bar across the top of every page instead, until the visitor closes it, and stays closed on that device. Notices that share a banner name are closed together.",
+  "_how": "Short announcements shown on the homepage and prayer times page while current. Each: kind (e.g. Eid, Ramadan, Notice), title, text, optional link and link_text, from and until as YYYY-MM-DD (inclusive, UK dates). Keep to three live at once. No phone numbers or bank details in text: link to the contact or donate page instead. Add banner (a short name, e.g. clocks-2026-10) for something nobody should miss: it then shows as a gold bar across the top of every page instead, until the visitor closes it, and stays closed on that device. Notices that share a banner name are closed together. Add new (a short name, e.g. graduation-2026) with a link, and an optional image under assets/, to say that something has been added to the site: those show together as one small card in the corner of every page until the visitor closes it or opens the page. With draft set to true, a new notice shows only in a preview, for news of something that is still a draft.",
   "notices": [
     {
       "kind": "Clocks change",
@@ -20,6 +20,26 @@
       "link_text": "See the new times",
       "from": "2026-10-25",
       "until": "2026-11-01"
+    },
+    {
+      "new": "graduation-2026",
+      "title": "Graduation ceremony 2026",
+      "text": "Photographs and the film.",
+      "link": "graduation-2026",
+      "image": "assets/events/graduation-2026.jpg",
+      "from": "2026-12-25",
+      "until": "2027-01-31",
+      "draft": true
+    },
+    {
+      "new": "seerah-lesson-2",
+      "draft": true,
+      "title": "Seerah Nights, Lesson 2",
+      "text": "Key points, six short clips and a quiz.",
+      "link": "seerah#lesson-2",
+      "image": "assets/events/seerah-nights.jpg",
+      "from": "2026-12-25",
+      "until": "2027-01-31"
     }
   ]
 }

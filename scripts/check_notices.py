@@ -6,7 +6,7 @@ They are written by hand, so this catches a mistyped date before it hides a noti
 the same things check_events.py blocks in event copy: bank details and phone numbers do
 not belong on a page next to a donate button.
 """
-import json, re, sys
+import json, os, re, sys
 
 problems = []
 try:
@@ -46,6 +46,23 @@ for i, n in enumerate(notices):
             problems.append(f"{where}: {why}")
     if len(str(n.get("text", ""))) > 280:
         problems.append(f"{where}: text over 280 characters - link to a page instead")
+    # "New on the site": a name to remember it by, a page of this site to go to, a local picture.
+    if "new" in n:
+        if not re.match(r"^[a-z0-9-]{1,40}$", str(n["new"])):
+            problems.append(f"{where}: new must be a short name like graduation-2026, got {n['new']!r}")
+        link = str(n.get("link", ""))
+        page = re.split(r"[?#]", link)[0]
+        if not link or "/" in link or ":" in link or not os.path.isfile((page or "index") + ".html"):
+            problems.append(f"{where}: a new notice needs a link to a page of this site, got {link!r}")
+        if "banner" in n:
+            problems.append(f"{where}: a notice is either a banner or new, not both")
+        img = n.get("image")
+        if img is not None and not (str(img).startswith("assets/") and os.path.isfile(str(img))):
+            problems.append(f"{where}: image must be a file under assets/, got {img!r}")
+        if len(str(n.get("title", ""))) > 48 or len(str(n.get("text", ""))) > 70:
+            problems.append(f"{where}: a new notice is a small card: title up to 48 characters, text up to 70")
+    if "draft" in n and (n["draft"] is not True or "new" not in n):
+        problems.append(f"{where}: draft is only for a new notice, and only ever true")
     # A banner's name is the key that remembers it was closed, so keep it a plain slug.
     if "banner" in n and not re.match(r"^[a-z0-9-]{1,40}$", str(n["banner"])):
         problems.append(f"{where}: banner must be a short name like clocks-2026-10, got {n['banner']!r}")

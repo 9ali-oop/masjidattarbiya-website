@@ -1551,6 +1551,24 @@ strong { color: var(--ink); }
 .site-banner-close:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
 .site-banner:focus { outline: none; }
 
+/* "New on the site" (assets/notices.json, "new"): one small card in the corner,
+   never over the header, closed for good with its cross. */
+.whats-new { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: min(340px, calc(100vw - 24px)); padding: 12px 14px 8px; border: 1px solid var(--border); border-top: 3px solid var(--gold); border-radius: var(--radius); background: var(--white); box-shadow: 0 10px 34px rgba(14, 74, 80, 0.2); }
+.whats-new-head { margin: 0 40px 4px 0; font: 600 0.82rem/1.5 var(--font-body); color: var(--gold-text); }
+.whats-new-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.whats-new-close:hover { background: var(--green-light); color: var(--ink); }
+.whats-new-close:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.whats-new ul { list-style: none; margin: 0; padding: 0; }
+.whats-new li + li { border-top: 1px solid var(--border); }
+.whats-new a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 0; color: var(--ink); text-decoration: none; }
+.whats-new img { flex: none; width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
+.whats-new a > span { min-width: 0; }
+.whats-new strong { display: block; font: 600 0.95rem/1.35 var(--font-body); color: var(--green-dark); text-decoration: underline; text-underline-offset: 2px; }
+.whats-new small { display: block; font-size: 0.85rem; line-height: 1.4; color: var(--ink-soft); }
+.whats-new a:hover strong { color: var(--green-ink); }
+@media (max-width: 560px) { .whats-new { right: 12px; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; } }
+@media print { .whats-new { display: none; } }
+
 /* The same notice as a pop-up, the first time a device meets it. Closed, it
    flies up into the bar above (js/main.js). */
 .notice-pop { width: min(520px, calc(100vw - 32px)); max-width: none; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }

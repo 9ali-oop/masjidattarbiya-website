@@ -338,6 +338,20 @@ the times are on the prayer times page, which it links to. Use a new name for th
 change (`clocks-2027-03` for Sunday 28 March 2027), or people who closed this one will
 never see it.
 
+**"New on the site": a notice with a `new` name** (Ali, 25 December 2026: "a mini pop up /
+notification, so that someone would know there is new activity... alertful but subtle"). It
+says something has been added (a lesson's clips, an event's photographs) and needs a `link` to
+a page of this site, with an optional `image` under `assets/`. All current ones show together
+as one small white card in the bottom corner of every page (`.whats-new`: a gold line on top,
+"New on the site", each item a thumbnail, a title and one short line), a moment after the page
+loads and never over a pop-up. It goes for good on that device when the visitor closes it,
+follows the link or opens that page (`atb-closed-new-<name>`); without storage it is never
+shown. Keep titles under 48 characters and text under 70; `check_notices.py` checks that, the
+link and the image. **`"draft": true` shows it only in a preview** (see "Drafts, and the
+preview link"). Both of the first two, the graduation page and Seerah Nights lesson 2, are
+drafts: Ali asked for the notification "just [on the] preview link" for now. To show one to
+everyone, delete its `draft` line (the lesson 2 one only once lesson 2 itself is published).
+
 **A jama'at time that moves gets the same banner by itself** (Ali, 9 November 2026: "if a
 prayer time is going to change the next day, add a little pop-up warning that the user can X").
 Nobody writes it: `js/main.js` (`timesChange`) reads `"was"` from `assets/prayer-times.json`
