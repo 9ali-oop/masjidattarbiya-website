@@ -95,7 +95,15 @@ function londonClock() {
    storage there is no pop-up, only the bar, so nobody gets one on every page.
 
    A jama'at time that moves gets the same banner without anyone writing it:
-   see timesChange below. */
+   see timesChange below.
+
+   A notice with a "new" name says that something has been added to the site
+   (a lesson's clips, an event's photographs). Those show together as one small
+   card in the corner of every page, each a link to its page, until the visitor
+   closes the card, follows the link or opens that page; that is remembered on
+   the device (atb-closed-new-<name>). Without storage it is not shown at all,
+   so nobody gets it on every page. One marked "draft" shows only in a preview
+   (DRAFTS, above), for news of something that is itself still a draft. */
 (function () {
   var boxes = document.querySelectorAll(".notices");
   var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -188,6 +196,45 @@ function londonClock() {
     if (!still && card.animate) card.animate([{ transform: "scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "ease-out" });
   }
 
+  function showNew(items) {
+    if (!store || fromPayment) return;
+    var here = location.pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/, "") || "index";
+    items = items.filter(function (n) {
+      if (!n.link || (n.draft && !(typeof DRAFTS !== "undefined" && DRAFTS))) return false;
+      if (store.getItem("atb-closed-new-" + n["new"])) return false;
+      // Someone already on the page it points to has seen what is new.
+      if ((n.link.split(/[?#]/)[0] || "index") === here) { remember("atb-closed-new-" + n["new"]); return false; }
+      return true;
+    }).slice(0, 3);
+    if (!items.length) return;
+    var card = document.createElement("aside");
+    card.className = "whats-new";
+    card.setAttribute("aria-label", "New on the site");
+    card.innerHTML = '<p class="whats-new-head">New on the site</p>' +
+      '<button type="button" class="whats-new-close" aria-label="Close"><span aria-hidden="true">&times;</span></button><ul>' +
+      items.map(function (n, i) {
+        return '<li><a href="' + esc(n.link) + '" data-i="' + i + '">' +
+          (n.image ? '<img src="' + esc(n.image) + '" alt="" width="48" height="48">' : "") +
+          "<span><strong>" + esc(n.title) + "</strong>" + (n.text ? "<small>" + esc(n.text) + "</small>" : "") + "</span></a></li>";
+      }).join("") + "</ul>";
+    card.querySelector(".whats-new-close").addEventListener("click", function () {
+      items.forEach(function (n) { remember("atb-closed-new-" + n["new"]); });
+      card.parentNode.removeChild(card);
+    });
+    card.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-i]");
+      if (a) remember("atb-closed-new-" + items[+a.getAttribute("data-i")]["new"]);
+    });
+    // It waits a moment, and for any pop-up to be closed, so it never lands on top of one.
+    function show() {
+      var open = document.querySelector("dialog[open]");
+      if (open) { open.addEventListener("close", function () { setTimeout(show, 600); }, { once: true }); return; }
+      document.body.appendChild(card);
+      if (!still && card.animate) card.animate([{ transform: "translateY(14px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "ease-out" });
+    }
+    setTimeout(show, 1200);
+  }
+
   function showBanner(n) {
     if (!n || (store && store.getItem("atb-closed-" + n.banner))) return;
     if (store && !store.getItem("atb-seen-" + n.banner) && !fromPayment && typeof HTMLDialogElement === "function") {
@@ -199,7 +246,8 @@ function londonClock() {
       return n.title && (!n.from || n.from <= today) && (!n.until || n.until >= today);
     });
     showBanner(current.filter(function (n) { return n.banner; })[0]);
-    var live = current.filter(function (n) { return !n.banner; }).slice(0, 3);
+    showNew(current.filter(function (n) { return n["new"]; }));
+    var live = current.filter(function (n) { return !n.banner && !n["new"]; }).slice(0, 3);
     if (!live.length || !boxes.length) return;
     var html = live.map(function (n) {
       return '<div class="notice" role="note"><span class="notice-kind">' + esc(n.kind || "Notice") + "</span>" +
