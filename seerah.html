@@ -23,8 +23,8 @@
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="stylesheet" href="css/fonts.css" />
-<link rel="stylesheet" href="css/style.css?v=20261225d" />
-<script src="js/gate.js?v=20261225d"></script>
+<link rel="stylesheet" href="css/style.css?v=20261226a" />
+<script src="js/gate.js?v=20261226a"></script>
 </head>
 <body>
 
@@ -35,7 +35,7 @@
     <div class="topbar-inner">
       <p class="topbar-next" id="topbar-next"><a href="prayer-times">Today's prayer times</a></p>
       <a href="madrasah" class="topbar-madrasah"><span class="ar" lang="ar">مدرسة الفرقان</span> <span>Madrasah Al Furqan</span></a>
-      <a href="portal" class="topbar-portal">Parent login</a>
+      <a href="portal" class="topbar-portal"><span data-drafts="hide">Parent login</span><span data-drafts="show" hidden>Register a child</span></a>
     </div>
   </div>
   <div class="header-inner">
@@ -51,7 +51,7 @@
         <li><a href="events" class="active" aria-current="page" data-nav="events">Events<span class="nav-new" data-until="2027-01-31" aria-hidden="true">New</span></a></li>
         <li><a href="madrasah" data-nav="madrasah">Madrasah</a></li>
         <li><a href="contact" data-nav="contact">Contact</a></li>
-        <li class="nav-mobile-only"><a href="portal">Parent login</a></li>
+        <li class="nav-mobile-only"><a href="portal"><span data-drafts="hide">Parent login</span><span data-drafts="show" hidden>Register a child</span></a></li>
       </ul>
     </nav>
     <a href="donate" class="btn btn-gold header-donate">Donate</a>
@@ -188,7 +188,7 @@
         <h2 class="footer-heading">Madrasah Al Furqan</h2>
         <ul>
           <li><a href="madrasah">The madrasah</a></li>
-          <li><a href="portal">Parent portal</a></li>
+          <li data-drafts="hide"><a href="portal">Parent portal</a></li>
           <li><a href="portal#register">Register a child</a></li>
         </ul>
         <p class="footer-charity">Run by Furqan Help the Children Trust, registered charity no. 1140799</p>
@@ -210,6 +210,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261225d"></script>
+<script src="js/main.js?v=20261226a"></script>
 </body>
 </html>

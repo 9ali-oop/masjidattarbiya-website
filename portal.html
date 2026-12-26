@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-drafts-title="Register a child | Madrasah Al Furqan">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -12,8 +12,8 @@
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="stylesheet" href="css/fonts.css" />
-<link rel="stylesheet" href="css/style.css?v=20261225d" />
-<script src="js/gate.js?v=20261225d"></script>
+<link rel="stylesheet" href="css/style.css?v=20261226a" />
+<script src="js/gate.js?v=20261226a"></script>
 </head>
 <body>
 
@@ -24,7 +24,7 @@
     <div class="topbar-inner">
       <p class="topbar-next" id="topbar-next"><a href="prayer-times">Today's prayer times</a></p>
       <a href="madrasah" class="topbar-madrasah"><span class="ar" lang="ar">مدرسة الفرقان</span> <span>Madrasah Al Furqan</span></a>
-      <a href="portal" class="topbar-portal">Parent login</a>
+      <a href="portal" class="topbar-portal"><span data-drafts="hide">Parent login</span><span data-drafts="show" hidden>Register a child</span></a>
     </div>
   </div>
   <div class="header-inner">
@@ -40,7 +40,7 @@
         <li><a href="events" data-nav="events">Events<span class="nav-new" data-until="2027-01-31" aria-hidden="true">New</span></a></li>
         <li><a href="madrasah" class="active" aria-current="page" data-nav="madrasah">Madrasah</a></li>
         <li><a href="contact" data-nav="contact">Contact</a></li>
-        <li class="nav-mobile-only"><a href="portal">Parent login</a></li>
+        <li class="nav-mobile-only"><a href="portal"><span data-drafts="hide">Parent login</span><span data-drafts="show" hidden>Register a child</span></a></li>
       </ul>
     </nav>
     <a href="donate" class="btn btn-gold header-donate">Donate</a>
@@ -58,7 +58,7 @@
       <li><a href="madrasah#learning">Classes</a></li>
       <li><a href="madrasah#terms">Term dates</a></li>
       <li><a href="madrasah#resources">Resources</a></li>
-      <li><a href="portal" aria-current="page">Parent portal</a></li>
+      <li><a href="portal" aria-current="page"><span data-drafts="hide">Parent portal</span><span data-drafts="show" hidden>Register a child</span></a></li>
       <li><a href="portal#faq">Questions</a></li>
     </ul>
   </div>
@@ -66,9 +66,10 @@
 
 <section class="page-hero">
   <div class="container">
-    <p class="crumbs"><a href="madrasah">Madrasah Al Furqan</a> / Parent portal</p>
-    <h1>Parent Portal</h1>
-    <p class="lede">Register your child with Madrasah Al Furqan, and once they are enrolled, follow attendance, messages from the teachers and fees in one place.</p>
+    <p class="crumbs"><a href="madrasah">Madrasah Al Furqan</a> / <span data-drafts="hide">Parent portal</span><span data-drafts="show" hidden>Register a child</span></p>
+    <h1><span data-drafts="hide">Parent Portal</span><span data-drafts="show" hidden>Register a child</span></h1>
+    <p class="lede" data-drafts="hide">Register your child with Madrasah Al Furqan, and once they are enrolled, follow attendance, messages from the teachers and fees in one place.</p>
+      <p class="lede" data-drafts="show" hidden>Register your child with Madrasah Al Furqan by WhatsApp, by phone or in person at the masjid.</p>
     <div class="btn-row hero-actions">
       <a href="https://wa.me/447929242914?text=Salaam%2C%20I%20would%20like%20to%20register%20my%20child%20with%20Madrasah%20Al%20Furqan." target="_blank" rel="noopener" class="btn btn-gold">Register by WhatsApp</a>
       <a href="tel:+447929242914" class="btn btn-ghost">Call 07929 242914</a>
@@ -76,19 +77,19 @@
     <!-- OPENING SOON. When the madrasah's Teach 'n Go account is ready, follow
          PORTAL.md: turn the two status lines below into buttons with the real
          addresses, and delete this status line and the "When does it open?" answer. -->
-    <p class="hero-status" id="portal-soon"><span class="tbc">Opening soon</span> The online form and the login are being set up. WhatsApp and phone work today, and do the same job.</p>
+    <p class="hero-status" id="portal-soon" data-drafts="hide"><span class="tbc">Opening soon</span> The online form and the login are being set up. WhatsApp and phone work today, and do the same job.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <h2>Three steps</h2>
+      <h2><span data-drafts="hide">Three steps</span><span data-drafts="show" hidden>How it works</span></h2>
     </div>
     <ol class="steps portal-steps">
-      <li><b>Register your child</b><p>Send us their name, age and school, by WhatsApp today or through the online form when it opens. One message per child is fine.</p></li>
+      <li><b>Register your child</b><p>Send us their name, age and school, <span data-drafts="hide">by WhatsApp today or through the online form when it opens.</span><span data-drafts="show" hidden>by WhatsApp or by phone, or tell us at the masjid after any prayer.</span> One message per child is fine.</p></li>
       <li><b>We confirm a place</b><p>The madrasah replies with a place in the right group, or adds your child to the waiting list if the group is full.</p></li>
-      <li><b>Log in to the parent app</b><p>Once your child is enrolled you get a login: attendance, messages from the teachers and fees, on the web or in the app for iPhone and Android.</p></li>
+      <li data-drafts="hide"><b>Log in to the parent app</b><p>Once your child is enrolled you get a login: attendance, messages from the teachers and fees, on the web or in the app for iPhone and Android.</p></li>
     </ol>
     <figure class="photo-figure portal-photo">
       <img src="assets/photos/reading-table.jpg" alt="A pupil in a blue blazer reading from an open Qur'an at a table" width="1360" height="907" loading="lazy" />
@@ -105,7 +106,7 @@
       <section class="portal-action" aria-labelledby="register-title">
         <h2 id="register-title">New to the madrasah?</h2>
         <p>Register your child and the madrasah will be in touch about a place.</p>
-        <p class="status-line"><span class="tbc">Opening soon</span> Online registration form</p>
+        <p class="status-line" data-drafts="hide"><span class="tbc">Opening soon</span> Online registration form</p>
         <div class="btn-row">
           <a href="https://wa.me/447929242914?text=Salaam%2C%20I%20would%20like%20to%20register%20my%20child%20with%20Madrasah%20Al%20Furqan." target="_blank" rel="noopener" class="btn btn-teal">Register by WhatsApp</a>
           <a href="tel:+447929242914" class="btn btn-line">Call 07929 242914</a>
@@ -113,8 +114,9 @@
       </section>
       <section class="portal-action" id="login" aria-labelledby="login-title">
         <h2 id="login-title">Already enrolled?</h2>
-        <p>See attendance, messages and fees. Parents get their login by WhatsApp when the portal opens.</p>
-        <p class="status-line"><span class="tbc">Opening soon</span> Parent login and app</p>
+        <p data-drafts="hide">See attendance, messages and fees. Parents get their login by WhatsApp when the portal opens.</p>
+          <p data-drafts="show" hidden>For a question about your child, their group or their fees, message the madrasah or ask at the masjid.</p>
+        <p class="status-line" data-drafts="hide"><span class="tbc">Opening soon</span> Parent login and app</p>
         <div class="btn-row">
           <a href="https://wa.me/447929242914?text=Salaam%2C%20I%20have%20a%20question%20about%20my%20child%20at%20Madrasah%20Al%20Furqan." target="_blank" rel="noopener" class="btn btn-teal">Ask about your child</a>
           <a href="madrasah#learning" class="btn btn-line">This week's timetable</a>
@@ -152,11 +154,11 @@
             <p>Nothing else. You do not need any documents to register.</p>
           </div>
         </details>
-        <details>
+        <details data-drafts="hide">
           <summary>What is the parent portal?</summary>
           <div class="faq-body"><p>A website and app the madrasah uses to take the register, message parents and record fees. It is run for the madrasah by Teach 'n Go, a school management service used by other madrasahs in Birmingham. Parents get a login once a child is enrolled, and the app works on iPhone and Android.</p></div>
         </details>
-        <details>
+        <details data-drafts="hide">
           <summary>When does the portal open?</summary>
           <div class="faq-body"><p>It is being set up now. Until it opens, WhatsApp and phone do the same job: the madrasah registers your child and answers your questions. Parents will be told by WhatsApp, and at the madrasah, when the login is ready.</p></div>
         </details>
@@ -166,7 +168,7 @@
         </details>
         <details>
           <summary>Who can see my family's details?</summary>
-          <div class="faq-body"><p>Only you and the madrasah's staff. Teach 'n Go stores them for the madrasah under UK and EU data protection law and does not use them for anything else. The full <a href="privacy#portal">privacy notice</a> explains what is kept and for how long.</p></div>
+          <div class="faq-body"><p data-drafts="hide">Only you and the madrasah's staff. Teach 'n Go stores them for the madrasah under UK and EU data protection law and does not use them for anything else. The full <a href="privacy#portal">privacy notice</a> explains what is kept and for how long.</p><p data-drafts="show" hidden>Only the madrasah's staff. They are never sold or shared for marketing. The <a href="privacy#registering">privacy notice</a> says more.</p></div>
         </details>
       </div>
     </div>
@@ -213,7 +215,7 @@
         <h2 class="footer-heading">Madrasah Al Furqan</h2>
         <ul>
           <li><a href="madrasah">The madrasah</a></li>
-          <li><a href="portal">Parent portal</a></li>
+          <li data-drafts="hide"><a href="portal">Parent portal</a></li>
           <li><a href="portal#register">Register a child</a></li>
         </ul>
         <p class="footer-charity">Run by Furqan Help the Children Trust, registered charity no. 1140799</p>
@@ -235,6 +237,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261225d"></script>
+<script src="js/main.js?v=20261226a"></script>
 </body>
 </html>

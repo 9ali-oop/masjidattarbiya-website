@@ -23,8 +23,8 @@
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="stylesheet" href="css/fonts.css" />
-<link rel="stylesheet" href="css/style.css?v=20261225d" />
-<script src="js/gate.js?v=20261225d"></script>
+<link rel="stylesheet" href="css/style.css?v=20261226a" />
+<script src="js/gate.js?v=20261226a"></script>
 </head>
 <body>
 
@@ -35,7 +35,7 @@
     <div class="topbar-inner">
       <p class="topbar-next" id="topbar-next"><a href="prayer-times">Today's prayer times</a></p>
       <a href="madrasah" class="topbar-madrasah"><span class="ar" lang="ar">مدرسة الفرقان</span> <span>Madrasah Al Furqan</span></a>
-      <a href="portal" class="topbar-portal">Parent login</a>
+      <a href="portal" class="topbar-portal"><span data-drafts="hide">Parent login</span><span data-drafts="show" hidden>Register a child</span></a>
     </div>
   </div>
   <div class="header-inner">
@@ -51,7 +51,7 @@
         <li><a href="events" data-nav="events">Events<span class="nav-new" data-until="2027-01-31" aria-hidden="true">New</span></a></li>
         <li><a href="madrasah" data-nav="madrasah">Madrasah</a></li>
         <li><a href="contact" data-nav="contact">Contact</a></li>
-        <li class="nav-mobile-only"><a href="portal">Parent login</a></li>
+        <li class="nav-mobile-only"><a href="portal"><span data-drafts="hide">Parent login</span><span data-drafts="show" hidden>Register a child</span></a></li>
       </ul>
     </nav>
     <a href="donate" class="btn btn-gold header-donate">Donate</a>
@@ -73,7 +73,7 @@
   <div class="container prose">
 
     <h2>The short version</h2>
-    <p>We do not track you. There are no analytics and no advertising, and we set no cookies of our own. The site asks you for information in two places only: the contact form, if you choose to write to us, and the Madrasah Al Furqan parent portal, which exists so that parents can register a child with the madrasah. Both are explained in full below.</p>
+    <p>We do not track you. There are no analytics and no advertising, and we set no cookies of our own. <span data-drafts="hide">The site asks you for information in two places only: the contact form, if you choose to write to us, and the Madrasah Al Furqan parent portal, which exists so that parents can register a child with the madrasah. Both are explained in full below.</span><span data-drafts="show" hidden>The site asks you for information in one place only: the contact form, if you choose to write to us. It is explained in full below.</span></p>
 
     <h2>What happens when you visit</h2>
     <p>The site is hosted on GitHub Pages. Like any web host, their servers receive your IP address in order to send you the page, and they may keep short-term logs for security and abuse prevention. We have no access to those logs and we do not receive any visitor statistics.</p>
@@ -83,7 +83,7 @@
     <ul>
       <li><strong>The map on the Contact page.</strong> That page embeds a Google map, so Google receives your IP address and may set its own cookies. No other page loads it.</li>
       <li><strong>The contact form, when you press Send.</strong> Your message goes to Formspree, the service that delivers it to our inbox, described below. Nothing is sent to them while you read the page or type.</li>
-      <li><strong>The parent portal, once it opens.</strong> Registering a child or logging in takes you to Teach 'n Go, the service the madrasah uses to manage its classes, described below. Our own portal page loads nothing from them until you choose to go there.</li>
+      <li data-drafts="hide"><strong>The parent portal, once it opens.</strong> Registering a child or logging in takes you to Teach 'n Go, the service the madrasah uses to manage its classes, described below. Our own portal page loads nothing from them until you choose to go there.</li>
     </ul>
     <p>Everything else comes from this website. Our typefaces are served from here rather than from Google, and prayer times, events and talks are plain files on this site, so reading them involves nobody but us.</p>
 
@@ -91,6 +91,11 @@
     <p>Donations are handled entirely by <a href="https://gocardless.com/privacy/" target="_blank" rel="noopener">GoCardless</a>, a payments provider authorised by the Financial Conduct Authority. When you choose an amount you leave this website for theirs.</p>
     <p><strong>Your bank details never touch this website.</strong> We cannot see them and we do not store them. GoCardless collects your name, email address and bank details in order to set up the payment, and their privacy notice governs that. The masjid receives a record of the donation and the donor's name so that we can account for the money properly, as a registered charity must.</p>
 
+    <div data-drafts="show" hidden>
+    <h2 id="registering">Registering a child with Madrasah Al Furqan</h2>
+    <p>Parents register a child by WhatsApp, by phone or in person at the masjid, not through this website, so the site collects nothing when you do. What you give the madrasah (your contact details, and your child's name, date of birth, school and Qur'an reading level, with anything needed to keep them safe) is used to place, teach and look after your child and to contact you. Furqan Help the Children Trust, the charity that runs the madrasah, is responsible for it. It is never sold or shared for marketing.</p>
+    </div>
+    <div data-drafts="hide">
     <h2 id="portal">The Madrasah Al Furqan parent portal</h2>
     <p><strong>The portal is not open yet.</strong> Before it opens, the trustees will confirm the details in this section, including exactly who at the madrasah can see registrations and how long they are kept. Until then, nothing is collected through it, and parents register by WhatsApp or phone.</p>
     <p>When it opens, this is how it will work:</p>
@@ -102,6 +107,8 @@
       <li><strong>Who can see it.</strong> You can see your own family's details in the parent portal and app. The madrasah's teachers and the staff named by the trustees can see what they need to teach and look after your child. It is never sold or shared for marketing.</li>
       <li><strong>Payments.</strong> If you pay fees online through the portal, the card payment is handled by the payment provider Teach 'n Go uses. Your card details never reach the madrasah.</li>
     </ul>
+
+    </div>
 
     <h2 id="contact">If you contact us</h2>
     <p><strong>The contact form.</strong> Messages sent through the form on the Contact page are delivered by <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a>, a form service run by Formspree, Inc. in the United States. When you press Send they receive what you typed (your name, your email address, your phone number if you gave it, and your message) along with technical details such as your IP address, pass it to the masjid's inbox, and keep a copy for 30 days. Their privacy policy governs how they handle it. We use what you send only to reply to you.</p>
@@ -159,7 +166,7 @@
         <h2 class="footer-heading">Madrasah Al Furqan</h2>
         <ul>
           <li><a href="madrasah">The madrasah</a></li>
-          <li><a href="portal">Parent portal</a></li>
+          <li data-drafts="hide"><a href="portal">Parent portal</a></li>
           <li><a href="portal#register">Register a child</a></li>
         </ul>
         <p class="footer-charity">Run by Furqan Help the Children Trust, registered charity no. 1140799</p>
@@ -181,6 +188,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261225d"></script>
+<script src="js/main.js?v=20261226a"></script>
 </body>
 </html>

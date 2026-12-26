@@ -24,8 +24,8 @@
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="stylesheet" href="css/fonts.css" />
-<link rel="stylesheet" href="css/style.css?v=20261225d" />
-<script src="js/gate.js?v=20261225d"></script>
+<link rel="stylesheet" href="css/style.css?v=20261226a" />
+<script src="js/gate.js?v=20261226a"></script>
 
 <script type="application/ld+json">
 {
@@ -61,7 +61,7 @@
     <div class="topbar-inner">
       <p class="topbar-next" id="topbar-next"><a href="prayer-times">Today's prayer times</a></p>
       <a href="madrasah" class="topbar-madrasah"><span class="ar" lang="ar">مدرسة الفرقان</span> <span>Madrasah Al Furqan</span></a>
-      <a href="portal" class="topbar-portal">Parent login</a>
+      <a href="portal" class="topbar-portal"><span data-drafts="hide">Parent login</span><span data-drafts="show" hidden>Register a child</span></a>
     </div>
   </div>
   <div class="header-inner">
@@ -77,7 +77,7 @@
         <li><a href="events" data-nav="events">Events<span class="nav-new" data-until="2027-01-31" aria-hidden="true">New</span></a></li>
         <li><a href="madrasah" data-nav="madrasah">Madrasah</a></li>
         <li><a href="contact" data-nav="contact">Contact</a></li>
-        <li class="nav-mobile-only"><a href="portal">Parent login</a></li>
+        <li class="nav-mobile-only"><a href="portal"><span data-drafts="hide">Parent login</span><span data-drafts="show" hidden>Register a child</span></a></li>
       </ul>
     </nav>
     <a href="donate" class="btn btn-gold header-donate">Donate</a>
@@ -190,10 +190,10 @@
     <div>
       <span class="eyebrow">Under one roof</span>
       <h2>Madrasah Al Furqan</h2>
-      <p>Children learn to read the Qur'an here in three groups, with classes for older boys and men and for women too, six days a week. The madrasah is run by its own charity, Furqan Help the Children Trust, in the masjid's building. Find out what the madrasah teaches and when, and register your child through the parent portal.</p>
+      <p>Children learn to read the Qur'an here in three groups, with classes for older boys and men and for women too, six days a week. The madrasah is run by its own charity, Furqan Help the Children Trust, in the masjid's building. Find out what the madrasah teaches and when, and <span data-drafts="hide">register your child through the parent portal.</span><span data-drafts="show" hidden>how to register your child.</span></p>
       <div class="btn-row">
         <a href="madrasah" class="btn btn-teal">Visit the madrasah</a>
-        <a href="portal" class="btn btn-line">Parent login</a>
+        <a href="portal" class="btn btn-line"><span data-drafts="hide">Parent login</span><span data-drafts="show" hidden>Register a child</span></a>
       </div>
       <ul class="peek">
         <li><a href="assets/photos/notes-pencil.jpg" data-lightbox="peek"><img src="assets/photos/notes-pencil.jpg" alt="A pupil writing notes on tayammum in pencil" width="1360" height="907" loading="lazy" decoding="async" /></a></li>
@@ -354,7 +354,7 @@
         <h2 class="footer-heading">Madrasah Al Furqan</h2>
         <ul>
           <li><a href="madrasah">The madrasah</a></li>
-          <li><a href="portal">Parent portal</a></li>
+          <li data-drafts="hide"><a href="portal">Parent portal</a></li>
           <li><a href="portal#register">Register a child</a></li>
         </ul>
         <p class="footer-charity">Run by Furqan Help the Children Trust, registered charity no. 1140799</p>
@@ -376,6 +376,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261225d"></script>
+<script src="js/main.js?v=20261226a"></script>
 </body>
 </html>

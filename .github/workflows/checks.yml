@@ -34,3 +34,5 @@ jobs:
         run: python scripts/check_madrasah.py
       - name: Notices well formed
         run: python scripts/check_notices.py
+      - name: The search index matches the pages
+        run: python scripts/build_search.py --check
