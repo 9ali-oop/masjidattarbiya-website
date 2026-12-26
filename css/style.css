@@ -1551,6 +1551,57 @@ strong { color: var(--ink); }
 .site-banner-close:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
 .site-banner:focus { outline: none; }
 
+/* Search: "Search" in the top bar (in the phone menu on a small screen) opens one
+   box near the top of the page, with what was found listed under it. */
+.topbar-search { display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0; border: 0; background: none; color: var(--white); font: 600 0.84rem/1 var(--font-body); white-space: nowrap; cursor: pointer; }
+.topbar-search:hover span { text-decoration: underline; }
+.topbar-search svg { width: 14px; height: 14px; }
+/* On a tablet the top bar is short of room: the magnifier alone, so the next prayer keeps its countdown. */
+@media (max-width: 920px) {
+  .topbar-search span { display: none; }
+  .topbar-search svg { width: 16px; height: 16px; }
+  .topbar-search { min-width: 28px; justify-content: center; }
+  .topbar-madrasah .ar { display: none; }
+}
+.nav-search-item { display: none; }
+.nav-search-open { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 14px 0; border: 0; background: none; color: var(--ink); font: 600 1rem/1.5 var(--font-body); text-align: left; cursor: pointer; }
+.nav-search-open svg { color: var(--green-dark); }
+@media (max-width: 800px) {
+  .topbar-search { display: none; }
+  .nav-search-item { display: block; }
+}
+.site-search { width: min(600px, calc(100vw - 24px)); max-width: none; max-height: none; margin: 12vh auto auto; padding: 0; border: 0; border-radius: 14px; background: var(--white); color: var(--ink); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); overflow: hidden; }
+.site-search::backdrop { background: rgba(14, 74, 80, 0.45); }
+.site-search-box { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 18px; border-bottom: 1px solid var(--border); }
+.site-search-box:focus-within { box-shadow: inset 0 -2px 0 var(--gold); }
+.site-search-icon { display: flex; color: var(--green-dark); }
+.site-search input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 400 1.05rem/1.4 var(--font-body); appearance: none; -webkit-appearance: none; }
+.site-search input::placeholder { color: var(--ink-soft); }
+.site-search input::-webkit-search-cancel-button { display: none; }
+.site-search-close { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.site-search-close:hover { background: var(--green-light); color: var(--ink); }
+.site-search-close:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.site-search-results { list-style: none; margin: 0; padding: 6px 0; max-height: min(62vh, 480px); overflow-y: auto; overscroll-behavior: contain; }
+.site-search-results:empty { display: none; }
+.site-search-results a { display: block; padding: 10px 18px; color: var(--ink); text-decoration: none; }
+.site-search-results li + li > a { border-top: 1px solid var(--border); }
+.site-search-results .site-search-hint + li > a { border-top: 0; }
+.site-search-results a:hover, .site-search-results a:focus-visible { background: var(--green-light); outline: none; }
+.site-search-results a:focus-visible { box-shadow: inset 3px 0 0 var(--gold); }
+.site-search-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.site-search-line strong { font: 600 0.98rem/1.4 var(--font-body); color: var(--green-dark); }
+.site-search-line small { flex: none; font: 600 0.76rem/1.4 var(--font-body); color: var(--gold-text); }
+.site-search-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; font-size: 0.88rem; line-height: 1.45; color: var(--ink-soft); }
+.site-search mark { padding: 0 1px; border-radius: 2px; background: var(--gold-light); color: inherit; }
+.site-search-hint { padding: 10px 18px 2px; font: 600 0.78rem/1.4 var(--font-body); color: var(--ink-soft); }
+.site-search-none { padding: 16px 18px; font-size: 0.95rem; color: var(--ink); }
+.site-search-none a { display: inline; padding: 0; color: var(--green-dark); font-weight: 600; text-decoration: underline; }
+.site-search-none a:hover { background: none; }
+@media (max-width: 640px) { .site-search { margin-top: calc(10px + env(safe-area-inset-top, 0px)); } .site-search-results { max-height: 52vh; } }
+
+/* View only (js/main.js): no long-press "Save video" sheet on a phone. */
+.view-only video { -webkit-touch-callout: none; }
+
 /* "New on the site" (assets/notices.json, "new"): one small card in the corner,
    never over the header, closed for good with its cross. */
 .whats-new { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: min(340px, calc(100vw - 24px)); padding: 12px 14px 8px; border: 1px solid var(--border); border-top: 3px solid var(--gold); border-radius: var(--radius); background: var(--white); box-shadow: 0 10px 34px rgba(14, 74, 80, 0.2); }
@@ -1578,7 +1629,7 @@ strong { color: var(--ink); }
 .nav-new-open { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 14px 0; border: 0; background: none; color: var(--ink); font: 600 1rem/1.5 var(--font-body); text-align: left; cursor: pointer; }
 .nav-toggle { position: relative; }
 .nav-toggle-count { position: absolute; top: -7px; right: -7px; display: none; }
-@media (max-width: 640px) {
+@media (max-width: 800px) {
   .topbar-new { display: none; }
   .nav-new-item { display: block; }
   .nav-toggle-count:not([hidden]) { display: inline-block; }

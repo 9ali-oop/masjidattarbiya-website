@@ -41,12 +41,247 @@ var DRAFTS = (function () {
   Array.prototype.forEach.call(document.querySelectorAll("[data-drafts]"), function (el) {
     el.hidden = el.getAttribute("data-drafts") !== "show";
   });
+  // A page whose name changes in the draft says so on <html data-drafts-title="...">.
+  var named = document.documentElement.getAttribute("data-drafts-title");
+  if (named) document.title = named;
   var note = document.createElement("p");
   note.className = "drafts-note";
   note.setAttribute("role", "note");
   note.innerHTML = "<b>Preview.</b> You are seeing drafts that are not on the public website yet. " +
     '<a href="?preview=off">Leave the preview</a>';
   document.body.insertBefore(note, document.body.firstChild);
+})();
+
+/* View only (in the preview for now). The players lose their download button,
+   picture-in-picture and casting, and a right click, long press or drag on a
+   video offers nothing to save. This takes away every ordinary way of saving a
+   video from the page. It cannot stop someone determined: a browser has to be
+   sent the video to play it, and the files are in this site's public repository. */
+(function () {
+  if (!DRAFTS) return;
+  function guard(v) {
+    v.setAttribute("controlslist", "nodownload noremoteplayback");
+    v.setAttribute("disablepictureinpicture", "");
+    v.setAttribute("disableremoteplayback", "");
+    v.setAttribute("draggable", "false");
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("video"), guard);
+  if (window.MutationObserver) {
+    new MutationObserver(function (changes) {
+      changes.forEach(function (c) {
+        Array.prototype.forEach.call(c.addedNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === "VIDEO") guard(n);
+          else if (n.querySelectorAll) Array.prototype.forEach.call(n.querySelectorAll("video"), guard);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  function onVideo(e) { return e.target && e.target.closest && e.target.closest("video, a[data-video]"); }
+  document.addEventListener("contextmenu", function (e) { if (onVideo(e)) e.preventDefault(); });
+  document.addEventListener("dragstart", function (e) { if (onVideo(e)) e.preventDefault(); });
+  document.documentElement.classList.add("view-only");
+})();
+
+/* Search (in the preview for now). It looks things up in a plain file,
+   assets/search.json, made by scripts/build_search.py from the pages and their
+   data, so nothing a visitor types is sent anywhere. A preview reads
+   assets/drafts/search.json, the site as the preview shows it. The box opens
+   from "Search" in the top bar (in the phone menu on a small screen) or by
+   pressing "/". */
+(function () {
+  if (!DRAFTS || typeof HTMLDialogElement !== "function") return;
+  var ICON = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  // Other spellings and other words for the same thing, each to the forms the pages use.
+  var SAME = [
+    ["jumuah", "jummah", "jumah", "jumma", "juma", "friday", "khutbah", "khutba"],
+    ["prayer", "salah", "salat", "namaz", "namaaz"],
+    ["dhuhr", "zuhr", "zohr", "duhr"],
+    ["quran", "koran", "quraan"],
+    ["madrasah", "madrasa", "madrassa", "madrassah"],
+    ["seerah", "sirah", "sira", "seera"],
+    ["aqeedah", "aqidah", "aqeeda", "aqida"],
+    ["register", "registration", "enrol", "enroll", "enrolment", "signup", "join"],
+    ["donate", "donation", "sadaqah", "sadaqa", "charity", "give"],
+    ["masjid", "mosque"],
+    ["child", "children", "kid", "kids"],
+    ["sisters", "sister", "women", "ladies"],
+    ["photo", "photos", "photograph", "photographs", "pictures", "gallery"],
+    ["video", "videos", "film", "clip", "clips", "recording", "recordings"],
+    ["times", "timetable"],
+    ["phone", "telephone", "number", "call"],
+    ["address", "location", "directions", "map"]
+  ];
+  function fold(t) {
+    t = String(t || "").toLowerCase();
+    if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return t.replace(/['\u2018\u2019\u02bf\u02be`]/g, "").replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").trim();
+  }
+  function forms(word) {
+    var out = [word];
+    if (word.length > 3 && /s$/.test(word)) out.push(word.replace(/s$/, ""));
+    SAME.forEach(function (set) {
+      if (out.some(function (w) { return set.indexOf(w) > -1; })) out = out.concat(set);
+    });
+    return out;
+  }
+  function has(text, w) { return (" " + text).indexOf(" " + w) > -1; }
+  // Small words that say nothing about what is being looked for.
+  var SMALL = " a an and are at can do does for how i in is it me my of on or our the to we what when where which who with you your ";
+  function wanted(q) {
+    var all = fold(q).split(" ").filter(Boolean);
+    var kept = all.filter(function (w) { return SMALL.indexOf(" " + w + " ") < 0; });
+    return kept.length ? kept : all;
+  }
+
+  var entries = null, asked = null, dlg = null, input, list, status;
+  function load() {
+    return asked || (asked = getJSON("assets/drafts/search.json").then(null, function () {
+      return getJSON("assets/search.json");
+    }).then(function (d) {
+      entries = (d.entries || []).map(function (e) {
+        return { e: e, t: fold(e.t), k: fold(e.k), s: fold(e.s), x: fold(e.x) };
+      });
+    }));
+  }
+  function find(q) {
+    var words = wanted(q).map(forms);
+    if (!words.length) return [];
+    function scored(all) {
+      var best = {};
+      entries.forEach(function (r) {
+        var score = 0, hits = 0;
+        words.forEach(function (alts) {
+          var top = 0;
+          alts.forEach(function (w) {
+            if ((" " + r.t + " ").indexOf(" " + w + " ") > -1) top = Math.max(top, 16);
+            else if (has(r.t, w)) top = Math.max(top, 12);
+            if (has(r.k, w)) top = Math.max(top, 8);
+            if (has(r.s, w)) top = Math.max(top, 3);
+            if (has(r.x, w)) top = Math.max(top, 2);
+          });
+          if (top) hits++;
+          score += top;
+        });
+        if (!hits || (all && hits < words.length)) return;
+        if (!r.e.s) score += 3;                      // a whole page before one of its parts
+        if (!best[r.e.u] || best[r.e.u].score < score) best[r.e.u] = { score: score, e: r.e };
+      });
+      return Object.keys(best).map(function (u) { return best[u]; })
+        .sort(function (a, b) { return b.score - a.score; }).slice(0, 8).map(function (b) { return b.e; });
+    }
+    var found = scored(true);
+    return found.length ? found : scored(false);
+  }
+  function marked(text, q) {
+    var words = [];
+    wanted(q).forEach(function (w) { words = words.concat(forms(w)); });
+    words = words.filter(function (w) { return w.length > 1; }).sort(function (a, b) { return b.length - a.length; });
+    var html = esc(text);
+    if (!words.length) return html;
+    return html.replace(new RegExp("(^|[^A-Za-z0-9])((?:" + words.join("|") + ")[A-Za-z0-9]*)", "gi"), "$1<mark>$2</mark>");
+  }
+  function around(text, q) {
+    var words = [], at = -1, low = text.toLowerCase();
+    wanted(q).forEach(function (w) { words = words.concat(forms(w)); });
+    words.forEach(function (w) { var i = low.indexOf(w); if (i > -1 && (at < 0 || i < at)) at = i; });
+    if (at < 70) return text;
+    var from = text.lastIndexOf(" ", at - 50);
+    return "... " + text.slice(from + 1);
+  }
+  function row(e, q) {
+    return '<li><a href="' + esc(e.u) + '"><span class="site-search-line"><strong>' + marked(e.t, q) + "</strong>" +
+      (e.s ? "<small>" + esc(e.s) + "</small>" : "") + "</span>" +
+      (e.x ? '<span class="site-search-text">' + marked(around(e.x, q), q) + "</span>" : "") + "</a></li>";
+  }
+  function show() {
+    var q = input.value.trim();
+    if (!entries) { list.innerHTML = ""; return; }
+    if (!q) {
+      // Before anything is typed: the pages people come for most.
+      var start = ["prayer-times", "events", "madrasah", "portal", "visit", "contact"].map(function (u) {
+        return entries.filter(function (r) { return r.e.u === u; })[0];
+      }).filter(Boolean);
+      list.innerHTML = '<li class="site-search-hint">Often looked for</li>' + start.map(function (r) {
+        return '<li><a href="' + esc(r.e.u) + '"><span class="site-search-line"><strong>' + esc(r.e.t) + "</strong></span></a></li>";
+      }).join("");
+      status.textContent = "";
+      return;
+    }
+    var found = find(q);
+    list.innerHTML = found.length ? found.map(function (e) { return row(e, q); }).join("") :
+      '<li class="site-search-none">Nothing found for \u201c' + esc(q) + '\u201d. You can <a href="contact">ask us</a>.</li>';
+    status.textContent = found.length ? found.length + (found.length === 1 ? " result" : " results") : "Nothing found";
+  }
+  function make() {
+    dlg = document.createElement("dialog");
+    dlg.className = "site-search";
+    dlg.setAttribute("aria-label", "Search this site");
+    dlg.innerHTML = '<div class="site-search-box"><span class="site-search-icon">' + ICON + "</span>" +
+      '<label class="visually-hidden" for="site-search-q">Search this site</label>' +
+      '<input id="site-search-q" type="search" placeholder="Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
+      '<button type="button" class="site-search-close" aria-label="Close search"><span aria-hidden="true">&times;</span></button></div>' +
+      '<p class="visually-hidden" role="status"></p><ul class="site-search-results"></ul>';
+    input = dlg.querySelector("input");
+    list = dlg.querySelector("ul");
+    status = dlg.querySelector("[role=status]");
+    dlg.querySelector(".site-search-close").addEventListener("click", function () { dlg.close(); });
+    // A tap on the dimmed page beside the box closes it.
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    input.addEventListener("input", show);
+    function links() { return Array.prototype.slice.call(list.querySelectorAll("a")); }
+    dlg.addEventListener("keydown", function (e) {
+      var all = links(), i = all.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" && all.length) { e.preventDefault(); all[Math.min(i + 1, all.length - 1)].focus(); }
+      else if (e.key === "ArrowUp" && i > -1) { e.preventDefault(); (i ? all[i - 1] : input).focus(); }
+      else if (e.key === "Enter" && document.activeElement === input && input.value.trim() && all.length) { e.preventDefault(); all[0].click(); }
+    });
+    // A result on this same page only moves to its part of it, so the box has to close itself.
+    list.addEventListener("click", function (e) { if (e.target.closest("a")) dlg.close(); });
+    document.body.appendChild(dlg);
+  }
+  function open() {
+    if (!dlg) make();
+    if (dlg.open) return;
+    input.value = "";
+    dlg.showModal();
+    input.focus();
+    load().then(show, function () {
+      list.innerHTML = '<li class="site-search-none">The search could not be loaded. Please try again in a moment.</li>';
+    });
+  }
+  function opener(cls) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = cls;
+    b.innerHTML = ICON + "<span>Search</span>";
+    b.setAttribute("aria-label", "Search");
+    return b;
+  }
+  var bar = document.querySelector(".topbar-inner"), menu = document.querySelector("#main-nav ul"), toggle = document.querySelector(".nav-toggle");
+  if (bar) {
+    var top = opener("topbar-search");
+    top.addEventListener("click", open);
+    bar.insertBefore(top, bar.querySelector(".topbar-madrasah"));
+  }
+  if (menu) {
+    var li = document.createElement("li"), inMenu = opener("nav-search-open");
+    li.className = "nav-search-item";
+    inMenu.addEventListener("click", function () {
+      if (toggle && toggle.getAttribute("aria-expanded") === "true") toggle.click();
+      open();
+    });
+    li.appendChild(inMenu);
+    menu.insertBefore(li, menu.firstChild);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    var el = document.activeElement;
+    if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+    if (document.querySelector("dialog[open]")) return;
+    e.preventDefault();
+    open();
+  });
 })();
 
 /* The week's prayer times, asked for once however many parts of a page use them. */

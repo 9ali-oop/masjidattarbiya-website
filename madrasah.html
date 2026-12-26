@@ -23,8 +23,8 @@
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="stylesheet" href="css/fonts.css" />
-<link rel="stylesheet" href="css/style.css?v=20261225d" />
-<script src="js/gate.js?v=20261225d"></script>
+<link rel="stylesheet" href="css/style.css?v=20261226a" />
+<script src="js/gate.js?v=20261226a"></script>
 </head>
 <body>
 
@@ -35,7 +35,7 @@
     <div class="topbar-inner">
       <p class="topbar-next" id="topbar-next"><a href="prayer-times">Today's prayer times</a></p>
       <a href="madrasah" class="topbar-madrasah"><span class="ar" lang="ar">مدرسة الفرقان</span> <span>Madrasah Al Furqan</span></a>
-      <a href="portal" class="topbar-portal">Parent login</a>
+      <a href="portal" class="topbar-portal"><span data-drafts="hide">Parent login</span><span data-drafts="show" hidden>Register a child</span></a>
     </div>
   </div>
   <div class="header-inner">
@@ -51,7 +51,7 @@
         <li><a href="events" data-nav="events">Events<span class="nav-new" data-until="2027-01-31" aria-hidden="true">New</span></a></li>
         <li><a href="madrasah" class="active" aria-current="page" data-nav="madrasah">Madrasah</a></li>
         <li><a href="contact" data-nav="contact">Contact</a></li>
-        <li class="nav-mobile-only"><a href="portal">Parent login</a></li>
+        <li class="nav-mobile-only"><a href="portal"><span data-drafts="hide">Parent login</span><span data-drafts="show" hidden>Register a child</span></a></li>
       </ul>
     </nav>
     <a href="donate" class="btn btn-gold header-donate">Donate</a>
@@ -69,7 +69,7 @@
       <li><a href="madrasah#learning">Classes</a></li>
       <li><a href="madrasah#terms">Term dates</a></li>
       <li><a href="madrasah#resources">Resources</a></li>
-      <li><a href="portal">Parent portal</a></li>
+      <li><a href="portal"><span data-drafts="hide">Parent portal</span><span data-drafts="show" hidden>Register a child</span></a></li>
       <li><a href="portal#faq">Questions</a></li>
     </ul>
   </div>
@@ -84,7 +84,7 @@
       <p class="lede">Where children learn to read the Qur'an and their deen, with groups for older boys and men and for women too. Classes are held at the masjid on Revesby Walk, six days a week, and the madrasah is run by its own charity, Furqan Help the Children Trust.</p>
       <div class="btn-row hero-actions">
         <a href="portal#register" class="btn btn-gold">Register a child</a>
-        <a href="portal" class="btn btn-ghost">Parent portal</a>
+        <a href="portal" class="btn btn-ghost" data-drafts="hide">Parent portal</a>
       </div>
     </div>
     <div class="furqan-arch">
@@ -187,14 +187,15 @@
         <h2>Registering your child</h2>
       </div>
       <div class="btn-row">
-        <a class="btn btn-teal" href="portal">Go to the parent portal</a>
+        <a class="btn btn-teal" href="portal"><span data-drafts="hide">Go to the parent portal</span><span data-drafts="show" hidden>How to register</span></a>
         <a class="btn btn-line" href="portal#faq">Questions parents ask</a>
       </div>
     </div>
     <ol class="steps">
-      <li><b>Fill in the registration form</b><p>One short online form for each child: their name, date of birth, school and Qur'an reading level, and anything we need to know to keep them safe.</p></li>
+      <li data-drafts="hide"><b>Fill in the registration form</b><p>One short online form for each child: their name, date of birth, school and Qur'an reading level, and anything we need to know to keep them safe.</p></li>
+      <li data-drafts="show" hidden><b>Get in touch</b><p>Message the madrasah on WhatsApp, call, or ask at the masjid after any prayer. Tell us your child's name, date of birth, school and Qur'an reading level, and anything we need to know to keep them safe.</p></li>
       <li><b>The madrasah confirms a place</b><p>We will be in touch to offer a place in the right group, or to add your child to the waiting list if a group is full.</p></li>
-      <li><b>Use the parent app</b><p>Once your child is enrolled, you get a login for the parent portal and app: attendance, messages from the teachers, and fees, all in one place.</p></li>
+      <li data-drafts="hide"><b>Use the parent app</b><p>Once your child is enrolled, you get a login for the parent portal and app: attendance, messages from the teachers, and fees, all in one place.</p></li>
     </ol>
   </div>
 </section>
@@ -249,7 +250,7 @@
         <h2 class="footer-heading">Madrasah Al Furqan</h2>
         <ul>
           <li><a href="madrasah">The madrasah</a></li>
-          <li><a href="portal">Parent portal</a></li>
+          <li data-drafts="hide"><a href="portal">Parent portal</a></li>
           <li><a href="portal#register">Register a child</a></li>
         </ul>
         <p class="footer-charity">Run by Furqan Help the Children Trust, registered charity no. 1140799</p>
@@ -271,6 +272,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261225d"></script>
+<script src="js/main.js?v=20261226a"></script>
 </body>
 </html>

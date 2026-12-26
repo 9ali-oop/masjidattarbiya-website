@@ -198,6 +198,7 @@ python scripts/check_data.py            # prayer times data valid, in order, and
 python scripts/check_events.py          # events evidenced, posters local, no contact details in copy; the classes' dates and times
 python scripts/check_madrasah.py        # madrasah data well formed; lists what is still a placeholder
 python scripts/check_notices.py         # notices well formed, dated, and free of contact or bank details
+python scripts/build_search.py --check  # the search index matches the pages (run without --check to rebuild)
 ```
 
 `check_data.py` matters most of the four: `assets/prayer-times.json` is the only file that changes
@@ -633,6 +634,40 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   is kept outside this repo), delete the draft, and make the `data-drafts="show"` wording
   the page's own. **Now in draft:** Seerah Nights lessons 1 and 2 (titles, summaries, key
   points, quizzes) and lesson 2's six clips, waiting for Ustadh Anas's review and Ali's yes.
+- **Three more things in the preview only (Ali, 26 December 2026), each waiting for his word
+  to go to everyone:**
+  - **Registering without the portal.** Ali: the parent portal and login "won't be going ahead...
+    for now, they will be registering their children the normal way". In a preview every "Parent
+    login" and "Parent portal" becomes "Register a child", `portal.html` becomes a "Register a
+    child" page (WhatsApp, phone, or in person at the masjid after any prayer, which the page
+    already said), and the Teach 'n Go lines, the "Opening soon" lines, the parent-app step and
+    the privacy notice's portal section give way to a short "Registering a child" section. All
+    of it is `data-drafts` pairs in the markup (header and footer partials, `index`, `contact`,
+    `madrasah`, `portal`, `privacy`); `<html data-drafts-title>` renames the page. **To publish:**
+    keep each `data-drafts="show"` wording, delete each `data-drafts="hide"`, change the
+    `<title>` and descriptions of `portal.html` and `madrasah.html`, the facts table and the
+    "parent portal" section above, and decide what happens to `PORTAL.md`. What "the normal way"
+    is beyond WhatsApp, phone and in person has not been confirmed: ask Ali before adding detail.
+  - **View-only videos.** Ali: videos "should not be downloadable". In a preview every `<video>`
+    gets `controlslist="nodownload noremoteplayback"` and no picture-in-picture, and a right
+    click, long press or drag on a video (or a clip's link) does nothing (the block after
+    `DRAFTS` in `js/main.js`). **This removes the ordinary ways of saving a video; it cannot
+    make saving impossible**, and Ali has been told so: the browser must be sent the file to
+    play it, the address is in the page for anyone who looks, and this repository is public.
+    Real protection means a paid streaming service with DRM (a third party, against "no third
+    parties") and a private repository, and even then a screen can be recorded. Never describe
+    the videos as impossible to download.
+  - **Search.** "Search" in the top bar (the magnifier alone on a narrow bar; first in the menu
+    at 800px and under; the "/" key) opens one box with results under it. It reads a plain
+    file, so nothing typed is sent anywhere: `assets/search.json`, made by
+    **`python scripts/build_search.py`** from the pages' headings and words, the events, Our
+    Story's confirmed milestones, the madrasah's groups and the lessons (a lesson is also found
+    by its key points and clip names). A preview reads `assets/drafts/search.json`, the site as
+    the preview shows it. **Run the script after changing a page's words, an event, a milestone
+    or a lesson**: `build_search.py --check` is one of the checks and fails on a stale file.
+    Other spellings ("jummah", "namaz", "madrassa") are the `SAME` list in `js/main.js`; other
+    words for a page are `KEYWORDS` in the script. To open it to everyone, take `!DRAFTS ||`
+    out of the search block's first line.
 - **A lesson's key points and quiz (drafted 25 December 2026, DRAFT until Ustadh Anas has
   reviewed them and Ali says publish).** Ali, 25 December 2026: no full-length lecture goes
   online, because a long recording can be cut up and taken out of context; each lesson gets a
