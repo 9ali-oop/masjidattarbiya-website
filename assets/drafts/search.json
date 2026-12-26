@@ -6,7 +6,7 @@
    "s": "",
    "u": "/",
    "x": "Before Revesby Walk, there was Garrison Lane.",
-   "k": "home masjid mosque attarbiya tarbiya nechells birmingham مسجد التربية صلاة علم جماعة"
+   "k": "home masjid mosque attarbiya attarbiyah atarbiya tarbiya tarbiyah nechells birmingham مسجد التربية صلاة علم جماعة"
   },
   {
    "t": "Today's Prayer Times",
@@ -30,7 +30,7 @@
    "t": "Inside the masjid",
    "s": "Attarbiya Masjid",
    "u": "/#inside-title",
-   "x": "Visit the masjid Under one roof"
+   "x": "Under one roof"
   },
   {
    "t": "Madrasah Al Furqan",
@@ -263,7 +263,7 @@
    "t": "Also at the masjid",
    "s": "Seerah Nights",
    "u": "seerah",
-   "x": "Riyadh al-Salihin, a hadith class in Somali with Macalin Abdullahi Hashi, on Saturdays and Sundays after Maghrib, for brothers and sisters. And two classes for sisters only: Aqeedah on Saturdays and the Names of Allah on Thursdays. Events and recordingsPrayer times"
+   "x": "Riyadh al-Salihin, a hadith class in Somali with Macalin Abdullahi Hashi, on Saturdays and Sundays after Maghrib, for brothers and sisters. And two classes for sisters only: Aqeedah on Saturdays and the Names of Allah on Thursdays."
   },
   {
    "t": "Aqeedah class",
@@ -282,7 +282,7 @@
    "t": "Also for sisters",
    "s": "Aqeedah class",
    "u": "aqeedah",
-   "x": "The Names of Allah, with Ustadha Fardowsa, is the other weekly class for sisters only, on Thursdays. Seerah Nights, the life of the Prophet ﷺ in English, and Riyadh al-Salihin, in Somali, are for brothers and sisters. Join the sisters’ WhatsApp groupAll the classesPrayer times"
+   "x": "The Names of Allah, with Ustadha Fardowsa, is the other weekly class for sisters only, on Thursdays. Seerah Nights, the life of the Prophet ﷺ in English, and Riyadh al-Salihin, in Somali, are for brothers and sisters."
   },
   {
    "t": "The Names of Allah",
@@ -295,7 +295,7 @@
    "t": "Also for sisters",
    "s": "The Names of Allah",
    "u": "names",
-   "x": "The Aqeedah class, with Macalin Abdullahi Hashi, is the other weekly class for sisters only, on Saturdays. Seerah Nights, the life of the Prophet ﷺ in English, and Riyadh al-Salihin, in Somali, are for brothers and sisters. Join the sisters’ WhatsApp groupAll the classesPrayer times"
+   "x": "The Aqeedah class, with Macalin Abdullahi Hashi, is the other weekly class for sisters only, on Saturdays. Seerah Nights, the life of the Prophet ﷺ in English, and Riyadh al-Salihin, in Somali, are for brothers and sisters."
   },
   {
    "t": "Donate",

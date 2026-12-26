@@ -670,7 +670,9 @@ nothing has been shared yet. **Do not name the book the class is studying.**
     out of the search block's first line.
     **Near misses and Arabic (Ali, 26 December 2026).** A word nothing on the site begins with
     is compared by how it sounds (`sound`) and by slips of a letter (`near`) with the words the
-    site uses, and the list then says "Showing results for ...". Arabic is folded like the
+    site uses, and the list then says "Showing results for ...". A whole word that is close
+    comes before the front of a longer one: "dhur" once found "Thursday" (it sounds like the
+    start of it) and now finds Dhuhr. After touching `near`, try a list of misspellings. Arabic is folded like the
     English (no vowel marks, no "al-") and the common words are in `SAME` beside their English
     ("صلاة" finds what "prayer" finds); each page's Arabic titles are in its entry's keywords.
     **Choosing a result opens its page at the top and scrolls to the lines that matched**, lit
