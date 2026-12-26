@@ -1599,6 +1599,18 @@ strong { color: var(--ink); }
 .site-search-none a:hover { background: none; }
 @media (max-width: 640px) { .site-search { margin-top: calc(10px + env(safe-area-inset-top, 0px)); } .site-search-results { max-height: 52vh; } }
 
+.site-search-hint b { color: var(--ink); }
+/* Where a search result lands: the lines that matched are lit for a moment, then left as they were. */
+.search-at { scroll-margin-top: 112px; }
+.search-found { border-radius: 4px; outline: 0; animation: search-found 4.2s ease-out 1 both; }
+@keyframes search-found {
+  0%, 55% { background-color: rgba(212, 174, 97, 0.3); box-shadow: 0 0 0 6px rgba(212, 174, 97, 0.3); }
+  100% { background-color: rgba(212, 174, 97, 0); box-shadow: 0 0 0 6px rgba(212, 174, 97, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-found { animation: none; background-color: rgba(212, 174, 97, 0.3); box-shadow: 0 0 0 6px rgba(212, 174, 97, 0.3); }
+}
+
 /* View only (js/main.js): no long-press "Save video" sheet on a phone. */
 .view-only video { -webkit-touch-callout: none; }
 

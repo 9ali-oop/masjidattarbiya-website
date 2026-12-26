@@ -1,0 +1,96 @@
+{
+  "note": "DRAFT of assets/madrasah.json, read only in a preview (js/main.js). Ali, 26 December 2026: no 'To be confirmed' labels on the madrasah page, and Group 4 is older boys, not older boys and men. Nothing here is newly confirmed: which ages go in Groups 1 to 3, the term dates, places and fees are still unknown, and the page simply says nothing it does not know. To publish, copy this file over assets/madrasah.json (with this note rewritten) and delete it.",
+  "provisional": false,
+  "confirmed": "Groups and times confirmed by the madrasah on 9 October 2026.",
+  "curriculum": "Children start with the Qaidah, learning to read Arabic and then the Qur'an, and go on to Qur'an kareem and tarbiyah, Islamic studies.",
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Group 1",
+      "who": "Children",
+      "sessions": [
+        "Saturday 10:00 to 13:00",
+        "Monday and Wednesday 17:00 to 19:00"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Group 2",
+      "who": "Children",
+      "sessions": [
+        "Sunday 10:00 to 13:00",
+        "Tuesday and Thursday 17:00 to 19:00"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Group 3",
+      "who": "Children",
+      "sessions": [
+        "Saturday and Sunday 14:00 to 17:00"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Group 4",
+      "who": "Older boys",
+      "sessions": [
+        "Monday and Wednesday 19:00 to 21:00"
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "Group 5",
+      "who": "Women",
+      "sessions": [
+        "Sunday 14:00 to 18:00"
+      ]
+    }
+  ],
+  "timetable": [
+    {
+      "day": "Monday",
+      "g1": "17:00 to 19:00",
+      "g4": "19:00 to 21:00"
+    },
+    {
+      "day": "Tuesday",
+      "g2": "17:00 to 19:00"
+    },
+    {
+      "day": "Wednesday",
+      "g1": "17:00 to 19:00",
+      "g4": "19:00 to 21:00"
+    },
+    {
+      "day": "Thursday",
+      "g2": "17:00 to 19:00"
+    },
+    {
+      "day": "Friday",
+      "closed": "No classes on Friday"
+    },
+    {
+      "day": "Saturday",
+      "g1": "10:00 to 13:00",
+      "g3": "14:00 to 17:00"
+    },
+    {
+      "day": "Sunday",
+      "g2": "10:00 to 13:00",
+      "g3": "14:00 to 17:00",
+      "g5": "14:00 to 18:00"
+    }
+  ],
+  "terms": {
+    "year": "2026 to 2027",
+    "list": []
+  },
+  "places": {
+    "text": "Ask us which groups have places."
+  },
+  "fees": {
+    "text": "Ask us on WhatsApp."
+  },
+  "resources": []
+}

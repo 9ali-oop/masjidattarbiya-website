@@ -668,6 +668,24 @@ nothing has been shared yet. **Do not name the book the class is studying.**
     Other spellings ("jummah", "namaz", "madrassa") are the `SAME` list in `js/main.js`; other
     words for a page are `KEYWORDS` in the script. To open it to everyone, take `!DRAFTS ||`
     out of the search block's first line.
+    **Near misses and Arabic (Ali, 26 December 2026).** A word nothing on the site begins with
+    is compared by how it sounds (`sound`) and by slips of a letter (`near`) with the words the
+    site uses, and the list then says "Showing results for ...". Arabic is folded like the
+    English (no vowel marks, no "al-") and the common words are in `SAME` beside their English
+    ("صلاة" finds what "prayer" finds); each page's Arabic titles are in its entry's keywords.
+    **Choosing a result opens its page at the top and scrolls to the lines that matched**, lit
+    for a moment (`seek`, `spot`, `land`; `.search-found`). The search is handed to the next
+    page in the tab's `sessionStorage` (`atb-find`), never in the address.
+  - **No "To be confirmed" labels on the madrasah page, and Group 4 is "Older boys"** (Ali, 26
+    December 2026: the stickers are "annoying", and "I don't think we have men"). A preview reads
+    **`assets/drafts/madrasah.json`** in place of `assets/madrasah.json`: no placeholder flags,
+    `"provisional": false` (so no draft notice), Group 4 "Older boys", fees "Ask us on WhatsApp."
+    The pages' "older boys and men" are `data-drafts` pairs. **Nothing was newly confirmed**: the
+    ages of Groups 1 to 3, term dates, places and fees are still unknown, the page just no longer
+    labels them, and it still must not state one. `check_madrasah.py` checks the draft as well.
+    To publish: copy the draft over the published file, keep the `data-drafts="show"` wording,
+    change the facts table's Group 4 and the madrasah page's description, and rewrite Rule 1's
+    "visible label" exception and the "Madrasah Al Furqan" section to match.
 - **A lesson's key points and quiz (drafted 25 December 2026, DRAFT until Ustadh Anas has
   reviewed them and Ali says publish).** Ali, 25 December 2026: no full-length lecture goes
   online, because a long recording can be cut up and taken out of context; each lesson gets a

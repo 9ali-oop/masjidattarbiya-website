@@ -17,11 +17,15 @@ The page labels each one "To be confirmed". This check keeps that honest:
 """
 
 import json
+import os
 import re
+import subprocess
 import sys
 from datetime import date
 
-PATH = "assets/madrasah.json"
+# The published file, or the one named: the draft a preview reads is checked the same way (see the end).
+DRAFT = "assets/drafts/madrasah.json"
+PATH = sys.argv[1] if len(sys.argv) > 1 else "assets/madrasah.json"
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 BANNED = [
     (re.compile(r"\b0\d{4}\s?\d{3}\s?\d{3,4}\b|\+44\s?\d[\d\s]{8,}"), "a phone number"),
@@ -113,4 +117,7 @@ for p in placeholders:
 if not problems:
     left = f", {len(placeholders)} placeholder(s) still to confirm" if placeholders else ", nothing left to confirm"
     print(f"{PATH}: well formed{left}.")
-sys.exit(1 if problems else 0)
+code = 1 if problems else 0
+if len(sys.argv) == 1 and os.path.isfile(DRAFT):
+    code = subprocess.call([sys.executable, __file__, DRAFT]) or code
+sys.exit(code)

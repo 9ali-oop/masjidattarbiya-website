@@ -88,35 +88,60 @@ var DRAFTS = (function () {
    data, so nothing a visitor types is sent anywhere. A preview reads
    assets/drafts/search.json, the site as the preview shows it. The box opens
    from "Search" in the top bar (in the phone menu on a small screen) or by
-   pressing "/". */
+   pressing "/". Other spellings, near misses and Arabic words find the same
+   things (SAME, sound and near, below), and choosing a result goes to its page
+   and scrolls to the lines that matched (seek). */
 (function () {
   if (!DRAFTS || typeof HTMLDialogElement !== "function") return;
   var ICON = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  // Other spellings and other words for the same thing, each to the forms the pages use.
+  var FIND = "atb-find";
+  // Other spellings and other words for the same thing, in English letters and in
+  // Arabic, each set holding the forms the pages use. Any word of a set finds them all.
   var SAME = [
-    ["jumuah", "jummah", "jumah", "jumma", "juma", "friday", "khutbah", "khutba"],
-    ["prayer", "salah", "salat", "namaz", "namaaz"],
-    ["dhuhr", "zuhr", "zohr", "duhr"],
-    ["quran", "koran", "quraan"],
-    ["madrasah", "madrasa", "madrassa", "madrassah"],
-    ["seerah", "sirah", "sira", "seera"],
-    ["aqeedah", "aqidah", "aqeeda", "aqida"],
-    ["register", "registration", "enrol", "enroll", "enrolment", "signup", "join"],
-    ["donate", "donation", "sadaqah", "sadaqa", "charity", "give"],
-    ["masjid", "mosque"],
-    ["child", "children", "kid", "kids"],
-    ["sisters", "sister", "women", "ladies"],
-    ["photo", "photos", "photograph", "photographs", "pictures", "gallery"],
+    ["jumuah", "jummah", "jumah", "jumma", "juma", "jumua", "jumuaa", "friday", "khutbah", "khutba", "جمعة"],
+    ["prayer", "prayers", "salah", "salaah", "salat", "salaat", "namaz", "namaaz", "صلاة", "صلوات"],
+    ["fajr", "fajar", "fajir", "fajer", "subh", "فجر", "صبح"],
+    ["dhuhr", "zuhr", "zohr", "duhr", "thuhr", "dhuhur", "zuhur", "zohar", "dhohr", "ظهر"],
+    ["asr", "asar", "عصر"],
+    ["maghrib", "magrib", "maghreb", "mughrib", "مغرب"],
+    ["isha", "esha", "ishaa", "عشاء"],
+    ["jamaat", "jamaah", "jamat", "congregation", "iqamah", "iqama", "جماعة", "إقامة"],
+    ["quran", "koran", "quraan", "kuran", "قرآن"],
+    ["madrasah", "madrasa", "madrassa", "madrassah", "مدرسة"],
+    ["seerah", "sirah", "sira", "seera", "siirah", "سيرة"],
+    ["aqeedah", "aqidah", "aqeeda", "aqida", "akida", "akeedah", "عقيدة"],
+    ["register", "registration", "enrol", "enroll", "enrolment", "signup", "join", "تسجيل"],
+    ["donate", "donation", "sadaqah", "sadaqa", "charity", "give", "تبرع", "تبرعات", "صدقة"],
+    ["masjid", "mosque", "masjed", "musjid", "مسجد", "جامع"],
+    ["child", "children", "kid", "kids", "أطفال", "أولاد", "طفل"],
+    ["sisters", "sister", "women", "ladies", "أخوات", "نساء"],
+    ["photo", "photos", "photograph", "photographs", "pictures", "gallery", "صور"],
     ["video", "videos", "film", "clip", "clips", "recording", "recordings"],
-    ["times", "timetable"],
+    ["times", "timetable", "أوقات", "مواقيت"],
     ["phone", "telephone", "number", "call"],
-    ["address", "location", "directions", "map"]
+    ["address", "location", "directions", "map", "عنوان"],
+    ["contact", "تواصل", "اتصال"],
+    ["lesson", "lessons", "درس", "دروس"],
+    ["eid", "eed", "عيد"],
+    ["ramadan", "ramadhan", "ramazan", "ramzan", "رمضان"],
+    ["wudu", "wudhu", "wuzu", "wudoo", "ablution", "وضوء"],
+    ["names", "asma", "أسماء"],
+    ["allah", "الله"],
+    ["graduation", "تخرج"],
+    ["qaidah", "qaida", "قاعدة"],
+    ["ustadh", "ustad", "ustaz", "ustath", "أستاذ"]
   ];
   function fold(t) {
     t = String(t || "").toLowerCase();
     if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    return t.replace(/['\u2018\u2019\u02bf\u02be`]/g, "").replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").trim();
+    // Arabic: no vowel marks or stretching, one form each of alif, ya and ta marbuta,
+    // and no "al-" on the front of a word, so a word is found however it was typed.
+    t = t.replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627")
+      .replace(/\u0649/g, "\u064a").replace(/\u0629/g, "\u0647").replace(/\u0624/g, "\u0648").replace(/\u0626/g, "\u064a");
+    t = t.replace(/['\u2018\u2019\u02bf\u02be`]/g, "").replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").trim();
+    return t.replace(/(^| )\u0627\u0644(?=[\u0600-\u06ff]{3})/g, "$1");
   }
+  SAME = SAME.map(function (set) { return set.map(fold); });
   function forms(word) {
     var out = [word];
     if (word.length > 3 && /s$/.test(word)) out.push(word.replace(/s$/, ""));
@@ -134,26 +159,91 @@ var DRAFTS = (function () {
     return kept.length ? kept : all;
   }
 
-  var entries = null, asked = null, dlg = null, input, list, status;
+  /* Near misses. A word nothing on the site begins with is compared, by how it
+     sounds, with the words the site does use: "thuhr" and "zuhr" both sound like
+     "dhuhr", and a slip of one letter ("madarsa", "donaton") is still close enough. */
+  function sound(w) {
+    return w.replace(/ph/g, "f").replace(/dh|th|zh/g, "z").replace(/kh|ck|q/g, "k").replace(/gh/g, "g")
+      .replace(/ee|ea|ie|y|e/g, "i").replace(/oo|ou|o/g, "u").replace(/(.)\1+/g, "$1").replace(/(.{3})h$/, "$1");
+  }
+  // How many slips apart two words are: a letter added, dropped or changed, or two swapped.
+  function apart(a, b) {
+    var i, j, cost, cur, prev = [], before = [];
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) {
+        cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) cur[j] = Math.min(cur[j], before[j - 2] + 1);
+      }
+      before = prev; prev = cur;
+    }
+    return prev[b.length];
+  }
+  var entries = null, asked = null, every = [], vocab = [];
+  function known(f) {
+    return every.some(function (v) { return f.some(function (x) { return v.indexOf(x) === 0; }); });
+  }
+  function near(w) {
+    if (w.length < 4 || /[^a-z]/.test(w)) return [];
+    var s = sound(w), limit = s.length > 7 ? 2 : 1, best = limit + 1, found = [];
+    if (s.length < 3) return [];
+    vocab.forEach(function (v) {
+      if (v.s.charAt(0) !== s.charAt(0)) return;
+      var d = apart(s, v.s);
+      // Someone still typing has only the front of the word.
+      if (d > limit && v.s.length > s.length) d = apart(s, v.s.slice(0, s.length));
+      if (d > limit) return;
+      if (d < best) { best = d; found = []; }
+      if (d === best) found.push(v.w);
+    });
+    return found.slice(0, 8);
+  }
+  // What a search is taken to mean: for each word typed, every word that counts as it.
+  var lastQ = null, lastAlts = null;
+  function alts(q) {
+    if (q === lastQ) return lastAlts;
+    var guessed = false;
+    var said = [], groups = wanted(q).map(function (w) {
+      var f = forms(w), n = known(f) ? [] : near(w);
+      said.push(n.length ? n[0] : w);
+      if (n.length) guessed = true;
+      n.forEach(function (x) { f = f.concat(forms(x)); });
+      return f;
+    });
+    lastQ = q;
+    lastAlts = { groups: groups, said: guessed ? said.join(" ") : "" };
+    return lastAlts;
+  }
+
+  var dlg = null, input, list, status, shown = [];
   function load() {
     return asked || (asked = getJSON("assets/drafts/search.json").then(null, function () {
       return getJSON("assets/search.json");
     }).then(function (d) {
+      var seen = {};
       entries = (d.entries || []).map(function (e) {
-        return { e: e, t: fold(e.t), k: fold(e.k), s: fold(e.s), x: fold(e.x) };
+        var r = { e: e, t: fold(e.t), k: fold(e.k), s: fold(e.s), x: fold(e.x) };
+        (r.t + " " + r.k + " " + r.s + " " + r.x).split(" ").forEach(function (w) { if (w) seen[w] = 1; });
+        return r;
       });
+      every = Object.keys(seen);
+      SAME.forEach(function (set) { set.forEach(function (w) { seen[w] = 1; }); });
+      vocab = Object.keys(seen).filter(function (w) { return w.length > 2 && !/[^a-z]/.test(w); })
+        .map(function (w) { return { w: w, s: sound(w) }; });
     }));
   }
   function find(q) {
-    var words = wanted(q).map(forms);
+    var words = alts(q).groups;
     if (!words.length) return [];
     function scored(all) {
       var best = {};
       entries.forEach(function (r) {
         var score = 0, hits = 0;
-        words.forEach(function (alts) {
+        words.forEach(function (set) {
           var top = 0;
-          alts.forEach(function (w) {
+          set.forEach(function (w) {
             if ((" " + r.t + " ").indexOf(" " + w + " ") > -1) top = Math.max(top, 16);
             else if (has(r.t, w)) top = Math.max(top, 12);
             if (has(r.k, w)) top = Math.max(top, 8);
@@ -173,29 +263,42 @@ var DRAFTS = (function () {
     var found = scored(true);
     return found.length ? found : scored(false);
   }
-  function marked(text, q) {
+  // The words to pick out in a result, as a pattern that reads through an apostrophe ("Jumu'ah").
+  function pattern(q) {
     var words = [];
-    wanted(q).forEach(function (w) { words = words.concat(forms(w)); });
-    words = words.filter(function (w) { return w.length > 1; }).sort(function (a, b) { return b.length - a.length; });
-    var html = esc(text);
-    if (!words.length) return html;
-    return html.replace(new RegExp("(^|[^A-Za-z0-9])((?:" + words.join("|") + ")[A-Za-z0-9]*)", "gi"), "$1<mark>$2</mark>");
+    alts(q).groups.forEach(function (set) { words = words.concat(set); });
+    words = words.filter(function (w, i) { return w.length > 1 && /^[a-z0-9]+$/.test(w) && words.indexOf(w) === i; })
+      .sort(function (a, b) { return b.length - a.length; });
+    if (!words.length) return null;
+    var gap = "['\u2018\u2019\u02bf\u02be`]?";
+    return new RegExp("(^|[^A-Za-z0-9])((?:" + words.map(function (w) { return w.split("").join(gap); }).join("|") + ")[A-Za-z0-9'\u2019]*)", "gi");
   }
-  function around(text, q) {
-    var words = [], at = -1, low = text.toLowerCase();
-    wanted(q).forEach(function (w) { words = words.concat(forms(w)); });
-    words.forEach(function (w) { var i = low.indexOf(w); if (i > -1 && (at < 0 || i < at)) at = i; });
-    if (at < 70) return text;
-    var from = text.lastIndexOf(" ", at - 50);
-    return "... " + text.slice(from + 1);
+  function marked(text, re) {
+    if (!re) return esc(text);
+    var out = "", last = 0, m, from;
+    re.lastIndex = 0;
+    while ((m = re.exec(text))) {
+      from = m.index + m[1].length;
+      out += esc(text.slice(last, from)) + "<mark>" + esc(m[2]) + "</mark>";
+      last = re.lastIndex;
+    }
+    return out + esc(text.slice(last));
   }
-  function row(e, q) {
-    return '<li><a href="' + esc(e.u) + '"><span class="site-search-line"><strong>' + marked(e.t, q) + "</strong>" +
+  function around(text, re) {
+    if (!re) return text;
+    re.lastIndex = 0;
+    var m = re.exec(text);
+    if (!m || m.index < 70) return text;
+    return "... " + text.slice(text.lastIndexOf(" ", m.index - 50) + 1);
+  }
+  function row(e, i, re) {
+    return '<li><a href="' + esc(e.u) + '" data-i="' + i + '"><span class="site-search-line"><strong>' + marked(e.t, re) + "</strong>" +
       (e.s ? "<small>" + esc(e.s) + "</small>" : "") + "</span>" +
-      (e.x ? '<span class="site-search-text">' + marked(around(e.x, q), q) + "</span>" : "") + "</a></li>";
+      (e.x ? '<span class="site-search-text">' + marked(around(e.x, re), re) + "</span>" : "") + "</a></li>";
   }
   function show() {
     var q = input.value.trim();
+    shown = [];
     if (!entries) { list.innerHTML = ""; return; }
     if (!q) {
       // Before anything is typed: the pages people come for most.
@@ -208,18 +311,106 @@ var DRAFTS = (function () {
       status.textContent = "";
       return;
     }
-    var found = find(q);
-    list.innerHTML = found.length ? found.map(function (e) { return row(e, q); }).join("") :
+    var found = find(q), said = alts(q).said, re = pattern(q);
+    shown = found;
+    list.innerHTML = found.length ?
+      (said ? '<li class="site-search-hint">Showing results for <b>' + esc(said) + "</b></li>" : "") +
+        found.map(function (e, i) { return row(e, i, re); }).join("") :
       '<li class="site-search-none">Nothing found for \u201c' + esc(q) + '\u201d. You can <a href="contact">ask us</a>.</li>';
-    status.textContent = found.length ? found.length + (found.length === 1 ? " result" : " results") : "Nothing found";
+    status.textContent = found.length ? found.length + (found.length === 1 ? " result" : " results") + (said ? " for " + said : "") : "Nothing found";
   }
+
+  /* Going to a result. The page opens at its top and then scrolls down to the
+     lines that matched, which are lit for a moment so the eye finds them. The
+     search is handed to the next page in this tab's own storage, never in the
+     address. */
+  function here() {
+    var p = location.pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/, "");
+    return !p || p === "index" ? "/" : p;
+  }
+  var BLOCKS = "h2, h3, h4, summary, p, li, dt, dd, td, th, blockquote, figcaption";
+  function spot(scope, f) {
+    var all = Array.prototype.filter.call(scope.querySelectorAll(BLOCKS), function (el) {
+      return !el.closest("[hidden], nav, dialog, .page-hero, .hero, .visually-hidden, .drafts-note") && !el.querySelector("p, li, dd, td");
+    });
+    var title = fold(f.t), from = -1, i, el, text, hits, best = null, top = 0;
+    for (i = 0; i < all.length && from < 0; i++) {
+      if (/^(H[234]|SUMMARY)$/.test(all[i].tagName) && fold(all[i].textContent) === title) from = i;
+    }
+    var start = from < 0 ? null : all[from];
+    function count(set) { if (set.some(function (w) { return has(text, w); })) hits++; }
+    for (i = Math.max(from, 0); i < all.length; i++) {
+      el = all[i];
+      // A part ends where the next heading of its size begins (a question, with its answer).
+      if (start && i > from && (start.tagName === "SUMMARY" ? !start.parentElement.contains(el) : /^H[234]$/.test(el.tagName) && el.tagName <= start.tagName)) break;
+      text = fold(el.textContent);
+      hits = 0;
+      f.g.forEach(count);
+      if (hits > top) { top = hits; best = el; }
+    }
+    return { hit: best, start: start, whole: top === f.g.length };
+  }
+  function land(el, lit, id, gone) {
+    var d = el.closest("details");
+    while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest("details") : null; }
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.classList.add("search-at");
+    if (lit) el.classList.add("search-found");
+    function move() {
+      var tall = el.getBoundingClientRect().height > window.innerHeight * 0.6;
+      el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: lit && !tall ? "center" : "start" });
+    }
+    // Focus goes there too, for a keyboard or a screen reader. Before the scroll: moving focus
+    // after it has begun stops the scroll where it is.
+    if (lit) {
+      if (el.tabIndex < 0) el.setAttribute("tabindex", "-1");
+      try { el.focus({ preventScroll: true }); } catch (e) { /* stays where it was */ }
+    }
+    move();
+    // Pictures and late parts of a page can push the lines away while it scrolls: look once more.
+    setTimeout(function () {
+      var r = el.getBoundingClientRect();
+      // (Lines the page has since redrawn are no longer there to see: find them again.)
+      if (!document.documentElement.contains(el)) { if (gone) gone(); }
+      else if (r.bottom < 90 || r.top > window.innerHeight - 40) move();
+    }, 1200);
+    setTimeout(function () { el.classList.remove("search-found"); el.classList.remove("search-at"); }, 4600);
+    // The address gets its part of the page once the page has finished loading: sooner, and the
+    // browser would jump to that part by itself and undo the scroll.
+    function name() { try { history.replaceState(null, "", "#" + id); } catch (e) { /* the address stays plain */ } }
+    if (id) { if (document.readyState === "complete") name(); else window.addEventListener("load", name); }
+  }
+  function seek(f, again) {
+    var n = 0, m = 0;
+    (function look() {
+      var root = f.id ? document.getElementById(f.id) : document.getElementById("main");
+      var scope = root && /^(H[1-6]|SUMMARY)$/.test(root.tagName) ? (root.closest("details, section, article") || root.parentElement) : root;
+      var s = scope ? spot(scope, f) : null;
+      // Parts of some pages are drawn from files a moment after the page itself: give them time.
+      // So a match for only some of the words waits a little, in case all of them are on their way.
+      if (!(s && s.hit && s.whole) && (root ? m++ < 6 : n++ < 26)) { setTimeout(look, 150); return; }
+      // In a list of facts the label and its words are one row: light the row.
+      if (s && s.hit && /^(DT|DD)$/.test(s.hit.tagName) && s.hit.parentElement.tagName === "DIV") s.hit = s.hit.parentElement;
+      if (s && s.hit) land(s.hit, true, f.id, again ? null : function () { seek(f, true); });
+      else if (s && (s.start || f.id)) land(s.start || root, false, f.id);
+    })();
+  }
+  function go(a, e, q) {
+    var cut = e.u.indexOf("#"), page = cut < 0 ? e.u : e.u.slice(0, cut);
+    var f = { p: page, id: cut < 0 ? "" : e.u.slice(cut + 1), t: e.t, g: alts(q).groups, at: Date.now() };
+    if (page === here()) { setTimeout(function () { seek(f); }, 0); return; }
+    var to = a.href.split("#")[0];
+    try { sessionStorage.setItem(FIND, JSON.stringify(f)); } catch (err) { to = a.href; }
+    location.href = to;
+  }
+
   function make() {
     dlg = document.createElement("dialog");
     dlg.className = "site-search";
     dlg.setAttribute("aria-label", "Search this site");
     dlg.innerHTML = '<div class="site-search-box"><span class="site-search-icon">' + ICON + "</span>" +
       '<label class="visually-hidden" for="site-search-q">Search this site</label>' +
-      '<input id="site-search-q" type="search" placeholder="Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
+      '<input id="site-search-q" type="search" dir="auto" placeholder="Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
       '<button type="button" class="site-search-close" aria-label="Close search"><span aria-hidden="true">&times;</span></button></div>' +
       '<p class="visually-hidden" role="status"></p><ul class="site-search-results"></ul>';
     input = dlg.querySelector("input");
@@ -236,8 +427,17 @@ var DRAFTS = (function () {
       else if (e.key === "ArrowUp" && i > -1) { e.preventDefault(); (i ? all[i - 1] : input).focus(); }
       else if (e.key === "Enter" && document.activeElement === input && input.value.trim() && all.length) { e.preventDefault(); all[0].click(); }
     });
-    // A result on this same page only moves to its part of it, so the box has to close itself.
-    list.addEventListener("click", function (e) { if (e.target.closest("a")) dlg.close(); });
+    list.addEventListener("click", function (e) {
+      var a = e.target.closest("a");
+      if (!a) return;
+      var found = shown[a.getAttribute("data-i")], q = input.value.trim();
+      // A result on this same page only moves to its part of it, so the box has to close itself.
+      dlg.close();
+      // A click that asks for a new tab is left to the browser.
+      if (!found || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      go(a, found, q);
+    });
     document.body.appendChild(dlg);
   }
   function open() {
@@ -282,6 +482,13 @@ var DRAFTS = (function () {
     e.preventDefault();
     open();
   });
+
+  // Arriving from a result chosen on another page.
+  try {
+    var waiting = JSON.parse(sessionStorage.getItem(FIND) || "null");
+    sessionStorage.removeItem(FIND);
+    if (waiting && waiting.p === here() && Date.now() - waiting.at < 30000) seek(waiting);
+  } catch (e) { /* no storage: the page simply opens */ }
 })();
 
 /* The week's prayer times, asked for once however many parts of a page use them. */
@@ -2035,7 +2242,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }).join("") + "</ul>";
   }
 
-  getJSON("assets/madrasah.json").then(function (d) {
+  // A preview reads the draft of the file, where there is one (see "Drafts" at the top).
+  (DRAFTS ? getJSON("assets/drafts/madrasah.json").then(null, function () { return getJSON("assets/madrasah.json"); })
+    : getJSON("assets/madrasah.json")).then(function (d) {
     d = d || {};
     if (draftEl) draftEl.hidden = d.provisional === false;
     if (classEl) renderClasses(d);
