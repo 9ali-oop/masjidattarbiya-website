@@ -22,14 +22,14 @@ PAGES_EXTRA = ["portal"]          # linked from every page, though left out of t
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 SKIP_TAGS = {"script", "style", "nav", "noscript", "svg", "template", "dialog", "form", "figure", "video", "iframe"}
 SKIP_CLASSES = {"visually-hidden", "crumbs", "tbc", "hero-actions", "btn-row", "class-share", "notices",
-                "prayer-loading", "feed-empty", "section-link", "ar"}
+                "prayer-loading", "feed-empty", "section-link", "links-row", "ar"}
 # Boxes whose words are a stand-in until the script fills them from a file.
 SKIP_IDS = {"madrasah-classes", "prayer-times", "prayer-week", "home-events", "home-talks"}
 TEXT_MAX = 420
 
 # Other words for a page: what people call it, and how they spell it.
 KEYWORDS = {
-    "/": "home masjid mosque attarbiya tarbiya nechells birmingham",
+    "/": "home masjid mosque attarbiya attarbiyah atarbiya tarbiya tarbiyah nechells birmingham",
     "prayer-times": "salah salat namaz prayer times timetable fajr dhuhr zuhr asr maghrib isha jumuah jummah friday khutbah iqamah jamaat sunrise calendar pdf month",
     "madrasah": "madrasa madrassa furqan children kids classes quran qaidah school evening weekend groups timetable teachers",
     "portal": "register registration enrol enroll sign up join child place waiting list fees",

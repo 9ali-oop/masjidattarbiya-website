@@ -181,24 +181,43 @@ var DRAFTS = (function () {
     }
     return prev[b.length];
   }
-  var entries = null, asked = null, every = [], vocab = [];
+  var entries = null, asked = null, every = [], vocab = [], onPage = {}, listed = {};
+  SAME.forEach(function (set) { set.forEach(function (x) { listed[x] = 1; }); });
   function known(f) {
     return every.some(function (v) { return f.some(function (x) { return v.indexOf(x) === 0; }); });
   }
   function near(w) {
     if (w.length < 4 || /[^a-z]/.test(w)) return [];
-    var s = sound(w), limit = s.length > 7 ? 2 : 1, best = limit + 1, found = [];
+    var s = sound(w), limit = s.length > 7 ? 2 : 1, whole = [], fronts = [];
     if (s.length < 3) return [];
     vocab.forEach(function (v) {
-      if (v.s.charAt(0) !== s.charAt(0)) return;
-      var d = apart(s, v.s);
+      if (v.s.charAt(0) !== s.charAt(0) && v.w.charAt(0) !== w.charAt(0)) return;
+      // As it is spelt or as it sounds, whichever is closer.
+      var d = Math.min(apart(s, v.s), apart(w, v.w));
+      if (d <= limit) { whole.push({ w: v.w, d: d }); return; }
       // Someone still typing has only the front of the word.
-      if (d > limit && v.s.length > s.length) d = apart(s, v.s.slice(0, s.length));
-      if (d > limit) return;
-      if (d < best) { best = d; found = []; }
-      if (d === best) found.push(v.w);
+      if (v.s.length > s.length) {
+        d = apart(s, v.s.slice(0, s.length));
+        if (d <= limit) fronts.push({ w: v.w, d: d });
+      }
     });
-    return found.slice(0, 8);
+    // A whole word that is close ("dhur" for "dhuhr") comes before the front of a longer
+    // one ("dhur" as the start of "Thursday"). Among the closest, a word from the lists
+    // above first, then one with the same first letter, then one the pages use.
+    var list = whole.length ? whole : fronts;
+    if (!list.length) return [];
+    var least = Math.min.apply(null, list.map(function (c) { return c.d; }));
+    list = list.filter(function (c) { return c.d === least; }).map(function (c) { return c.w; });
+    [function (x) { return listed[x]; }, function (x) { return x.charAt(0) === w.charAt(0); }].forEach(function (test) {
+      var some = list.filter(test);
+      if (some.length) list = some;
+    });
+    return list.filter(function (x) { return onPage[x]; }).concat(list.filter(function (x) { return !onPage[x]; })).slice(0, 8);
+  }
+  // The spelling the pages use for a word in the lists above: the first of its set.
+  function usual(w) {
+    var set = SAME.filter(function (x) { return x.indexOf(w) > -1; })[0];
+    return set ? set[0] : w;
   }
   // What a search is taken to mean: for each word typed, every word that counts as it.
   var lastQ = null, lastAlts = null;
@@ -207,7 +226,7 @@ var DRAFTS = (function () {
     var guessed = false;
     var said = [], groups = wanted(q).map(function (w) {
       var f = forms(w), n = known(f) ? [] : near(w);
-      said.push(n.length ? n[0] : w);
+      said.push(n.length ? usual(n[0]) : w);
       if (n.length) guessed = true;
       n.forEach(function (x) { f = f.concat(forms(x)); });
       return f;
@@ -229,6 +248,7 @@ var DRAFTS = (function () {
         return r;
       });
       every = Object.keys(seen);
+      every.forEach(function (x) { onPage[x] = 1; });
       SAME.forEach(function (set) { set.forEach(function (w) { seen[w] = 1; }); });
       vocab = Object.keys(seen).filter(function (w) { return w.length > 2 && !/[^a-z]/.test(w); })
         .map(function (w) { return { w: w, s: sound(w) }; });
