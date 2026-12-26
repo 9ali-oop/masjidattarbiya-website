@@ -69,6 +69,8 @@ class Page(HTMLParser):
         self.heading = None        # (tag, id) while reading a heading's words
         self.buf = []
         self.in_lede = False
+        self.ar = []               # the page's Arabic (titles, names), matched but not shown
+        self.ar_at = None
 
     def _skipped(self, tag, a):
         if tag in SKIP_TAGS:
@@ -91,6 +93,9 @@ class Page(HTMLParser):
             self.stack.append((tag, a.get("id")))
         if not self.in_main or self.skip_at is not None:
             return
+        if self.ar_at is None and tag not in VOID and (a.get("lang") == "ar" or "ar" in (a.get("class") or "").split()) \
+                and "hidden" not in a and a.get("data-drafts") != ("hide" if self.drafts else "show"):
+            self.ar_at = len(self.stack)
         if tag not in VOID and self._skipped(tag, a):
             self.skip_at = len(self.stack)
             return
@@ -119,12 +124,16 @@ class Page(HTMLParser):
             if self.stack[i][0] == tag:
                 if self.skip_at is not None and i < self.skip_at:
                     self.skip_at = None
+                if self.ar_at is not None and i < self.ar_at:
+                    self.ar_at = None
                 del self.stack[i:]
                 break
         if tag == "main":
             self.in_main = False
 
     def handle_data(self, data):
+        if self.in_main and self.ar_at is not None:
+            self.ar.append(data + " ")
         if not self.in_main or self.skip_at is not None:
             return
         if self.heading or self.in_lede:
@@ -159,7 +168,12 @@ def build(drafts):
         names[page] = name
         meta = re.search(r'<meta name="description" content="([^"]*)"', html)
         about = p.lede or (meta.group(1) if meta else "")
-        entries.append({"t": name, "s": "", "u": page, "x": clip(about), "k": KEYWORDS.get(page, "")})
+        arabic = []
+        for w in re.findall(r"[\u0600-\u06ff]+", " ".join(p.ar)):
+            if w not in arabic:
+                arabic.append(w)
+        entries.append({"t": name, "s": "", "u": page, "x": clip(about),
+                        "k": norm(KEYWORDS.get(page, "") + " " + " ".join(arabic))})
         seen = set()
         for part in p.parts:
             text = clip("".join(part["x"]))
@@ -179,7 +193,8 @@ def build(drafts):
             continue
         entries.append({"t": m["title"] + (" (" + str(m["year"]) + ")" if m.get("year") else ""),
                         "s": names.get("history", "Our Story"), "u": "history#m-" + m["id"], "x": clip(m["body"])})
-    for g in load("assets/madrasah.json").get("groups", []):
+    madrasah = "assets/drafts/madrasah.json" if drafts and os.path.isfile("assets/drafts/madrasah.json") else "assets/madrasah.json"
+    for g in load(madrasah).get("groups", []):
         who = g.get("who", "")
         entries.append({"t": g.get("name", "") + (": " + who if who else ""), "s": names.get("madrasah", "Madrasah"),
                         "u": "madrasah#learning", "x": clip("; ".join(g.get("sessions", []))),

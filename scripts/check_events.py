@@ -181,8 +181,9 @@ def check_classes():
     night."""
     days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
     # A class's draft (assets/drafts/<id>.json) is checked like the published file it stands in for.
-    # (assets/drafts/search.json is the preview's search index, not a class: build_search.py checks it.)
-    drafts = sorted(p for p in glob.glob(os.path.join("assets", "drafts", "*.json")) if os.path.basename(p) != "search.json")
+    # (Not classes: assets/drafts/search.json, the preview's search index, which build_search.py checks,
+    # and assets/drafts/madrasah.json, which check_madrasah.py checks.)
+    drafts = sorted(p for p in glob.glob(os.path.join("assets", "drafts", "*.json")) if os.path.basename(p) not in ("search.json", "madrasah.json"))
     files = sorted(glob.glob(os.path.join(CLASSES, "*.json"))) + drafts
     if not files:
         problems.append(f"{CLASSES}: no class files - seerah.html, aqeedah.html and names.html read them")
