@@ -503,9 +503,9 @@ poster is the page's poster and the new one sits under it in a cream "Next book"
 the events page, the band goes, and the Arabic title in the heading band and on the events page
 becomes العقيدة الطحاوية. The lines that name the book say both ("al-Aqidah al-Wasitiyyah until
 26 December 2026, then al-Aqidah al-Tahawiyyah"), so they are right either side of the date.
-**One thing cannot switch by itself: the page's `og:image`** (the picture WhatsApp shows for the
-link), which is still `aqeedah-og.jpg`: change it to `aqeedah-tahawiyyah-og.jpg` after 26
-December. Once the new book has started, tidy up: delete the old poster's markup and the band,
+**One thing could not switch by itself: the page's `og:image`** (the picture WhatsApp shows for
+the link). It was changed by hand from `aqeedah-og.jpg` to `aqeedah-tahawiyyah-og.jpg` on 27
+December 2026, with its `og:image:alt`. Once the new book has started, tidy up: delete the old poster's markup and the band,
 drop the `data-from` and `hidden` from the new one, and name only the new book.
 **Two things about that poster to settle with Ali, both raised with him on 11 December 2026:**
 the cover on it is a commentary, Sharh al-Aqidah al-Tahawiyyah by Ibn Abi al-Izz (the al-Risalah
@@ -1382,8 +1382,8 @@ decides to share them, and any Tuesdays off (`assets/classes/seerah.json`).
 al-Tahawiyyah starts** (and that it stays Saturdays at 17:30 with the same teacher), and **what
 follows the Names of Allah series after 7 January 2027**. Until then each card says, once its
 last class is over, that the next step is still to be confirmed. **The new Aqeedah poster, for
-al-Aqidah al-Tahawiyyah, is up** and takes over on 27 December by itself; after 26 December
-change the page's `og:image` by hand, and see the two open points about its cover (above). Also
+al-Aqidah al-Tahawiyyah, is up**: it took over on 27 December 2026 by itself, and the page's
+`og:image` was changed to it by hand the same day; see the two open points about its cover (above). Also
 waiting on the Ramadan weeks off, and a new Saturday end time for Riyadh al-Salihin before
 Maghrib passes 17:30 in February.
 
