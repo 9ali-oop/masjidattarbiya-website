@@ -1,27 +1,7 @@
 {
  "source": "The masjid's printed monthly timetable (scripts/timetable); Masjidbox only where no month is typed",
- "fetched": "2026-12-30T09:22:53Z",
+ "fetched": "2026-12-31T09:29:16Z",
  "days": [
-  {
-   "date": "2026-12-29",
-   "hijri": "الثلاثاء 20 رجب 1448",
-   "times": {
-    "fajr": "06:37",
-    "sunrise": "08:19",
-    "dhuhr": "12:15",
-    "asr": "13:46",
-    "maghrib": "16:02",
-    "isha": "17:54"
-   },
-   "iqamah": {
-    "fajr": "06:50",
-    "dhuhr": "12:45",
-    "asr": "14:15",
-    "maghrib": "16:02",
-    "isha": "18:30"
-   },
-   "from": "sheet"
-  },
   {
    "date": "2026-12-30",
    "hijri": "الأربعاء 21 رجب 1448",
@@ -179,6 +159,26 @@
     "dhuhr": "12:45",
     "asr": "14:15",
     "maghrib": "16:11",
+    "isha": "18:30"
+   },
+   "from": "sheet"
+  },
+  {
+   "date": "2027-01-07",
+   "hijri": "الخميس 29 رجب 1448",
+   "times": {
+    "fajr": "06:36",
+    "sunrise": "08:17",
+    "dhuhr": "12:19",
+    "asr": "13:53",
+    "maghrib": "16:12",
+    "isha": "17:26"
+   },
+   "iqamah": {
+    "fajr": "06:50",
+    "dhuhr": "12:45",
+    "asr": "14:15",
+    "maghrib": "16:12",
     "isha": "18:30"
    },
    "from": "sheet"
