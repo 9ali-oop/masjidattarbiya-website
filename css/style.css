@@ -187,7 +187,7 @@ strong { color: var(--ink); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ==========================================================================
-   Header: a slim teal top bar (next prayer, the madrasah, parent login) above
+   Header: a slim teal top bar (next prayer, the madrasah, register a child) above
    the white main bar. The whole header is sticky with a negative offset equal
    to the top bar, so on scroll the top bar slides away and the main bar stays.
    ========================================================================== */
@@ -505,8 +505,6 @@ strong { color: var(--ink); }
 /* Buttons and a status line inside a heading band. */
 .page-hero .hero-actions { justify-content: center; margin-top: 22px; }
 .page-hero .hero-actions:empty { display: none; }
-.page-hero .hero-status { margin: 18px auto 0; font-size: 0.92rem; }
-.page-hero .hero-status .tbc { margin-right: 6px; vertical-align: 1px; }
 
 /* Our Story carries two figures under its heading. */
 .story-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 48px; margin: 24px 0 0; padding: 0; list-style: none; }
@@ -1395,7 +1393,8 @@ strong { color: var(--ink); }
   .series-poster { width: 100%; max-width: 420px; justify-self: center; }
 }
 
-/* A class's next book, on its page until that book becomes the class's poster. */
+/* A class's next book, on its page until that book becomes the class's poster.
+   Not in use since the Aqeedah class's swap (27 December 2026); kept for the next one. */
 .next-book { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 48px; align-items: center; }
 .next-book-poster { margin: 0; }
 .next-book-poster a { display: block; border-radius: 6px; }
@@ -1666,7 +1665,7 @@ strong { color: var(--ink); }
 .thanks-banner strong { display: block; color: var(--white); font: 400 1.15rem/1.3 var(--font-head); margin-bottom: 2px; }
 
 /* ==========================================================================
-   Madrasah Al Furqan and the parent portal
+   Madrasah Al Furqan and its Register a child page
    ========================================================================== */
 
 /* The madrasah's heading band is the same teal band as every other page, with
@@ -1687,7 +1686,7 @@ strong { color: var(--ink); }
 @media (max-width: 640px) { .one-roof > div { grid-template-columns: minmax(0, 1fr); } }
 
 /* Registration is a real sequence, so these steps are numbered. */
-.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .steps li { counter-increment: step; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
 .steps li::before {
   content: counter(step);
@@ -1724,19 +1723,6 @@ strong { color: var(--ink); }
   white-space: nowrap;
   vertical-align: 2px;
 }
-.draft-note {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  margin-bottom: 28px;
-  padding: 16px 18px;
-  border: 1.5px dashed var(--gold-deep);
-  border-radius: var(--radius);
-  background: var(--white);
-}
-.draft-note .tbc { flex-shrink: 0; margin-top: 2px; }
-.draft-note p { margin: 0; color: var(--ink); }
-@media (max-width: 560px) { .draft-note { flex-direction: column; gap: 8px; } }
 
 /* Madrasah at a glance */
 /* The madrasah in four facts: label on the left, words (and any "To be
@@ -1791,13 +1777,11 @@ strong { color: var(--ink); }
 .resource-list li.is-soon { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; }
 .resource-list li.is-soon b { color: var(--ink); }
 
-/* Parent portal: the madrasah uses Teach 'n Go. This page is the front door to
-   it, laid out as a guided path for a parent on a phone: what happens in three
-   steps, then one card per job (register, or log in), then the questions
-   parents ask. Nothing that does not work yet is drawn as a button: the online
-   form and login appear as a status line until the portal opens. The page uses
-   the masjid's teal rather than the madrasah's brown, at the masjid's request. */
-.portal-steps { max-width: 980px; margin-inline: auto; }
+/* Register a child: laid out as a guided path for a parent on a phone: what
+   happens in two steps, then one card per family (new, or already enrolled),
+   then the questions parents ask. Nothing that does not work is drawn as a
+   button. The page uses the masjid's teal, at the masjid's request. */
+.portal-steps { max-width: 900px; margin-inline: auto; }
 .portal-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
 @media (max-width: 640px) { .portal-actions { grid-template-columns: 1fr; } }
 .portal-action {
@@ -1815,19 +1799,6 @@ strong { color: var(--ink); }
 .portal-action > p { margin: 0 0 6px; }
 .portal-action .btn { width: 100%; }
 .portal-action .btn-row { flex-direction: column; gap: 10px; margin-top: auto; }
-/* "Online form: opening soon" - a statement, not a dead button. */
-.status-line {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 4px 0 0;
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: var(--green-light);
-  color: var(--ink);
-  font-size: 0.92rem;
-}
-.status-line .tbc { flex-shrink: 0; }
 
 .portal-faq-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 40px 56px; align-items: start; }
 @media (max-width: 860px) { .portal-faq-layout { grid-template-columns: 1fr; gap: 28px; } }

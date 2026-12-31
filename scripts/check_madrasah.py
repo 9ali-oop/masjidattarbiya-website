@@ -1,8 +1,10 @@
 """Check assets/madrasah.json, and list everything on it that is still a placeholder.
 
 The madrasah page went up with placeholder times and term dates, agreed so the
-page could be designed and reviewed before the madrasah confirmed its details.
-The page labels each one "To be confirmed". This check keeps that honest:
+page could be designed and reviewed before the madrasah confirmed its details,
+each labelled "To be confirmed". Since 31 December 2026 the file has none: what
+the madrasah has not confirmed is left out, not labelled. This check keeps the
+file honest either way:
 
   - it fails if the file is malformed, a date does not parse, a term ends before
     it starts, a group has no sessions, a timetable row names a group that does
@@ -10,21 +12,20 @@ The page labels each one "To be confirmed". This check keeps that honest:
     claims to be final ("provisional": false) while placeholders remain;
   - it fails if contact details are typed into the copy (the site has one phone
     number and one email, in the footer);
-  - it does NOT fail just because placeholders exist. It lists them instead, as
-    GitHub Actions warnings, so they stay visible until someone confirms them.
+  - in a file that still says "provisional": true it does not fail on placeholders;
+    it lists them, as GitHub Actions warnings. The published file is final, so
+    there a placeholder flag fails: leave the unconfirmed detail out.
 
     python scripts/check_madrasah.py
 """
 
 import json
-import os
 import re
-import subprocess
 import sys
 from datetime import date
 
-# The published file, or the one named: the draft a preview reads is checked the same way (see the end).
-DRAFT = "assets/drafts/madrasah.json"
+# The published file, or the one named. (There is no draft of it any more: the preview's file
+# became the published one on 31 December 2026.)
 PATH = sys.argv[1] if len(sys.argv) > 1 else "assets/madrasah.json"
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 BANNED = [
@@ -108,16 +109,13 @@ for where, value in text_values(data, "madrasah"):
             problems.append(f"{where}: contains {what} - link to the contact page instead")
 
 if data.get("provisional") is False and placeholders:
-    problems.append('"provisional" is false but placeholders remain - the page would drop its draft notice')
+    problems.append('"provisional" is false but placeholders remain - the file is final, so leave the detail out instead of flagging it')
 
 for p in problems:
     print("FAIL: " + p)
 for p in placeholders:
     print(f"::warning file={PATH}::Placeholder still to confirm: {p}")
 if not problems:
-    left = f", {len(placeholders)} placeholder(s) still to confirm" if placeholders else ", nothing left to confirm"
+    left = f", {len(placeholders)} placeholder(s) still to confirm" if placeholders else ", no placeholder flags"
     print(f"{PATH}: well formed{left}.")
-code = 1 if problems else 0
-if len(sys.argv) == 1 and os.path.isfile(DRAFT):
-    code = subprocess.call([sys.executable, __file__, DRAFT]) or code
-sys.exit(code)
+sys.exit(1 if problems else 0)

@@ -36,7 +36,7 @@
    "t": "Madrasah Al Furqan",
    "s": "Attarbiya Masjid",
    "u": "/",
-   "x": "Children learn to read the Qur'an here in three groups, with classes for older boys and men and for women too, six days a week. The madrasah is run by its own charity, Furqan Help the Children Trust, in the masjid's building. Find out what the madrasah teaches and when, and register your child through the parent portal."
+   "x": "Children learn to read the Qur'an here in three groups, with classes for older boys and for women too, six days a week. The madrasah is run by its own charity, Furqan Help the Children Trust, in the masjid's building. Find out what the madrasah teaches and when, and how to register your child."
   },
   {
    "t": "What's on",
@@ -91,7 +91,7 @@
    "t": "Madrasah Al Furqan",
    "s": "",
    "u": "madrasah",
-   "x": "Where children learn to read the Qur'an and their deen, with groups for older boys and men and for women too. Classes are held at the masjid on Revesby Walk, six days a week, and the madrasah is run by its own charity, Furqan Help the Children Trust.",
+   "x": "Where children learn to read the Qur'an and their deen, with groups for older boys and for women too. Classes are held at the masjid on Revesby Walk, six days a week, and the madrasah is run by its own charity, Furqan Help the Children Trust.",
    "k": "madrasa madrassa furqan children kids classes quran qaidah school evening weekend groups timetable teachers مدرسة الفرقان"
   },
   {
@@ -110,7 +110,7 @@
    "t": "Classes and timetable",
    "s": "Madrasah Al Furqan",
    "u": "madrasah#learning",
-   "x": "Some details are still being confirmed. The groups and times below are the madrasah's own, confirmed on 9 October 2026. Which ages go in Groups 1 to 3, the term dates, fees and places are still to come, so please check with us before relying on those."
+   "x": ""
   },
   {
    "t": "Term dates",
@@ -128,7 +128,7 @@
    "t": "Registering your child",
    "s": "Madrasah Al Furqan",
    "u": "madrasah#register",
-   "x": "Fill in the registration form One short online form for each child: their name, date of birth, school and Qur'an reading level, and anything we need to know to keep them safe. The madrasah confirms a place We will be in touch to offer a place in the right group, or to add your child to the waiting list if a group is full. Use the parent app Once your child is enrolled, you get a login for the parent portal and app ..."
+   "x": "Get in touch Message the madrasah on WhatsApp, call, or ask at the masjid after any prayer. Tell us your child's name, date of birth, school and Qur'an reading level, and anything we need to know to keep them safe. The madrasah confirms a place We will be in touch to offer a place in the right group, or to add your child to the waiting list if a group is full."
   },
   {
    "t": "Resources",
@@ -147,49 +147,49 @@
    "s": "",
    "u": "events",
    "x": "The weekly classes, conferences, youth nights and Eid at the masjid.",
-   "k": "events classes lessons talks whats on weekly programme sisters youth conference recordings youtube الفعاليات العقيدة الواسطية الأسماء الحسنى"
+   "k": "events classes lessons talks whats on weekly programme sisters youth conference recordings youtube الفعاليات العقيدة الطحاوية الأسماء الحسنى"
   },
   {
    "t": "Every week",
    "s": "Events and recordings",
    "u": "events#weekly",
-   "x": "The regular classes at the masjid, alongside the madrasah. NewTuesday, after Isha, in English"
+   "x": "The regular classes at the masjid, alongside the madrasah."
   },
   {
    "t": "Seerah Nights",
    "s": "Events and recordings",
    "u": "events#seerah-nights",
-   "x": "The life of the Prophet Muhammad ﷺ, taught by Ustadh Anas Tayib, from Tuesday 8 December 2026. Brothers and sisters are welcome. Come for Isha; the class follows it. The next class and its time, and anything shared from past ones, are on the Seerah Nights page. Saturday and Sunday, after Maghrib, in Somali"
+   "x": "Tuesday, after Isha, in English. The life of the Prophet Muhammad ﷺ, taught by Ustadh Anas Tayib, from Tuesday 8 December 2026. Brothers and sisters are welcome. Come for Isha; the class follows it. The next class and its time, and anything shared from past ones, are on the Seerah Nights page."
   },
   {
    "t": "Riyadh al-Salihin",
    "s": "Events and recordings",
    "u": "events#weekly",
-   "x": "Imam al-Nawawi's collection of hadith on the character and everyday conduct of a believer, read and explained by Macalin Abdullahi Hashi. The class is taught in Somali only. Brothers and sisters are welcome. Come in after Maghrib: on Saturdays the class ends at 17:30, and on Sundays it runs until Isha. Tonight's Maghrib and Isha are on the prayer times page."
+   "x": "Saturday and Sunday, after Maghrib, in Somali. Imam al-Nawawi's collection of hadith on the character and everyday conduct of a believer, read and explained by Macalin Abdullahi Hashi. The class is taught in Somali only. Brothers and sisters are welcome. Come in after Maghrib: on Saturdays the class ends at 17:30, and on Sundays it runs until Isha. Tonight's Maghrib and Isha are on the prayer times page."
   },
   {
    "t": "For sisters",
    "s": "Events and recordings",
    "u": "events#sisters",
-   "x": "Two weekly classes for sisters only. Seerah Nights and Riyadh al-Salihin, above, are for brothers and sisters. Join the sisters’ WhatsApp group NewSaturday at 17:30, sisters only"
+   "x": "Two weekly classes for sisters only. Seerah Nights and Riyadh al-Salihin, above, are for brothers and sisters. Join the sisters’ WhatsApp group"
   },
   {
    "t": "Aqeedah class",
    "s": "Events and recordings",
    "u": "events#aqeedah-class",
-   "x": "With Macalin Abdullahi Hashi. The class is reading al-Aqidah al-Wasitiyyah of Shaykh al-Islam Ibn Taymiyyah until 26 December 2026, then al-Aqidah al-Tahawiyyah. More on the Aqeedah class page. NewThursday from 19:00, sisters only"
+   "x": "Saturday at 17:30, sisters only. With Macalin Abdullahi Hashi. The class is reading al-Aqidah al-Wasitiyyah of Shaykh al-Islam Ibn Taymiyyah until 26 December 2026, then al-Aqidah al-Tahawiyyah. More on the Aqeedah class page."
   },
   {
    "t": "The Names of Allah",
    "s": "Events and recordings",
    "u": "events#names-of-allah",
-   "x": "The beautiful names of Allah, their meanings and how to live by them, with Ustadha Fardowsa. More on the Names of Allah page. Sisters only"
+   "x": "Thursday from 19:00, sisters only. The beautiful names of Allah, their meanings and how to live by them, with Ustadha Fardowsa. More on the Names of Allah page."
   },
   {
    "t": "Sisters’ WhatsApp group",
    "s": "Events and recordings",
    "u": "events#sisters-group",
-   "x": "A space for the sisters of our masjid to connect, share and stay informed. Join the group on WhatsApp."
+   "x": "Sisters only. A space for the sisters of our masjid to connect, share and stay informed. Join the group on WhatsApp."
   },
   {
    "t": "Recordings",
@@ -270,13 +270,7 @@
    "s": "",
    "u": "aqeedah",
    "x": "For sisters, with Macalin Abdullahi Hashi, every Saturday at 17:30. The class is reading al-Aqidah al-Wasitiyyah of Shaykh al-Islam Ibn Taymiyyah until 26 December 2026, then al-Aqidah al-Tahawiyyah.",
-   "k": "aqeedah aqidah creed belief sisters women saturday wasitiyyah tahawiyyah العقيدة الواسطية الطحاوية"
-  },
-  {
-   "t": "al-Aqidah al-Tahawiyyah",
-   "s": "Aqeedah class",
-   "u": "aqeedah#next-book",
-   "x": "Once the class has finished al-Aqidah al-Wasitiyyah on Saturday 26 December 2026, it begins al-Aqidah al-Tahawiyyah. It is the same class: Saturdays at 17:30, with Macalin Abdullahi Hashi, for sisters only. The date of the first lesson is still to be confirmed."
+   "k": "aqeedah aqidah creed belief sisters women saturday wasitiyyah tahawiyyah العقيدة الطحاوية الواسطية"
   },
   {
    "t": "Also for sisters",
@@ -408,7 +402,7 @@
    "t": "Send us a message",
    "s": "Get in touch",
    "u": "contact#message",
-   "x": "For anything that is not urgent, write to us here and we will reply by email. Parents with a question about the madrasah can also use the parent portal. Thank you, your message has been sent. We will reply by email."
+   "x": "For anything that is not urgent, write to us here and we will reply by email. Thank you, your message has been sent. We will reply by email."
   },
   {
    "t": "Safeguarding",
@@ -464,13 +458,13 @@
    "t": "The short version",
    "s": "Privacy",
    "u": "privacy",
-   "x": "We do not track you. There are no analytics and no advertising, and we set no cookies of our own. The site asks you for information in two places only: the contact form, if you choose to write to us, and the Madrasah Al Furqan parent portal, which exists so that parents can register a child with the madrasah. Both are explained in full below."
+   "x": "We do not track you. There are no analytics and no advertising, and we set no cookies of our own. The site asks you for information in one place only: the contact form, if you choose to write to us. It is explained in full below."
   },
   {
    "t": "What happens when you visit",
    "s": "Privacy",
    "u": "privacy",
-   "x": "The site is hosted on GitHub Pages. Like any web host, their servers receive your IP address in order to send you the page, and they may keep short-term logs for security and abuse prevention. We have no access to those logs and we do not receive any visitor statistics."
+   "x": "The site is hosted on GitHub Pages. Like any web host, their servers receive your IP address in order to send you the page, and they may keep short-term logs for security and abuse prevention. We have no access to those logs and we do not receive any visitor statistics. A few things are remembered in your own browser, not by us: which notices you have already seen or closed, so they do not come back on every visit ..."
   },
   {
    "t": "What is loaded from elsewhere",
@@ -485,10 +479,10 @@
    "x": "Donations are handled entirely by GoCardless, a payments provider authorised by the Financial Conduct Authority. When you choose an amount you leave this website for theirs. Your bank details never touch this website. We cannot see them and we do not store them. GoCardless collects your name, email address and bank details in order to set up the payment, and their privacy notice governs that. The masjid receives a ..."
   },
   {
-   "t": "The Madrasah Al Furqan parent portal",
+   "t": "Registering a child with Madrasah Al Furqan",
    "s": "Privacy",
-   "u": "privacy#portal",
-   "x": "The portal is not open yet. Before it opens, the trustees will confirm the details in this section, including exactly who at the madrasah can see registrations and how long they are kept. Until then, nothing is collected through it, and parents register by WhatsApp or phone. When it opens, this is how it will work: Who runs it. The madrasah uses Teach 'n Go, a school management service run by Teach 'n Go Ireland ..."
+   "u": "privacy#registering",
+   "x": "Parents register a child by WhatsApp, by phone or in person at the masjid, not through this website, so the site collects nothing when you do. What you give the madrasah (your contact details, and your child's name, date of birth, school and Qur'an reading level, with anything needed to keep them safe) is used to place, teach and look after your child and to contact you. Furqan Help the Children Trust, the charity ..."
   },
   {
    "t": "If you contact us",
@@ -521,93 +515,81 @@
    "x": "The cover of Riyadh al-Salihin on the events page is a photograph by أبو آسر on Wikimedia Commons, used under CC BY-SA 4.0."
   },
   {
-   "t": "Parent Portal",
+   "t": "Register a child",
    "s": "",
    "u": "portal",
-   "x": "Register your child with Madrasah Al Furqan, and once they are enrolled, follow attendance, messages from the teachers and fees in one place.",
-   "k": "register registration enrol enroll sign up join child place waiting list fees"
+   "x": "Register your child with Madrasah Al Furqan by WhatsApp, by phone or in person at the masjid.",
+   "k": "register registration enrol enroll sign up join child place waiting list fees portal parent login"
   },
   {
-   "t": "Three steps",
-   "s": "Parent Portal",
+   "t": "How it works",
+   "s": "Register a child",
    "u": "portal",
-   "x": "Register your child Send us their name, age and school, by WhatsApp today or through the online form when it opens. One message per child is fine. We confirm a place The madrasah replies with a place in the right group, or adds your child to the waiting list if the group is full. Log in to the parent app Once your child is enrolled you get a login: attendance, messages from the teachers and fees, on the web or in ..."
+   "x": "Register your child Send us their name, age and school, by WhatsApp or by phone, or tell us at the masjid after any prayer. One message per child is fine. We confirm a place The madrasah replies with a place in the right group, or adds your child to the waiting list if the group is full."
   },
   {
    "t": "New here, or already enrolled?",
-   "s": "Parent Portal",
+   "s": "Register a child",
    "u": "portal#register",
    "x": ""
   },
   {
    "t": "New to the madrasah?",
-   "s": "Parent Portal",
+   "s": "Register a child",
    "u": "portal#register-title",
-   "x": "Register your child and the madrasah will be in touch about a place. Online registration form"
+   "x": "Register your child and the madrasah will be in touch about a place."
   },
   {
    "t": "Already enrolled?",
-   "s": "Parent Portal",
-   "u": "portal#login-title",
-   "x": "See attendance, messages and fees. Parents get their login by WhatsApp when the portal opens. Parent login and app"
+   "s": "Register a child",
+   "u": "portal#enrolled-title",
+   "x": "For a question about your child, their group or their fees, message the madrasah or ask at the masjid."
   },
   {
    "t": "Questions parents ask",
-   "s": "Parent Portal",
+   "s": "Register a child",
    "u": "portal#faq",
    "x": ""
   },
   {
    "t": "Who can join?",
-   "s": "Parent Portal",
+   "s": "Register a child",
    "u": "portal#faq",
-   "x": "Children from the age of 6, in three children's groups. There are separate groups for older boys and men, and for women. Your child is placed by age and by how far along they are in reading the Qur'an."
+   "x": "Children from the age of 6, in three children's groups. There are separate groups for older boys, and for women. Your child is placed by age and by how far along they are in reading the Qur'an."
   },
   {
    "t": "When are the classes?",
-   "s": "Parent Portal",
+   "s": "Register a child",
    "u": "portal#faq",
-   "x": "Six days a week, with no classes on Friday. The children's groups meet on a Saturday or Sunday morning and two weekday evenings; older boys and men on Monday and Wednesday evenings; women on Sunday afternoon. The full timetable is on the madrasah page."
+   "x": "Six days a week, with no classes on Friday. Two of the children's groups meet on a Saturday or Sunday morning and two weekday evenings, and the third on Saturday and Sunday afternoons; older boys on Monday and Wednesday evenings; women on Sunday afternoon. The full timetable is on the madrasah page."
   },
   {
    "t": "How much does it cost?",
-   "s": "Parent Portal",
+   "s": "Register a child",
    "u": "portal#faq",
-   "x": "Fees are . Ask on WhatsApp and we will tell you the fee, and how to pay, before you commit to anything."
+   "x": "Ask on WhatsApp and we will tell you the fee, and how to pay, before you commit to anything."
   },
   {
    "t": "What will you ask me for?",
-   "s": "Parent Portal",
+   "s": "Register a child",
    "u": "portal#faq",
    "x": "your name, phone number and an emergency contact your child's name, date of birth, school and Qur'an reading level anything we need to know to keep your child safe, if there is anything Nothing else. You do not need any documents to register."
   },
   {
-   "t": "What is the parent portal?",
-   "s": "Parent Portal",
-   "u": "portal#faq",
-   "x": "A website and app the madrasah uses to take the register, message parents and record fees. It is run for the madrasah by Teach 'n Go, a school management service used by other madrasahs in Birmingham. Parents get a login once a child is enrolled, and the app works on iPhone and Android."
-  },
-  {
-   "t": "When does the portal open?",
-   "s": "Parent Portal",
-   "u": "portal#faq",
-   "x": "It is being set up now. Until it opens, WhatsApp and phone do the same job: the madrasah registers your child and answers your questions. Parents will be told by WhatsApp, and at the madrasah, when the login is ready."
-  },
-  {
    "t": "I don't use WhatsApp",
-   "s": "Parent Portal",
+   "s": "Register a child",
    "u": "portal#faq",
    "x": "Call 07929 242914, email info@masjidatarbiya.org, or ask at the masjid after any prayer."
   },
   {
-   "t": "Who can see my family's details?",
-   "s": "Parent Portal",
+   "t": "What happens to my family's details?",
+   "s": "Register a child",
    "u": "portal#faq",
-   "x": "Only you and the madrasah's staff. Teach 'n Go stores them for the madrasah under UK and EU data protection law and does not use them for anything else. The full privacy notice explains what is kept and for how long."
+   "x": "The madrasah uses them to place, teach and look after your child and to contact you. They are never sold or shared for marketing. The privacy notice says more."
   },
   {
    "t": "Have these ready",
-   "s": "Parent Portal",
+   "s": "Register a child",
    "u": "portal#need-title",
    "x": "your child's full name and date of birth the school they go to how far they have got with the Qur'an: starting out, reading the qaidah, or reading the Qur'an a second phone number for emergencies Registering takes two minutes by WhatsApp. If anything here does not work for you, the masjid can register your child in person after any prayer."
   },
@@ -825,7 +807,7 @@
    "k": "class times timetable days hours when"
   },
   {
-   "t": "Group 4: Older boys and men",
+   "t": "Group 4: Older boys",
    "s": "Madrasah Al Furqan",
    "u": "madrasah#learning",
    "x": "Monday and Wednesday 19:00 to 21:00",

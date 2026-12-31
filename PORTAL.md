@@ -1,13 +1,18 @@
 # Madrasah Al Furqan parent portal
 
-**Decision (October 2026): the madrasah will use [Teach 'n Go](https://www.teachngo.com/).**
-`portal.html` on this site is the front door to it: one button for new families
-(the registration form) and one for enrolled families (log in). Everything else -
-the register, classes, attendance, messages to parents, fees - happens inside Teach 'n Go,
-on the web and in its app.
+**Status: parked (31 December 2026).** Ali, 26 December 2026: the parent portal and login
+"won't be going ahead... for now", and parents register "the normal way". `portal.html` is now
+a plain "Register a child" page (WhatsApp, phone, or in person at the masjid) and no longer
+mentions Teach 'n Go, an online form or a login; the privacy notice's portal section went with
+it. Nothing is collected through this website. Everything below is kept as the record of the
+decision and of how to switch it on, should the madrasah take it up again: read it as a plan
+that was not carried out, not as a description of the site.
 
-**Status: not open yet.** The page says "Opening soon" and points parents to WhatsApp and
-the phone. Nothing is collected through this website.
+**Decision (October 2026): the madrasah was to use [Teach 'n Go](https://www.teachngo.com/).**
+`portal.html` on this site was to be the front door to it: one button for new families
+(the registration form) and one for enrolled families (log in). Everything else -
+the register, classes, attendance, messages to parents, fees - would happen inside Teach 'n Go,
+on the web and in its app.
 
 ## Why Teach 'n Go
 
