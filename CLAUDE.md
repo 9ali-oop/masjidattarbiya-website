@@ -32,6 +32,7 @@ below. Never invent a value that is not on this list.
 | Weekly class | Riyadh al-Salihin with **Macalin Abdullahi Hashi** (that spelling, corrected on 8 December 2026), every Saturday and Sunday after Maghrib, **taught in Somali only, for brothers and sisters** (Ali, 2 December 2026; until then the site said brothers only, as confirmed on 10 October 2026). **On Saturdays it ends at 17:30**, when the sisters' Aqeedah class starts; on Sundays it runs until Isha (Ali's brief, 8 December 2026; on the website only, not on any poster) |
 | Aqeedah class | **Sisters only.** al-Aqidah al-Wasitiyyah (العقيدة الواسطية) of Shaykh al-Islam Ibn Taymiyyah, with Macalin Abdullahi Hashi, **every Saturday at 17:30**. Page: masjidattarbiya.org/aqeedah (on a poster's QR code). The class began on 1 August 2026 and **finishes this book on Saturday 26 December 2026**; **the next book is al-Aqidah al-Tahawiyyah (العقيدة الطحاوية)**, start date not yet given. It pauses for Ramadan (the teacher's dates, through Ali, 10 December 2026) |
 | The Names of Allah | **Sisters only.** The beautiful names of Allah (الأسماء الحسنى), their meanings and how to live by them, with **Ustadha Fardowsa**, **every Thursday from 19:00**, no end time (19:30 until 31 December 2026, when the sisters' organiser moved it; her message, through Ali). Page: masjidattarbiya.org/names (on a poster's QR code). **The current series ends on Thursday 7 January 2027**; the class goes on after it in some form (it pauses for Ramadan), but what follows is not yet known. The teacher gave 26 July 2026 as its start, which was a Sunday; that date is shown nowhere (through Ali, 10 December 2026) |
+| Hifdh class | **Sisters only, aged 18 and over.** A weekly Qur'an hifdh class (تحفيظ القرآن الكريم) with **Macalin Adhan** (spelt as the organiser wrote it; Ali was asked on 31 December 2026 to check it before the poster is printed), **every Thursday from 19:30**, no end time, **first class Thursday 7 January 2027**. Sisters should know basic tajweed and have done hifdh before, and **have to sign up** (a Google form another sister is making; its link has not been given yet). Page: masjidattarbiya.org/hifdh (on the poster's QR code). All of it from the sisters' organiser's messages, through Ali, 31 December 2026. **Not announced on the site yet**: see "The hifdh class" under Events |
 | Sisters' WhatsApp group | **masjidattarbiya.org/sisters** forwards to the group's invite (on the sisters' poster's QR code). The invite link is written only in `sisters.html`: if the group's link is reset, change it there and nowhere else |
 | Sisters | A sisters' prayer area with its own entrance: facing the masjid, sisters' entrance on the left, brothers' on the right (confirmed 7 October 2026) |
 | Jumu'ah | One Jumu'ah each Friday; khutbah usually in Arabic and English, sometimes English only (confirmed 7 October 2026) |
@@ -528,6 +529,36 @@ the commentary until she says which she is reading; and the cover photograph cam
 SifatuSafwa bookshop's website, set so that the shop's watermark falls outside the frame. It is
 the shop's photograph: ask the shop, or photograph a copy of the book, and swap the image if
 either changes it.
+
+**The hifdh class (/hifdh), made on 31 December 2026.** The sisters' organiser asked, through
+Ali, for a poster for a hifdh class starting Thursday 7 January 2027, to be published by Dhuhr
+on Friday 1 January; her details are in the facts table. Three things were made:
+- **The poster was made here, not by a designer**, in the style of the sisters' posters, so its
+  source is in the repository: `scripts/poster/hifdh.json` holds every word on it, and
+  `python scripts/poster/build.py scripts/poster/hifdh.json` redraws it, writes the site's three
+  copies (`assets/events/hifdh.jpg`, `-large.jpg`, `-og.jpg`) and the 1600x2000 poster to share
+  (not kept in the repository), and reads the QR code back off each. A changed time or name is a
+  one-line edit and a rebuild, never pixel surgery like the Names of Allah poster needed. Its
+  photograph is the masjid's own (`assets/tour/mushaf.jpg`), softened so the verses cannot be
+  read on a poster that may be thrown away. "Qur'an Hifdh Class" and the Arabic line are our
+  wording, not the organiser's: she called it "the hifdh class".
+- **`hifdh.html`** (in `sync_chrome.py` under Events) and `assets/classes/hifdh.json`: built like
+  the Names of Allah page, fixed time, no end time, with `start` 2027-01-07, so the card says
+  "First class, Thursday 7 January 2027" and moves on by itself each week.
+- **The QR code points at masjidattarbiya.org/hifdh, never at the Google form**, so the poster
+  does not change when the form does (as with `/books` and `/sisters`). Until the form's link is
+  given the page says the form will be on that page as soon as it is ready. **When the link
+  comes:** put a "Sign up" button first in the page's button row (the form opens in a new tab),
+  reword "Signing up", and say in the privacy notice, under "If you contact us", that the form
+  is a Google form whose answers go to the class's organisers.
+**It is live but not announced**: `hifdh.html` is `noindex`, out of the sitemap and the search
+index, and linked from nowhere, because Ali had asked only for the poster and the organisers
+were publishing it themselves. **On Ali's go-ahead, announce it the usual way** ("How to add the
+next event"): an entry under "For sisters" on the events page, a line in "What's on" and the
+prayer times aside, the sitemap, the `noindex` line out of the page, `KEYWORDS` in
+`build_search.py` and a rebuild, and "Also for sisters" on the other two sisters' pages. Not
+known, so not on the page: whether it pauses for Ramadan, and how long it runs. On Thursdays
+the Names of Allah class is at 19:00 (its series ends on 7 January 2027) and this one at 19:30.
 
 **`/sisters`** (`sisters.html`) is not a page of the site but a forward to the sisters'
 WhatsApp group invite: a meta refresh, then a script, and a button for anyone whose browser

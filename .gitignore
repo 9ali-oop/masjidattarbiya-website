@@ -13,3 +13,6 @@ __MACOSX/
 # python bytecode
 __pycache__/
 *.pyc
+
+# the poster maker's cached typefaces
+scripts/poster/.fonts/
