@@ -41,9 +41,6 @@ var DRAFTS = (function () {
   Array.prototype.forEach.call(document.querySelectorAll("[data-drafts]"), function (el) {
     el.hidden = el.getAttribute("data-drafts") !== "show";
   });
-  // A page whose name changes in the draft says so on <html data-drafts-title="...">.
-  var named = document.documentElement.getAttribute("data-drafts-title");
-  if (named) document.title = named;
   var note = document.createElement("p");
   note.className = "drafts-note";
   note.setAttribute("role", "note");
@@ -945,8 +942,11 @@ document.addEventListener("DOMContentLoaded", function () {
       setOpen(open);
       // Put keyboard and screen-reader users straight into the menu.
       if (open) {
-        var first = header.querySelector(".main-nav a");
-        if (first) first.focus();
+        // The first item that is shown: Search leads the menu on a phone and is hidden above it.
+        var items = header.querySelectorAll(".main-nav a, .main-nav button");
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].offsetParent !== null) { items[i].focus(); break; }
+        }
       }
     });
     // A tap anywhere outside the header closes the menu.
@@ -1555,7 +1555,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return null;
   }
 
-  /* "At 17:30.", "From 19:30.", or after Isha with that evening's time if known. */
+  /* "At 17:30.", "From 19:00.", or after Isha with that evening's time if known. */
   function timeLine(c, prayers, iso) {
     if (c.after === "isha") {
       var isha = iso && ishaOn(prayers, iso);

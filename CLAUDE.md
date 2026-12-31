@@ -27,7 +27,7 @@ below. Never invent a value that is not on this list.
 | Facebook | https://www.facebook.com/p/Attarbiya-Masjid-Kowneyn-Community-Center-100088731259188/ |
 | Instagram | https://www.instagram.com/masjid.attarbiya/ |
 | YouTube | https://www.youtube.com/@MasjidAttarbiyaBirmingham |
-| Madrasah timetable | Five groups, six days a week, no classes on Friday. Group 1 Saturday 10:00 to 13:00 and Monday and Wednesday 17:00 to 19:00; Group 2 Sunday 10:00 to 13:00 and Tuesday and Thursday 17:00 to 19:00; Group 3 Saturday and Sunday 14:00 to 17:00; Group 4 (older boys; the site said "older boys and men" until 31 December 2026, when Ali said there are no men) Monday and Wednesday 19:00 to 21:00; Group 5 (women) Sunday 14:00 to 18:00. Children learn the Qaidah, then the Qur'an, and tarbiyah. Confirmed by Malim Husain, the madrasah's management, 9 October 2026 |
+| Madrasah timetable | Five groups, six days a week, no classes on Friday. Group 1 Saturday 10:00 to 13:00 and Monday and Wednesday 17:00 to 19:00; Group 2 Sunday 10:00 to 13:00 and Tuesday and Thursday 17:00 to 19:00; Group 3 Saturday and Sunday 14:00 to 17:00; Group 4 (older boys; the site said "older boys and men", as Malim Husain confirmed on 9 October 2026, until 31 December 2026; Ali, 26 December 2026: "I don't think we have men") Monday and Wednesday 19:00 to 21:00; Group 5 (women) Sunday 14:00 to 18:00. Children learn the Qaidah, then the Qur'an, and tarbiyah. Confirmed by Malim Husain, the madrasah's management, 9 October 2026 |
 | Seerah Nights | A weekly class on the life of the Prophet Muhammad ﷺ with **Ustadh Anas Tayib**, every **Tuesday after Isha**, from **Tuesday 8 December 2026**, **in English**, brothers and sisters welcome. From the masjid's final poster, published with Ali's go-ahead on 3 December 2026. Its page is **masjidattarbiya.org/seerah**, which is printed as a QR code on the poster: see "Seerah Nights" under Events. Never name the book the class is studying |
 | Weekly class | Riyadh al-Salihin with **Macalin Abdullahi Hashi** (that spelling, corrected on 8 December 2026), every Saturday and Sunday after Maghrib, **taught in Somali only, for brothers and sisters** (Ali, 2 December 2026; until then the site said brothers only, as confirmed on 10 October 2026). **On Saturdays it ends at 17:30**, when the sisters' Aqeedah class starts; on Sundays it runs until Isha (Ali's brief, 8 December 2026; on the website only, not on any poster) |
 | Aqeedah class | **Sisters only.** al-Aqidah al-Wasitiyyah (العقيدة الواسطية) of Shaykh al-Islam Ibn Taymiyyah, with Macalin Abdullahi Hashi, **every Saturday at 17:30**. Page: masjidattarbiya.org/aqeedah (on a poster's QR code). The class began on 1 August 2026 and **finishes this book on Saturday 26 December 2026**; **the next book is al-Aqidah al-Tahawiyyah (العقيدة الطحاوية)**, start date not yet given. It pauses for Ramadan (the teacher's dates, through Ali, 10 December 2026) |
@@ -505,17 +505,22 @@ next book, al-Aqidah al-Tahawiyyah, came on 11 December 2026 ("Sisters only, our
 every Saturday 5:30 PM with Macalin Abdullahi Hashi, "Following al-Wasitiyyah", no date; its QR
 code decodes to `/aqeedah`): `assets/events/aqeedah-tahawiyyah.jpg`, `-large.jpg` and
 `-og.jpg`. It is the one being printed; the al-Wasitiyyah poster is for online use until that
-book finishes. So the page changes by date, with nobody touching it (`data-until="2026-12-26"`
+book finishes. The page changed by date, with nobody touching it (`data-until="2026-12-26"`
 and `data-from="2026-12-27"`, see "New things" below): until 26 December the al-Wasitiyyah
-poster is the page's poster and the new one sits under it in a cream "Next book" band
-(`#next-book`, `.next-book`); from 27 December the new poster takes its place on the page and on
-the events page, the band goes, and the Arabic title in the heading band and on the events page
-becomes العقيدة الطحاوية. The lines that name the book say both ("al-Aqidah al-Wasitiyyah until
-26 December 2026, then al-Aqidah al-Tahawiyyah"), so they are right either side of the date.
+poster was the page's poster and the new one sat under it in a cream "Next book" band
+(`#next-book`; its `.next-book` styles are kept for the next time); from 27 December the new
+poster took its place on the page and on the events page, the band went, and the Arabic title in
+the heading band and on the events page became العقيدة الطحاوية. The lines that name the book
+say both ("al-Aqidah al-Wasitiyyah until 26 December 2026, then al-Aqidah al-Tahawiyyah"), so
+they were right either side of the date.
 **One thing could not switch by itself: the page's `og:image`** (the picture WhatsApp shows for
 the link). It was changed by hand from `aqeedah-og.jpg` to `aqeedah-tahawiyyah-og.jpg` on 27
-December 2026, with its `og:image:alt`. Once the new book has started, tidy up: delete the old poster's markup and the band,
-drop the `data-from` and `hidden` from the new one, and name only the new book.
+December 2026, with its `og:image:alt`. **The markup was tidied on 31 December 2026**: the old
+poster, the old Arabic title and the band were deleted from `aqeedah.html` and `events.html`, and
+the new ones lost their `data-from` and `hidden`, so the pages read the same with or without
+script and the search index no longer lists a band nobody sees. The old poster's three files
+(`aqeedah.jpg`, `-large.jpg`, `-og.jpg`) are still in `assets/events/`, linked from nowhere.
+Still to do once the new book has started: name only the new book.
 **Two things about that poster to settle with Ali, both raised with him on 11 December 2026:**
 the cover on it is a commentary, Sharh al-Aqidah al-Tahawiyyah by Ibn Abi al-Izz (the al-Risalah
 edition), while the teacher said only "العقيدة الطحاوية", so the site names the text and never
@@ -672,7 +677,13 @@ nothing has been shared yet. **Do not name the book the class is studying.**
     the site as the preview shows it: it holds the draft lessons, so the search block's `load`
     must never hand it to everyone. **Run the script after changing a page's words, an event, a
     milestone or a lesson**: `build_search.py --check` is one of the checks and fails on a
-    stale file. Other spellings ("jummah", "namaz", "madrassa") are the `SAME` list in
+    stale file. **The index reads the markup as it is written, never the date**: something
+    marked `data-until` stays in it after its day, and something written `hidden` for a
+    `data-from` stays out, until the markup is tidied (a build that looked at today's date
+    would go stale by itself). So delete expired markup. A line set above its heading (a
+    weekly class's day and time, `.weekly-when`) is filed under the heading after it (`ABOVE`
+    in the script); it was once filed under the class before, which gave the Aqeedah class
+    the Names of Allah's Thursday. Other spellings ("jummah", "namaz", "madrassa") are the `SAME` list in
     `js/main.js`; other words for a page are `KEYWORDS` in the script.
     **Near misses and Arabic (Ali, 26 December 2026).** A word nothing on the site begins with
     is compared by how it sounds (`sound`) and by slips of a letter (`near`) with the words the
@@ -729,7 +740,9 @@ nothing has been shared yet. **Do not name the book the class is studying.**
 **New things, and how they go away by themselves.** Anything with `data-until="YYYY-MM-DD"` is
 removed by `js/main.js` after that day (Birmingham time), and anything with
 `data-from="YYYY-MM-DD"` (written into the page with `hidden`) appears on that day; a pair of
-them swaps one thing for another on a date, as the Aqeedah class's posters do. Marked
+them swaps one thing for another on a date, as the Aqeedah class's posters did; **once
+a date has passed, delete what has gone from the markup and take `data-from` and `hidden` off
+what has come**, because the page without script and the search index both read the markup. Marked
 `data-until`: the "New" label beside Events
 (`.nav-new`, in `partials/header.html`), the one on the events page (`.new-chip`) and the
 homepage's feature (`.feature`), all set to **2027-01-31** for Seerah Nights. The feature sits
@@ -1079,7 +1092,14 @@ masjid's site. It states no fee: the answer is to ask on WhatsApp. The privacy n
 matching section, `privacy#registering`: parents register by WhatsApp, phone or in person, so
 the site collects nothing, and the trust is responsible for what parents give the madrasah.
 What "the normal way" is beyond WhatsApp, phone and in person has not been confirmed: ask Ali
-before adding detail (a form, a fee, a day to come in).
+before adding detail (a form, a fee, a day to come in). **Who at the madrasah sees a
+registration, and how long it is kept, is not on record either**: the page's answer ("What
+happens to my family's details?") and the privacy notice say only what the details are used
+for and that they are never sold or shared for marketing. The page once said "Only the
+madrasah's staff"; nobody had confirmed that, and it went on 31 December 2026. Ask the trust's
+chair before saying more. `portal.html` is still `noindex`, out of the sitemap and without
+link-preview tags, as it was when it was the portal's front door: whether the Register a child
+page should be listed by search engines is Ali's call, asked 31 December 2026.
 
 **Teach 'n Go is parked, not rejected.** It was chosen in October 2026 (best rated for ease of
 use, and already used by Green Lane's madrasah), and until 31 December 2026 this page was its
@@ -1187,6 +1207,13 @@ The result is that **no third party is contacted on any page except the Google m
 contact page, and Formspree when a visitor presses Send on the contact form**. The "Register a child" page does not change that: `portal.html` only links to
 WhatsApp and the phone. That is worth protecting:
 the privacy notice says so in as many words.
+
+**What the site keeps in a visitor's own browser.** No cookies, but since "What's new" and
+search went public (31 December 2026) every visitor's browser holds a few small notes
+(`localStorage`: which banners and new items have been seen or closed; `sessionStorage`: the
+search being handed to the next page). Nothing is sent anywhere. The privacy notice says so
+under "What happens when you visit": keep that paragraph true if the site ever remembers
+anything else on a device.
 
 ## Accessibility, don't regress it
 
@@ -1395,8 +1422,8 @@ decides to share them, and any Tuesdays off (`assets/classes/seerah.json`).
 al-Tahawiyyah starts** (and that it stays Saturdays at 17:30 with the same teacher), and **what
 follows the Names of Allah series after 7 January 2027**. Until then each card says, once its
 last class is over, that the next step is still to be confirmed. **The new Aqeedah poster, for
-al-Aqidah al-Tahawiyyah, is up**: it took over on 27 December 2026 by itself, and the page's
-`og:image` was changed to it by hand the same day; see the two open points about its cover (above). Also
+al-Aqidah al-Tahawiyyah, is up**: it took over on 27 December 2026 by itself, the page's
+`og:image` was changed to it by hand the same day and the markup was tidied on 31 December; see the two open points about its cover (above). Also
 waiting on the Ramadan weeks off, and a new Saturday end time for Riyadh al-Salihin before
 Maghrib passes 17:30 in February.
 

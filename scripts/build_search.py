@@ -22,7 +22,9 @@ PAGES_EXTRA = ["portal"]          # linked from every page, though left out of t
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 SKIP_TAGS = {"script", "style", "nav", "noscript", "svg", "template", "dialog", "form", "figure", "video", "iframe"}
 SKIP_CLASSES = {"visually-hidden", "crumbs", "tbc", "hero-actions", "btn-row", "class-share", "notices",
-                "prayer-loading", "feed-empty", "section-link", "links-row", "ar"}
+                "prayer-loading", "feed-empty", "section-link", "links-row", "ar", "new-chip"}
+# A line set above its heading (a weekly class's day and time): it belongs to the heading after it.
+ABOVE = "weekly-when"
 # Boxes whose words are a stand-in until the script fills them from a file.
 SKIP_IDS = {"madrasah-classes", "prayer-times", "prayer-week", "home-events", "home-talks"}
 TEXT_MAX = 420
@@ -32,7 +34,7 @@ KEYWORDS = {
     "/": "home masjid mosque attarbiya attarbiyah atarbiya tarbiya tarbiyah nechells birmingham",
     "prayer-times": "salah salat namaz prayer times timetable fajr dhuhr zuhr asr maghrib isha jumuah jummah friday khutbah iqamah jamaat sunrise calendar pdf month",
     "madrasah": "madrasa madrassa furqan children kids classes quran qaidah school evening weekend groups timetable teachers",
-    "portal": "register registration enrol enroll sign up join child place waiting list fees",
+    "portal": "register registration enrol enroll sign up join child place waiting list fees portal parent login",
     "events": "events classes lessons talks whats on weekly programme sisters youth conference recordings youtube",
     "graduation-2026": "graduation ceremony photos photographs pictures gallery film video certificates students madrasah",
     "seerah": "seerah sirah sira prophet muhammad life biography tuesday lessons clips quiz ustadh anas",
@@ -69,6 +71,8 @@ class Page(HTMLParser):
         self.heading = None        # (tag, id) while reading a heading's words
         self.buf = []
         self.in_lede = False
+        self.above = False         # reading a line that is set above its heading
+        self.held = ""             # that line, until its heading comes
         self.ar = []               # the page's Arabic (titles, names), matched but not shown
         self.ar_at = None
 
@@ -104,6 +108,8 @@ class Page(HTMLParser):
             self.heading, self.buf = (tag, anchor), []
         elif tag == "p" and "lede" in (a.get("class") or "").split():
             self.in_lede, self.buf = True, []
+        elif tag == "p" and ABOVE in (a.get("class") or "").split():
+            self.above, self.buf = True, []
         elif tag in ("p", "li", "dt", "dd", "br", "div", "td", "th") and self.cur is not None and self.heading is None:
             self.cur["x"].append(" ")
 
@@ -114,11 +120,14 @@ class Page(HTMLParser):
                 if tag == "h1":
                     self.h1 = text
                 elif text:
-                    self.cur = {"t": text, "id": self.heading[1], "x": []}
+                    self.cur = {"t": text, "id": self.heading[1], "x": [self.held + ". "] if self.held else []}
                     self.parts.append(self.cur)
+                    self.held = ""
                 self.heading = None
             elif self.in_lede and tag == "p":
                 self.lede, self.in_lede = norm("".join(self.buf)), False
+            elif self.above and tag == "p":
+                self.held, self.above = norm("".join(self.buf)), False
         # Close back to the matching tag; the pages pass the tag-balance check.
         for i in range(len(self.stack) - 1, -1, -1):
             if self.stack[i][0] == tag:
@@ -136,7 +145,7 @@ class Page(HTMLParser):
             self.ar.append(data + " ")
         if not self.in_main or self.skip_at is not None:
             return
-        if self.heading or self.in_lede:
+        if self.heading or self.in_lede or self.above:
             self.buf.append(data)
         elif self.cur is not None:
             self.cur["x"].append(data)

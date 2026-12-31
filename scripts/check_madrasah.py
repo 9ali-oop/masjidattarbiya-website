@@ -12,8 +12,9 @@ file honest either way:
     claims to be final ("provisional": false) while placeholders remain;
   - it fails if contact details are typed into the copy (the site has one phone
     number and one email, in the footer);
-  - it does NOT fail just because placeholders exist. It lists them instead, as
-    GitHub Actions warnings, so they stay visible until someone confirms them.
+  - in a file that still says "provisional": true it does not fail on placeholders;
+    it lists them, as GitHub Actions warnings. The published file is final, so
+    there a placeholder flag fails: leave the unconfirmed detail out.
 
     python scripts/check_madrasah.py
 """
@@ -108,13 +109,13 @@ for where, value in text_values(data, "madrasah"):
             problems.append(f"{where}: contains {what} - link to the contact page instead")
 
 if data.get("provisional") is False and placeholders:
-    problems.append('"provisional" is false but placeholders remain - the page would drop its draft notice')
+    problems.append('"provisional" is false but placeholders remain - the file is final, so leave the detail out instead of flagging it')
 
 for p in problems:
     print("FAIL: " + p)
 for p in placeholders:
     print(f"::warning file={PATH}::Placeholder still to confirm: {p}")
 if not problems:
-    left = f", {len(placeholders)} placeholder(s) still to confirm" if placeholders else ", nothing left to confirm"
+    left = f", {len(placeholders)} placeholder(s) still to confirm" if placeholders else ", no placeholder flags"
     print(f"{PATH}: well formed{left}.")
 sys.exit(1 if problems else 0)

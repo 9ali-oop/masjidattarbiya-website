@@ -147,49 +147,49 @@
    "s": "",
    "u": "events",
    "x": "The weekly classes, conferences, youth nights and Eid at the masjid.",
-   "k": "events classes lessons talks whats on weekly programme sisters youth conference recordings youtube الفعاليات العقيدة الواسطية الأسماء الحسنى"
+   "k": "events classes lessons talks whats on weekly programme sisters youth conference recordings youtube الفعاليات العقيدة الطحاوية الأسماء الحسنى"
   },
   {
    "t": "Every week",
    "s": "Events and recordings",
    "u": "events#weekly",
-   "x": "The regular classes at the masjid, alongside the madrasah. NewTuesday, after Isha, in English"
+   "x": "The regular classes at the masjid, alongside the madrasah."
   },
   {
    "t": "Seerah Nights",
    "s": "Events and recordings",
    "u": "events#seerah-nights",
-   "x": "The life of the Prophet Muhammad ﷺ, taught by Ustadh Anas Tayib, from Tuesday 8 December 2026. Brothers and sisters are welcome. Come for Isha; the class follows it. The next class and its time, and anything shared from past ones, are on the Seerah Nights page. Saturday and Sunday, after Maghrib, in Somali"
+   "x": "Tuesday, after Isha, in English. The life of the Prophet Muhammad ﷺ, taught by Ustadh Anas Tayib, from Tuesday 8 December 2026. Brothers and sisters are welcome. Come for Isha; the class follows it. The next class and its time, and anything shared from past ones, are on the Seerah Nights page."
   },
   {
    "t": "Riyadh al-Salihin",
    "s": "Events and recordings",
    "u": "events#weekly",
-   "x": "Imam al-Nawawi's collection of hadith on the character and everyday conduct of a believer, read and explained by Macalin Abdullahi Hashi. The class is taught in Somali only. Brothers and sisters are welcome. Come in after Maghrib: on Saturdays the class ends at 17:30, and on Sundays it runs until Isha. Tonight's Maghrib and Isha are on the prayer times page."
+   "x": "Saturday and Sunday, after Maghrib, in Somali. Imam al-Nawawi's collection of hadith on the character and everyday conduct of a believer, read and explained by Macalin Abdullahi Hashi. The class is taught in Somali only. Brothers and sisters are welcome. Come in after Maghrib: on Saturdays the class ends at 17:30, and on Sundays it runs until Isha. Tonight's Maghrib and Isha are on the prayer times page."
   },
   {
    "t": "For sisters",
    "s": "Events and recordings",
    "u": "events#sisters",
-   "x": "Two weekly classes for sisters only. Seerah Nights and Riyadh al-Salihin, above, are for brothers and sisters. Join the sisters’ WhatsApp group NewSaturday at 17:30, sisters only"
+   "x": "Two weekly classes for sisters only. Seerah Nights and Riyadh al-Salihin, above, are for brothers and sisters. Join the sisters’ WhatsApp group"
   },
   {
    "t": "Aqeedah class",
    "s": "Events and recordings",
    "u": "events#aqeedah-class",
-   "x": "With Macalin Abdullahi Hashi. The class is reading al-Aqidah al-Wasitiyyah of Shaykh al-Islam Ibn Taymiyyah until 26 December 2026, then al-Aqidah al-Tahawiyyah. More on the Aqeedah class page. NewThursday from 19:00, sisters only"
+   "x": "Saturday at 17:30, sisters only. With Macalin Abdullahi Hashi. The class is reading al-Aqidah al-Wasitiyyah of Shaykh al-Islam Ibn Taymiyyah until 26 December 2026, then al-Aqidah al-Tahawiyyah. More on the Aqeedah class page."
   },
   {
    "t": "The Names of Allah",
    "s": "Events and recordings",
    "u": "events#names-of-allah",
-   "x": "The beautiful names of Allah, their meanings and how to live by them, with Ustadha Fardowsa. More on the Names of Allah page. Sisters only"
+   "x": "Thursday from 19:00, sisters only. The beautiful names of Allah, their meanings and how to live by them, with Ustadha Fardowsa. More on the Names of Allah page."
   },
   {
    "t": "Sisters’ WhatsApp group",
    "s": "Events and recordings",
    "u": "events#sisters-group",
-   "x": "A space for the sisters of our masjid to connect, share and stay informed. Join the group on WhatsApp."
+   "x": "Sisters only. A space for the sisters of our masjid to connect, share and stay informed. Join the group on WhatsApp."
   },
   {
    "t": "Recordings",
@@ -270,13 +270,7 @@
    "s": "",
    "u": "aqeedah",
    "x": "For sisters, with Macalin Abdullahi Hashi, every Saturday at 17:30. The class is reading al-Aqidah al-Wasitiyyah of Shaykh al-Islam Ibn Taymiyyah until 26 December 2026, then al-Aqidah al-Tahawiyyah.",
-   "k": "aqeedah aqidah creed belief sisters women saturday wasitiyyah tahawiyyah العقيدة الواسطية الطحاوية"
-  },
-  {
-   "t": "al-Aqidah al-Tahawiyyah",
-   "s": "Aqeedah class",
-   "u": "aqeedah#next-book",
-   "x": "Once the class has finished al-Aqidah al-Wasitiyyah on Saturday 26 December 2026, it begins al-Aqidah al-Tahawiyyah. It is the same class: Saturdays at 17:30, with Macalin Abdullahi Hashi, for sisters only. The date of the first lesson is still to be confirmed."
+   "k": "aqeedah aqidah creed belief sisters women saturday wasitiyyah tahawiyyah العقيدة الطحاوية الواسطية"
   },
   {
    "t": "Also for sisters",
@@ -470,7 +464,7 @@
    "t": "What happens when you visit",
    "s": "Privacy",
    "u": "privacy",
-   "x": "The site is hosted on GitHub Pages. Like any web host, their servers receive your IP address in order to send you the page, and they may keep short-term logs for security and abuse prevention. We have no access to those logs and we do not receive any visitor statistics."
+   "x": "The site is hosted on GitHub Pages. Like any web host, their servers receive your IP address in order to send you the page, and they may keep short-term logs for security and abuse prevention. We have no access to those logs and we do not receive any visitor statistics. A few things are remembered in your own browser, not by us: which notices you have already seen or closed, so they do not come back on every visit ..."
   },
   {
    "t": "What is loaded from elsewhere",
@@ -525,7 +519,7 @@
    "s": "",
    "u": "portal",
    "x": "Register your child with Madrasah Al Furqan by WhatsApp, by phone or in person at the masjid.",
-   "k": "register registration enrol enroll sign up join child place waiting list fees"
+   "k": "register registration enrol enroll sign up join child place waiting list fees portal parent login"
   },
   {
    "t": "How it works",
@@ -548,7 +542,7 @@
   {
    "t": "Already enrolled?",
    "s": "Register a child",
-   "u": "portal#login-title",
+   "u": "portal#enrolled-title",
    "x": "For a question about your child, their group or their fees, message the madrasah or ask at the masjid."
   },
   {
@@ -567,7 +561,7 @@
    "t": "When are the classes?",
    "s": "Register a child",
    "u": "portal#faq",
-   "x": "Six days a week, with no classes on Friday. The children's groups meet on a Saturday or Sunday morning and two weekday evenings; older boys on Monday and Wednesday evenings; women on Sunday afternoon. The full timetable is on the madrasah page."
+   "x": "Six days a week, with no classes on Friday. Two of the children's groups meet on a Saturday or Sunday morning and two weekday evenings, and the third on Saturday and Sunday afternoons; older boys on Monday and Wednesday evenings; women on Sunday afternoon. The full timetable is on the madrasah page."
   },
   {
    "t": "How much does it cost?",
@@ -588,10 +582,10 @@
    "x": "Call 07929 242914, email info@masjidatarbiya.org, or ask at the masjid after any prayer."
   },
   {
-   "t": "Who can see my family's details?",
+   "t": "What happens to my family's details?",
    "s": "Register a child",
    "u": "portal#faq",
-   "x": "Only the madrasah's staff. They are never sold or shared for marketing. The privacy notice says more."
+   "x": "The madrasah uses them to place, teach and look after your child and to contact you. They are never sold or shared for marketing. The privacy notice says more."
   },
   {
    "t": "Have these ready",
