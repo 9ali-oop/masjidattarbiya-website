@@ -1724,19 +1724,6 @@ strong { color: var(--ink); }
   white-space: nowrap;
   vertical-align: 2px;
 }
-.draft-note {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  margin-bottom: 28px;
-  padding: 16px 18px;
-  border: 1.5px dashed var(--gold-deep);
-  border-radius: var(--radius);
-  background: var(--white);
-}
-.draft-note .tbc { flex-shrink: 0; margin-top: 2px; }
-.draft-note p { margin: 0; color: var(--ink); }
-@media (max-width: 560px) { .draft-note { flex-direction: column; gap: 8px; } }
 
 /* Madrasah at a glance */
 /* The madrasah in four facts: label on the left, words (and any "To be

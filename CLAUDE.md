@@ -27,7 +27,7 @@ below. Never invent a value that is not on this list.
 | Facebook | https://www.facebook.com/p/Attarbiya-Masjid-Kowneyn-Community-Center-100088731259188/ |
 | Instagram | https://www.instagram.com/masjid.attarbiya/ |
 | YouTube | https://www.youtube.com/@MasjidAttarbiyaBirmingham |
-| Madrasah timetable | Five groups, six days a week, no classes on Friday. Group 1 Saturday 10:00 to 13:00 and Monday and Wednesday 17:00 to 19:00; Group 2 Sunday 10:00 to 13:00 and Tuesday and Thursday 17:00 to 19:00; Group 3 Saturday and Sunday 14:00 to 17:00; Group 4 (older boys and men) Monday and Wednesday 19:00 to 21:00; Group 5 (women) Sunday 14:00 to 18:00. Children learn the Qaidah, then the Qur'an, and tarbiyah. Confirmed by Malim Husain, the madrasah's management, 9 October 2026 |
+| Madrasah timetable | Five groups, six days a week, no classes on Friday. Group 1 Saturday 10:00 to 13:00 and Monday and Wednesday 17:00 to 19:00; Group 2 Sunday 10:00 to 13:00 and Tuesday and Thursday 17:00 to 19:00; Group 3 Saturday and Sunday 14:00 to 17:00; Group 4 (older boys; the site said "older boys and men" until 31 December 2026, when Ali said there are no men) Monday and Wednesday 19:00 to 21:00; Group 5 (women) Sunday 14:00 to 18:00. Children learn the Qaidah, then the Qur'an, and tarbiyah. Confirmed by Malim Husain, the madrasah's management, 9 October 2026 |
 | Seerah Nights | A weekly class on the life of the Prophet Muhammad ﷺ with **Ustadh Anas Tayib**, every **Tuesday after Isha**, from **Tuesday 8 December 2026**, **in English**, brothers and sisters welcome. From the masjid's final poster, published with Ali's go-ahead on 3 December 2026. Its page is **masjidattarbiya.org/seerah**, which is printed as a QR code on the poster: see "Seerah Nights" under Events. Never name the book the class is studying |
 | Weekly class | Riyadh al-Salihin with **Macalin Abdullahi Hashi** (that spelling, corrected on 8 December 2026), every Saturday and Sunday after Maghrib, **taught in Somali only, for brothers and sisters** (Ali, 2 December 2026; until then the site said brothers only, as confirmed on 10 October 2026). **On Saturdays it ends at 17:30**, when the sisters' Aqeedah class starts; on Sundays it runs until Isha (Ali's brief, 8 December 2026; on the website only, not on any poster) |
 | Aqeedah class | **Sisters only.** al-Aqidah al-Wasitiyyah (العقيدة الواسطية) of Shaykh al-Islam Ibn Taymiyyah, with Macalin Abdullahi Hashi, **every Saturday at 17:30**. Page: masjidattarbiya.org/aqeedah (on a poster's QR code). The class began on 1 August 2026 and **finishes this book on Saturday 26 December 2026**; **the next book is al-Aqidah al-Tahawiyyah (العقيدة الطحاوية)**, start date not yet given. It pauses for Ramadan (the teacher's dates, through Ali, 10 December 2026) |
@@ -60,17 +60,18 @@ once each maalim has agreed to be named. Until the facts table carries a number,
    teacher names or facilities. If a fact is not in the table above or confirmed by the masjid,
    it does not go on the site. An earlier draft of this site published invented service
    descriptions and guessed opening hours; that is what most of the cleanup was about.
-   **The one agreed exception** is the madrasah's timetable, term dates, group descriptions,
+   **The one agreed exception** was the madrasah's timetable, term dates, group descriptions,
    places and resources (`assets/madrasah.json`), which the masjid asked for as placeholders in
-   October 2026 so the page could be designed and reviewed. Every one of them is marked
-   `"placeholder": true` and carries a visible "To be confirmed" label on the page, except term
-   dates and resources, which are not shown at all until confirmed (see "Madrasah Al Furqan"). On 7 October
-   2026 the masjid widened this: a detail a page genuinely needs, which the masjid has not yet
-   confirmed, may appear as a **labelled** placeholder (the `.tbc` "To be confirmed" chip) so
-   the page can be built and reviewed, provided it is also on the list of questions for the
-   masjid (the "Questions for the masjid admins" doc). Never an unlabelled placeholder, never
-   a made-up fee, name or phone number, and never anything a visitor could act on wrongly
-   (a prayer time, an address, an opening hour).
+   October 2026 so the page could be designed and reviewed, each with a visible "To be
+   confirmed" label. **On the madrasah's pages that ended on 31 December 2026** (Ali, 26
+   December: the labels are "annoying"): what the madrasah has not confirmed is now left out,
+   not labelled, and the page says to ask on WhatsApp (see "Madrasah Al Furqan"). Elsewhere the
+   widening of 7 October 2026 still stands: a detail a page genuinely needs, which the masjid
+   has not yet confirmed, may appear as a **labelled** placeholder (the `.tbc` "To be
+   confirmed" chip) so the page can be built and reviewed, provided it is also on the list of
+   questions for the masjid (the "Questions for the masjid admins" doc). Never an unlabelled
+   placeholder, never a made-up fee, name or phone number, and never anything a visitor could
+   act on wrongly (a prayer time, an address, an opening hour).
 2. **Never hardcode prayer times.** They go stale within a day and that is precisely what made
    the masjid's previous website a problem. The only times typed by hand are the masjid's own
    monthly sheets in `scripts/timetable/`, one file per named month, from which the site builds
@@ -196,7 +197,7 @@ python scripts/check_links.py           # no broken links or root-relative paths
 python scripts/check_facts.py           # contact details consistent, no hardcoded prayer times (safeguarding numbers allowed on that page)
 python scripts/check_data.py            # prayer times data valid, in order, and still current
 python scripts/check_events.py          # events evidenced, posters local, no contact details in copy; the classes' dates and times
-python scripts/check_madrasah.py        # madrasah data well formed; lists what is still a placeholder
+python scripts/check_madrasah.py        # madrasah data well formed; fails on a placeholder in a file that says it is final
 python scripts/check_notices.py         # notices well formed, dated, and free of contact or bank details
 python scripts/build_search.py --check  # the search index matches the pages (run without --check to rebuild)
 ```
@@ -358,10 +359,11 @@ in two parts, both made by `showNew` in `js/main.js`:
 Keep it rare: three at most, a few weeks each (`until`), only for things added to the site; a
 changed time is a banner. Titles under 48 characters, text under 70; `check_notices.py` checks
 that, the link and the image. **`"draft": true` shows an item only in a preview** (see "Drafts,
-and the preview link"). Both of the first two, the graduation page and Seerah Nights lesson 2,
-are drafts, so for now the card and the button exist only in the preview: Ali asked for it "just
-[on the] preview link". To show one to everyone, delete its `draft` line (the lesson 2 one only
-once lesson 2 itself is published).
+and the preview link"). The first two were both drafts, because Ali asked for it "just [on the]
+preview link". **The graduation page's item went to everyone on 31 December 2026**, so the card
+and the "What's new" button are on the public site until it runs out (31 January 2027). The
+Seerah Nights lesson 2 item is still a draft: delete its `draft` line only once lesson 2 itself
+is published.
 
 **A jama'at time that moves gets the same banner by itself** (Ali, 9 November 2026: "if a
 prayer time is going to change the next day, add a little pop-up warning that the user can X").
@@ -490,6 +492,13 @@ sisters' WhatsApp group poster (`sisters-whatsapp.jpg`, `-large.jpg`) is the thi
 "For sisters" on the events page, with its own line: "A space for the sisters of our masjid to
 connect, share and stay informed." On the events page each class's Arabic title has a line of
 its own under the English one (`.weekly-ar`), as Ali's brief asked.
+
+**The Names of Allah poster's time was redrawn on 31 December 2026.** The class moved from
+19:30 to 19:00, so on the site's three copies (`names.jpg`, `-large.jpg`, `-og.jpg`) the printed
+"7:30 PM" became "7:00 PM", by moving the poster's own figures (its second "0" is a copy of its
+first; nothing else in the picture changed). Ali's 1600px original, and anything printed or
+already shared, still says 7:30 PM: the designer's file needs the same change before the poster
+is printed or shared again.
 
 **The Aqeedah class's second poster, and the switch on 27 December 2026.** Ali's poster for the
 next book, al-Aqidah al-Tahawiyyah, came on 11 December 2026 ("Sisters only, our next book",
@@ -632,24 +641,21 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   the published one in anything but `sessions`. **To publish a draft:** move its `sessions`
   into the published file (for Seerah Nights, `DRAFT = False` in the lessons script, which
   is kept outside this repo), delete the draft, and make the `data-drafts="show"` wording
-  the page's own. **Now in draft:** Seerah Nights lessons 1 and 2 (titles, summaries, key
-  points, quizzes) and lesson 2's six clips, waiting for Ustadh Anas's review and Ali's yes.
-- **Three more things in the preview only (Ali, 26 December 2026), each waiting for his word
-  to go to everyone:**
+  the page's own. **Now in draft, and nothing else is:** Seerah Nights lessons 1 and 2
+  (titles, summaries, key points, quizzes), lesson 2's six clips and its "What's new" item,
+  waiting for Ustadh Anas's review and Ali's yes. The Seerah page's sentence about its lessons
+  is the one `data-drafts` pair left in the markup.
+- **Published from the preview on 31 December 2026.** Four things were preview-only from 26
+  December 2026 until Ali said to publish everything except Seerah ("the what's new, the search
+  tab, everything that we discussed except for the Sirah and anything related to that"). Each
+  is now the site as everyone sees it:
   - **Registering without the portal.** Ali: the parent portal and login "won't be going ahead...
-    for now, they will be registering their children the normal way". In a preview every "Parent
-    login" and "Parent portal" becomes "Register a child", `portal.html` becomes a "Register a
-    child" page (WhatsApp, phone, or in person at the masjid after any prayer, which the page
-    already said), and the Teach 'n Go lines, the "Opening soon" lines, the parent-app step and
-    the privacy notice's portal section give way to a short "Registering a child" section. All
-    of it is `data-drafts` pairs in the markup (header and footer partials, `index`, `contact`,
-    `madrasah`, `portal`, `privacy`); `<html data-drafts-title>` renames the page. **To publish:**
-    keep each `data-drafts="show"` wording, delete each `data-drafts="hide"`, change the
-    `<title>` and descriptions of `portal.html` and `madrasah.html`, the facts table and the
-    "parent portal" section above, and decide what happens to `PORTAL.md`. What "the normal way"
-    is beyond WhatsApp, phone and in person has not been confirmed: ask Ali before adding detail.
-  - **View-only videos.** Ali: videos "should not be downloadable". In a preview every `<video>`
-    gets `controlslist="nodownload noremoteplayback"` and no picture-in-picture, and a right
+    for now, they will be registering their children the normal way". Every "Parent login" and
+    "Parent portal" is "Register a child", and `portal.html` is the "Register a child" page
+    (see "Registering a child" under Madrasah Al Furqan). What "the normal way" is beyond
+    WhatsApp, phone and in person has not been confirmed: ask Ali before adding detail.
+  - **View-only videos.** Ali: videos "should not be downloadable". Every `<video>` gets
+    `controlslist="nodownload noremoteplayback"` and no picture-in-picture, and a right
     click, long press or drag on a video (or a clip's link) does nothing (the block after
     `DRAFTS` in `js/main.js`). **This removes the ordinary ways of saving a video; it cannot
     make saving impossible**, and Ali has been told so: the browser must be sent the file to
@@ -662,12 +668,12 @@ nothing has been shared yet. **Do not name the book the class is studying.**
     file, so nothing typed is sent anywhere: `assets/search.json`, made by
     **`python scripts/build_search.py`** from the pages' headings and words, the events, Our
     Story's confirmed milestones, the madrasah's groups and the lessons (a lesson is also found
-    by its key points and clip names). A preview reads `assets/drafts/search.json`, the site as
-    the preview shows it. **Run the script after changing a page's words, an event, a milestone
-    or a lesson**: `build_search.py --check` is one of the checks and fails on a stale file.
-    Other spellings ("jummah", "namaz", "madrassa") are the `SAME` list in `js/main.js`; other
-    words for a page are `KEYWORDS` in the script. To open it to everyone, take `!DRAFTS ||`
-    out of the search block's first line.
+    by its key points and clip names). **Only a preview reads `assets/drafts/search.json`**,
+    the site as the preview shows it: it holds the draft lessons, so the search block's `load`
+    must never hand it to everyone. **Run the script after changing a page's words, an event, a
+    milestone or a lesson**: `build_search.py --check` is one of the checks and fails on a
+    stale file. Other spellings ("jummah", "namaz", "madrassa") are the `SAME` list in
+    `js/main.js`; other words for a page are `KEYWORDS` in the script.
     **Near misses and Arabic (Ali, 26 December 2026).** A word nothing on the site begins with
     is compared by how it sounds (`sound`) and by slips of a letter (`near`) with the words the
     site uses, and the list then says "Showing results for ...". A whole word that is close
@@ -679,15 +685,9 @@ nothing has been shared yet. **Do not name the book the class is studying.**
     for a moment (`seek`, `spot`, `land`; `.search-found`). The search is handed to the next
     page in the tab's `sessionStorage` (`atb-find`), never in the address.
   - **No "To be confirmed" labels on the madrasah page, and Group 4 is "Older boys"** (Ali, 26
-    December 2026: the stickers are "annoying", and "I don't think we have men"). A preview reads
-    **`assets/drafts/madrasah.json`** in place of `assets/madrasah.json`: no placeholder flags,
-    `"provisional": false` (so no draft notice), Group 4 "Older boys", fees "Ask us on WhatsApp."
-    The pages' "older boys and men" are `data-drafts` pairs. **Nothing was newly confirmed**: the
-    ages of Groups 1 to 3, term dates, places and fees are still unknown, the page just no longer
-    labels them, and it still must not state one. `check_madrasah.py` checks the draft as well.
-    To publish: copy the draft over the published file, keep the `data-drafts="show"` wording,
-    change the facts table's Group 4 and the madrasah page's description, and rewrite Rule 1's
-    "visible label" exception and the "Madrasah Al Furqan" section to match.
+    December 2026: the stickers are "annoying", and "I don't think we have men"). See "Madrasah
+    Al Furqan": **nothing was newly confirmed**, the page just no longer labels what it does
+    not know, and it still must not state it.
 - **A lesson's key points and quiz (drafted 25 December 2026, DRAFT until Ustadh Anas has
   reviewed them and Ali says publish).** Ali, 25 December 2026: no full-length lecture goes
   online, because a long recording can be cut up and taken out of context; each lesson gets a
@@ -998,7 +998,8 @@ their terms, and embedding it live would break the site's no-third-parties promi
 
 ## Madrasah Al Furqan
 
-`madrasah.html` is the madrasah's home, and `portal.html` the front door to its parent portal.
+`madrasah.html` is the madrasah's home, and `portal.html` its "Register a child" page (until 31
+December 2026 the front door to a parent portal, which is not going ahead for now).
 Both carry the site's shared header and footer, plus the madrasah's sub-navigation strip (its
 logo, which links to `madrasah.html`, and its sections). **Their pages use the masjid's teal
 like every other page**; the madrasah's own colour appears only in its logo. An earlier version
@@ -1030,16 +1031,21 @@ the masjid's school did become one school in July 2012.
   and the sirah and stories) and means to cover all five in time, but not yet. **Never name the
   curriculum or its publisher**, and do not list the five subjects as if they were all taught
   now; keep it general ("lessons in fiqh and in adab and akhlaq as well").
-- **Still placeholders** (see Rule 1): which ages go in Groups 1 to 3 (`"who_placeholder"` on
-  the group), the term dates, "places" and fees. They live in `assets/madrasah.json`, each
-  flagged, and each shows a "To be confirmed" label. **Term dates and resources are never
-  shown as placeholders** (Ali, 22 October 2026, before the site opened): the sample term dates
-  put a half term in the coming week, which a parent could have acted on, and the sample
-  resources did not exist. Both were deleted from the file; the page asks parents to ask on
-  WhatsApp, and `js/main.js` will not render a term list or resource that is still flagged. While `"provisional"` is true the page also shows a draft notice. When the madrasah
-  confirms an item, correct it and delete its flag; `check_madrasah.py` lists what is left and
-  fails if the file claims to be final while placeholders remain. Fees are deliberately "to be
-  confirmed" with no placeholder figure.
+- **Still unknown, and so left out** (see Rule 1): which ages go in Groups 1 to 3, the term
+  dates, places and fees. Until 31 December 2026 each was a flagged placeholder in
+  `assets/madrasah.json` with a "To be confirmed" label, and the page carried a draft notice;
+  Ali found the labels "annoying" (26 December 2026), so the flags, the labels and the notice
+  went. The file now has no placeholder flags and `"provisional": false`: Groups 1 to 3 say
+  "Children", places "Ask us which groups have places.", fees "Ask us on WhatsApp.", and the
+  term list is empty, so the page asks parents to ask on WhatsApp. **Nothing was newly
+  confirmed, and the page must still not state any of them**: no age, date or fee goes in until
+  the madrasah gives it. **Term dates and resources are never shown as placeholders** (Ali, 22
+  October 2026, before the site opened): the sample term dates put a half term in the coming
+  week, which a parent could have acted on, and the sample resources did not exist. The script
+  would still put a "To be confirmed" label on an item marked `"placeholder": true`, and
+  `check_madrasah.py` fails on one while the file says it is final: do not add one, leave the
+  detail out. There is no draft of the file any more; the script, the check and the search
+  index read only `assets/madrasah.json`.
 - **The logos** are in `assets/furqan/`: `madrasah-al-furqan-brown.png` (Arabic with "MADRASAH
   AL FURQAN" underneath) and `madrasah-al-furqan-navy.png` (bold, Arabic only). They were cut out
   of screenshots onto transparent backgrounds, and are small (175 and 507 pixels wide), which
@@ -1059,22 +1065,29 @@ the masjid's school did become one school in July 2012.
   the visit. Once the trustees choose, delete the other logo, the switch (top of `js/main.js`)
   and the `.colour-preview` styles.
 
-### The parent portal
+### Registering a child (`portal.html`, at /portal)
 
-`portal.html` is laid out as a guided path for a parent on a phone: WhatsApp and phone buttons
-in the heading band (they work today), three steps, one card per job (register, or log in),
-then a `details`/`summary` FAQ ("Questions parents ask") and a "Have these ready" list. The
-online form and login are **status lines, not disabled buttons**, until Teach 'n Go opens: a
-greyed button that does nothing gets tapped repeatedly and blamed on the phone. The page uses
-the masjid's teal, at the masjid's request, so it reads as part of the masjid's site. The
-FAQ's one unconfirmed answer (fees) carries the "To be confirmed" chip.
+**There is no parent portal for now** (Ali, 26 December 2026: the portal and login "won't be
+going ahead... for now, they will be registering their children the normal way"; published 31
+December 2026). `portal.html` keeps its address, since links, the top bar and old messages
+point at `/portal`, but it is the "Register a child" page: WhatsApp and phone buttons in the
+heading band, "How it works" in two steps (register your child, we confirm a place), one card
+for new families and one for enrolled ones (a question about your child goes to WhatsApp or the
+masjid), then a `details`/`summary` FAQ ("Questions parents ask") and a "Have these ready"
+list. The page uses the masjid's teal, at the masjid's request, so it reads as part of the
+masjid's site. It states no fee: the answer is to ask on WhatsApp. The privacy notice has a
+matching section, `privacy#registering`: parents register by WhatsApp, phone or in person, so
+the site collects nothing, and the trust is responsible for what parents give the madrasah.
+What "the normal way" is beyond WhatsApp, phone and in person has not been confirmed: ask Ali
+before adding detail (a form, a fee, a day to come in).
 
-**The madrasah will use Teach 'n Go** (chosen October 2026: best rated for ease of use, and
-already used by Green Lane's madrasah). `portal.html` is just the front door: a "Register a
-child" button for the enrolment form and a "Log in" button, both shown as "opening soon" until
-the account exists. The reasoning, the runner-up (e-Maktab) and the switch-on steps are in
-**`PORTAL.md`**. A self-built Supabase portal existed briefly and was removed in favour of Teach
-'n Go so that parents never meet two systems; it is in git history at `42ed7b3`.
+**Teach 'n Go is parked, not rejected.** It was chosen in October 2026 (best rated for ease of
+use, and already used by Green Lane's madrasah), and until 31 December 2026 this page was its
+front door, with "Opening soon" lines for the online form and the login. The reasoning, the
+runner-up (e-Maktab) and the switch-on steps are still in **`PORTAL.md`**, and the old page is
+in git history (the commit before "Publish the preview"). If the madrasah takes it up again,
+the privacy notice needs its portal section back before anything is switched on. A self-built
+Supabase portal existed briefly before that; it is in git history at `42ed7b3`.
 
 ### Book payment pages: /books and /pay (November 2026)
 
@@ -1114,7 +1127,7 @@ masjid liked, in its own words: the building's photograph at the top, and a ligh
   (`.section-alt`), a gold "donate" panel, and the visit details.
 - **Inner pages:** a teal heading band (`.page-hero`), centred, with a breadcrumb and the page's
   name in Arabic above its English title.
-- **Header and footer:** a slim teal top bar (next prayer, the madrasah, parent login) above a
+- **Header and footer:** a slim teal top bar (next prayer, the madrasah, "Register a child", and Search and "What's new" when the script adds them) above a
   white header, and a teal footer with the logo on a white chip.
 - **Buttons are pills.** Cards are white with a hairline border and a soft shadow.
 - **The madrasah** uses the same teal; its logo (the only place its brown appears) sits inside
@@ -1134,7 +1147,7 @@ masjid liked, in its own words: the building's photograph at the top, and a ligh
   arrow. An eyebrow label stays only where it says something the heading does not (the
   hero's "Nechells, Birmingham", "Under one roof", "Also run by the masjid"). Do not bring the icon-card rows back. On 21 October 2026 the same went
 for the last rows of equal boxes: the madrasah page's "Under one roof" facts (`.one-roof`) and
-its four summary facts (`.furqan-facts`, which keep their "To be confirmed" chips) are ruled
+its four summary facts (`.furqan-facts`; their "To be confirmed" chips went on 31 December 2026) are ruled
 lists now, and the homepage's Our story band sets its five years in a ruled row with no dots
 and no line through them (`.mini-line`; on a phone, year and words side by side). Decorative
 dots, spines and gold rails are on Ali's list of things that give away an AI-made site.
@@ -1171,8 +1184,8 @@ characters - macrons in transliteration, say - add `latin-ext` to the family's e
 in that script and re-run it.
 
 The result is that **no third party is contacted on any page except the Google map on the
-contact page, and Formspree when a visitor presses Send on the contact form**. The parent portal does not change that: `portal.html` only links to Teach 'n
-Go, and nothing loads from them until a parent chooses to go there. That is worth protecting:
+contact page, and Formspree when a visitor presses Send on the contact form**. The "Register a child" page does not change that: `portal.html` only links to
+WhatsApp and the phone. That is worth protecting:
 the privacy notice says so in as many words.
 
 ## Accessibility, don't regress it
@@ -1182,7 +1195,7 @@ Tap targets are at least 44px. The site respects `prefers-reduced-motion`. Keep 
 
 Teachers and parents will use the madrasah pages and the portal regularly, often on a phone, so
 navigation there matters most. The phone menu repeats the links the top bar carries on a wide
-screen (Parent login, Prayer times), opening it moves focus to the first link, Escape closes it
+screen (Register a child, Prayer times), opening it moves focus to the first link, Escape closes it
 and returns focus to the button, and a tap outside closes it. The current page is marked with
 `aria-current` and a gold bar, never colour alone. Wide tables scroll inside their own
 `position: relative` box, so nothing makes the page scroll sideways at 390px.
@@ -1233,7 +1246,7 @@ from, so they can be used, but never described as the red-carpet class. Neither 
 named anywhere until they agree (see the facts table).
 
 **Where the madrasah's pictures go (Ali, 21 October 2026):** the homepage carries only a sneak
-peek, in the Madrasah Al Furqan band beside the parent portal ("maybe backshots": three small
+peek, in the Madrasah Al Furqan band under its buttons ("maybe backshots": three small
 pictures with no child's face); the madrasah page is where the rest of them are. The homepage's "Inside the
 masjid" strip shows the building, prayer and the library, and no children from the madrasah.
 
@@ -1421,8 +1434,8 @@ them; setting the masjid's own cover is how a visitor's photo moves back.
 `services.html` and `registration.html` were removed from the launch scope because their content
 was invented or, in the case of registration, collected children's personal data through an
 embedded Google Form with no privacy notice. They remain in git history (see the first commit).
-`madrasah.html` has since been rebuilt, and registration will go through Teach 'n Go, which is
-not switched on yet (see `PORTAL.md`).
+`madrasah.html` has since been rebuilt, and registration is by WhatsApp, phone or in person:
+the Teach 'n Go portal is not going ahead for now (see "Registering a child" and `PORTAL.md`).
 
 ## Deploying
 

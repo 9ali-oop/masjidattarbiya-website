@@ -193,7 +193,7 @@ def build(drafts):
             continue
         entries.append({"t": m["title"] + (" (" + str(m["year"]) + ")" if m.get("year") else ""),
                         "s": names.get("history", "Our Story"), "u": "history#m-" + m["id"], "x": clip(m["body"])})
-    madrasah = "assets/drafts/madrasah.json" if drafts and os.path.isfile("assets/drafts/madrasah.json") else "assets/madrasah.json"
+    madrasah = "assets/madrasah.json"
     for g in load(madrasah).get("groups", []):
         who = g.get("who", "")
         entries.append({"t": g.get("name", "") + (": " + who if who else ""), "s": names.get("madrasah", "Madrasah"),

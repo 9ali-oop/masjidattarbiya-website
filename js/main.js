@@ -52,13 +52,12 @@ var DRAFTS = (function () {
   document.body.insertBefore(note, document.body.firstChild);
 })();
 
-/* View only (in the preview for now). The players lose their download button,
+/* View only. The players lose their download button,
    picture-in-picture and casting, and a right click, long press or drag on a
    video offers nothing to save. This takes away every ordinary way of saving a
    video from the page. It cannot stop someone determined: a browser has to be
    sent the video to play it, and the files are in this site's public repository. */
 (function () {
-  if (!DRAFTS) return;
   function guard(v) {
     v.setAttribute("controlslist", "nodownload noremoteplayback");
     v.setAttribute("disablepictureinpicture", "");
@@ -83,7 +82,7 @@ var DRAFTS = (function () {
   document.documentElement.classList.add("view-only");
 })();
 
-/* Search (in the preview for now). It looks things up in a plain file,
+/* Search. It looks things up in a plain file,
    assets/search.json, made by scripts/build_search.py from the pages and their
    data, so nothing a visitor types is sent anywhere. A preview reads
    assets/drafts/search.json, the site as the preview shows it. The box opens
@@ -92,7 +91,7 @@ var DRAFTS = (function () {
    things (SAME, sound and near, below), and choosing a result goes to its page
    and scrolls to the lines that matched (seek). */
 (function () {
-  if (!DRAFTS || typeof HTMLDialogElement !== "function") return;
+  if (typeof HTMLDialogElement !== "function") return;
   var ICON = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var FIND = "atb-find";
   // Other spellings and other words for the same thing, in English letters and in
@@ -238,9 +237,9 @@ var DRAFTS = (function () {
 
   var dlg = null, input, list, status, shown = [];
   function load() {
-    return asked || (asked = getJSON("assets/drafts/search.json").then(null, function () {
-      return getJSON("assets/search.json");
-    }).then(function (d) {
+    // Everyone reads the published index; only a preview reads the drafts' one.
+    function published() { return getJSON("assets/search.json"); }
+    return asked || (asked = (DRAFTS ? getJSON("assets/drafts/search.json").then(null, published) : published()).then(function (d) {
       var seen = {};
       entries = (d.entries || []).map(function (e) {
         var r = { e: e, t: fold(e.t), k: fold(e.k), s: fold(e.s), x: fold(e.x) };
@@ -2159,16 +2158,16 @@ document.addEventListener("DOMContentLoaded", function () {
 /* ---------------------------------------------------------------------------
    Madrasah Al Furqan: groups, timetable, term dates and resources.
 
-   All from assets/madrasah.json, written by hand. Anything still marked
-   "placeholder" carries a visible "To be confirmed" label, and while the file
-   says "provisional" the page keeps its draft notice. With no JavaScript, or if
-   the file fails to load, the page's own plain message stands.
+   All from assets/madrasah.json, written by hand. What the madrasah has not
+   confirmed is left out of the file, not labelled: the page says nothing it
+   does not know. (An item marked "placeholder" would still get a "To be
+   confirmed" label, but none is.) With no JavaScript, or if the file fails to
+   load, the page's own plain message stands.
    --------------------------------------------------------------------------- */
 (function () {
   var classEl = document.getElementById("madrasah-classes");
   var termsEl = document.getElementById("madrasah-terms");
   var resEl = document.getElementById("madrasah-resources");
-  var draftEl = document.getElementById("madrasah-draft");
   if (!classEl && !termsEl && !resEl) return;
 
   var TBC = '<span class="tbc">To be confirmed</span>';
@@ -2262,11 +2261,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }).join("") + "</ul>";
   }
 
-  // A preview reads the draft of the file, where there is one (see "Drafts" at the top).
-  (DRAFTS ? getJSON("assets/drafts/madrasah.json").then(null, function () { return getJSON("assets/madrasah.json"); })
-    : getJSON("assets/madrasah.json")).then(function (d) {
+  getJSON("assets/madrasah.json").then(function (d) {
     d = d || {};
-    if (draftEl) draftEl.hidden = d.provisional === false;
     if (classEl) renderClasses(d);
     if (termsEl) renderTerms(d.terms);
     if (resEl) renderResources(d.resources || []);

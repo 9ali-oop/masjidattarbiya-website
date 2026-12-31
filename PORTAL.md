@@ -6,8 +6,13 @@
 the register, classes, attendance, messages to parents, fees - happens inside Teach 'n Go,
 on the web and in its app.
 
-**Status: not open yet.** The page says "Opening soon" and points parents to WhatsApp and
-the phone. Nothing is collected through this website.
+**Status: parked (31 December 2026).** Ali, 26 December 2026: the parent portal and login
+"won't be going ahead... for now", and parents register "the normal way". `portal.html` is now
+a plain "Register a child" page (WhatsApp, phone, or in person at the masjid) and no longer
+mentions Teach 'n Go, an online form or a login; the privacy notice's portal section went with
+it. Nothing is collected through this website. Everything below is kept as the record of the
+decision and of how to switch it on, should the madrasah take it up again: read it as a plan
+that was not carried out, not as a description of the site.
 
 ## Why Teach 'n Go
 
