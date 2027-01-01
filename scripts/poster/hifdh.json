@@ -21,6 +21,6 @@
   "accent": "#7a2e33",
   "rule": "rgba(29,70,56,.28)",
   "glow": "rgba(255,250,238,.9)",
-  "shade": "rgba(40,24,6,.55)",
+  "shade": "rgba(40,24,6,.75)",
   "on_photo": "#fffaf0"
 }
