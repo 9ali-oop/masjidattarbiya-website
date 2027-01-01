@@ -40,6 +40,7 @@ KEYWORDS = {
     "seerah": "seerah sirah sira prophet muhammad life biography tuesday lessons clips quiz ustadh anas",
     "aqeedah": "aqeedah aqidah creed belief sisters women saturday wasitiyyah tahawiyyah",
     "names": "names of allah asma husna sisters women thursday",
+    "hifdh": "hifdh hifz tahfiz memorise memorize memorising memorisation quran tajweed sisters women thursday",
     "donate": "donate donation give sadaqah sadaqa charity direct debit monthly support",
     "about": "about trustees charity who we are number",
     "visit": "visit visiting parking wudu entrance sisters brothers opening hours open first time directions inside",

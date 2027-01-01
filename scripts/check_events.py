@@ -175,7 +175,7 @@ def iso_day(value):
 
 def check_classes():
     """Weekly classes with a page of their own (seerah.html, aqeedah.html,
-    names.html), one file each in assets/classes/. The page works out the next
+    names.html, hifdh.html), one file each in assets/classes/. The page works out the next
     class from 'weekday', 'start' and 'off', and shows 'time' or that evening's
     Isha. A wrong date or time here would send people to the masjid on the wrong
     night."""
@@ -185,7 +185,7 @@ def check_classes():
     drafts = sorted(p for p in glob.glob(os.path.join("assets", "drafts", "*.json")) if os.path.basename(p) != "search.json")
     files = sorted(glob.glob(os.path.join(CLASSES, "*.json"))) + drafts
     if not files:
-        problems.append(f"{CLASSES}: no class files - seerah.html, aqeedah.html and names.html read them")
+        problems.append(f"{CLASSES}: no class files - seerah.html, aqeedah.html, names.html and hifdh.html read them")
     for path in files:
         cid = os.path.basename(path)[:-5]
         try:
@@ -210,6 +210,11 @@ def check_classes():
                         problems.append(f"{path}: '{key}' differs from the published file; only 'sessions' may")
         if not data.get("title"):
             problems.append(f"{path}: no title")
+        # The title is shown on the page and the whole file is public, its note included.
+        for field in ("title", "note"):
+            for pattern, why in BANNED:
+                if pattern.search(str(data.get(field) or "")):
+                    problems.append(f"{path}: '{field}' contains {why}")
         weekday = data.get("weekday")
         if weekday not in days:
             problems.append(f"{path}: weekday {weekday!r} is not a day of the week")

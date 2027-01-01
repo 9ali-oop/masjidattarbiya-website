@@ -32,6 +32,7 @@ below. Never invent a value that is not on this list.
 | Weekly class | Riyadh al-Salihin with **Macalin Abdullahi Hashi** (that spelling, corrected on 8 December 2026), every Saturday and Sunday after Maghrib, **taught in Somali only, for brothers and sisters** (Ali, 2 December 2026; until then the site said brothers only, as confirmed on 10 October 2026). **On Saturdays it ends at 17:30**, when the sisters' Aqeedah class starts; on Sundays it runs until Isha (Ali's brief, 8 December 2026; on the website only, not on any poster) |
 | Aqeedah class | **Sisters only.** al-Aqidah al-Wasitiyyah (العقيدة الواسطية) of Shaykh al-Islam Ibn Taymiyyah, with Macalin Abdullahi Hashi, **every Saturday at 17:30**. Page: masjidattarbiya.org/aqeedah (on a poster's QR code). The class began on 1 August 2026 and **finishes this book on Saturday 26 December 2026**; **the next book is al-Aqidah al-Tahawiyyah (العقيدة الطحاوية)**, start date not yet given. It pauses for Ramadan (the teacher's dates, through Ali, 10 December 2026) |
 | The Names of Allah | **Sisters only.** The beautiful names of Allah (الأسماء الحسنى), their meanings and how to live by them, with **Ustadha Fardowsa**, **every Thursday from 19:00**, no end time (19:30 until 31 December 2026, when the sisters' organiser moved it; her message, through Ali). Page: masjidattarbiya.org/names (on a poster's QR code). **The current series ends on Thursday 7 January 2027**; the class goes on after it in some form (it pauses for Ramadan), but what follows is not yet known. The teacher gave 26 July 2026 as its start, which was a Sunday; that date is shown nowhere (through Ali, 10 December 2026) |
+| Hifdh class | **Sisters only, aged 18 and over.** A weekly Qur'an hifdh class (تحفيظ القرآن الكريم) with **Macalin Adhan** (spelt as the organiser wrote it; Ali was asked on 31 December 2026 to check it before the poster is shared or printed: the book payment page and the masjid's Instagram have a "Macalin Adam" and the maalims include an "Aden", and nobody has said whether any of them is the same man), **every Thursday from 19:30**, no end time, **first class Thursday 7 January 2027**. Sisters should know basic tajweed and have done hifdh before, and **have to sign up** (a Google form another sister is making; its link has not been given yet). Page: masjidattarbiya.org/hifdh (on the poster's QR code). All of it from the sisters' organiser's messages, through Ali, 31 December 2026, except two things that are ours: the Arabic line and the "Qur'an" in the poster's title (she called it "the hifdh class"), and that it meets at the masjid like the other sisters' classes (her messages name no place; asked through Ali the same day). **Not announced on the site yet**: see "The hifdh class" under Events |
 | Sisters' WhatsApp group | **masjidattarbiya.org/sisters** forwards to the group's invite (on the sisters' poster's QR code). The invite link is written only in `sisters.html`: if the group's link is reset, change it there and nowhere else |
 | Sisters | A sisters' prayer area with its own entrance: facing the masjid, sisters' entrance on the left, brothers' on the right (confirmed 7 October 2026) |
 | Jumu'ah | One Jumu'ah each Friday; khutbah usually in Arabic and English, sometimes English only (confirmed 7 October 2026) |
@@ -393,7 +394,7 @@ to photographs of people. `check_events.py` enforces the location and the alt te
 **Regular classes live in the markup of `events.html`, under "Every week", not in `events.json`,**
 which is for dated events. Seerah Nights comes first (newest; it has its own page, below), then
 Riyadh al-Salihin (facts table); a hairline separates them. Under them, **"For sisters"**
-(`events#sisters`, a cream band) holds the two sisters-only classes, each linking to its page,
+(`events#sisters`, a cream band) holds the two sisters-only classes that have been announced, each linking to its page,
 with a "Join the sisters' WhatsApp group" button (`/sisters`). Its book cover,
 `assets/riyadh-al-salihin.jpg`, is a Wikimedia Commons photograph of the Dar Ibn Kathir edition
 by the Commons user أبو آسر, licensed CC BY-SA 4.0, stored here at its native 490px rather than
@@ -407,7 +408,8 @@ prayer times aside carry a one-line mention that links to `events#weekly`. Since
 the homepage's "What's on" is a ruled list of the week's classes in day order (`.week-list`),
 with the sisters' WhatsApp group link beside its heading. **Every class's day and time is written
 in four places**: that list, the events page, the prayer times aside and the class's own page
-(and the facts table), so a change of time means all of them. **The Saturday Riyadh al-Salihin
+(and the facts table), so a change of time means all of them; a class whose poster was made
+here has it in `scripts/poster/<id>.json` as well, and the poster needs rebuilding. **The Saturday Riyadh al-Salihin
 cannot keep ending at 17:30 for long**: Maghrib in Birmingham passes 17:30 around the third
 week of February, so it will need a new time before then (ask the masjid).
 
@@ -450,13 +452,14 @@ same page, and a way in from the events page, and gave the go-ahead to publish t
   teachers and volunteers, Ali included, appear in the photographs unnamed. If any of them
   asks, take the picture out (the file, its `g/` copy and its `<figure>`) or swap the film.
 
-### Classes with a page of their own (/seerah, /aqeedah, /names)
+### Classes with a page of their own (/seerah, /aqeedah, /names, /hifdh)
 
 Seerah Nights came first (below); the sisters' Aqeedah class (`aqeedah.html`) and the Names of
-Allah (`names.html`) followed on 8 December 2026, built the same way, each at the address on its
-poster's QR code: **never rename, move or redirect any of the three.** One script in
-`js/main.js` serves them all. Each class has a file in **`assets/classes/<id>.json`**
-(`seerah`, `aqeedah`, `names`): `title`, `page`, `weekday`, either `"after": "isha"` (Seerah
+Allah (`names.html`) followed on 8 December 2026, and the sisters' hifdh class (`hifdh.html`)
+on 31 December 2026, built the same way, each at the address on its poster's QR code: **never
+rename, move or redirect any of the four, and never make a folder with one of their names.**
+One script in `js/main.js` serves them all. Each class has a file in **`assets/classes/<id>.json`**
+(`seerah`, `aqeedah`, `names`, `hifdh`): `title`, `page`, `weekday`, either `"after": "isha"` (Seerah
 Nights: the card shows that evening's Isha jama'at) or a `"time"` of its own (`17:30`; with
 `"open_ended": true` the card says "From 19:00" for a class with no end time), an optional
 `start` and `end`, `off`, `sessions` and, for Seerah Nights, `youtube` (the word that picks
@@ -473,9 +476,10 @@ what the card says once that class is over, **with no date, because nobody has g
 ("al-Aqidah al-Tahawiyyah is next / The date it starts is still to be confirmed."). When the
 masjid gives the new start: set `start` to it, take `end`, `end_note` and `ended` out, and
 change the book wherever it is named (the class's page: description, lede and "Book"; the events
-page; "What's on"; the facts table; and the poster). **Ramadan:** both sisters' classes pause
-for it and their pages say so; add the weeks to `off` once the masjid gives them (it moves with
-the moon, about 8 February to 9 March 2027).
+page; "What's on"; the facts table; and the poster). **Ramadan:** the Aqeedah class and the
+Names of Allah both pause for it and their pages say so; add the weeks to `off` once the masjid
+gives them (it moves with the moon, about 8 February to 9 March 2027). Whether the hifdh class
+pauses is not known: see "The hifdh class".
 
 **The sisters' pages** say "Sisters only", send sisters to the sisters' entrance (facts table),
 and put "Join the sisters' WhatsApp group" first; they have no catch-up list. **Their posters
@@ -528,6 +532,67 @@ the commentary until she says which she is reading; and the cover photograph cam
 SifatuSafwa bookshop's website, set so that the shop's watermark falls outside the frame. It is
 the shop's photograph: ask the shop, or photograph a copy of the book, and swap the image if
 either changes it.
+
+**The hifdh class (/hifdh), made on 31 December 2026.** The sisters' organiser asked, through
+Ali, for a poster for a hifdh class starting Thursday 7 January 2027, to be published by Dhuhr
+on Friday 1 January; her details are in the facts table. Three things were made:
+- **The poster was made here, not by a designer**, in the style of the sisters' posters, so its
+  source is in the repository: `scripts/poster/hifdh.json` holds every word on it, and
+  `python scripts/poster/build.py scripts/poster/hifdh.json` redraws it, writes the site's three
+  copies (`assets/events/hifdh.jpg`, `-large.jpg`, `-og.jpg`) and the 1600x2000 poster to share
+  (not kept in the repository), and reads the QR code back off each. A changed time or name is a
+  one-line edit and a rebuild, never pixel surgery like the Names of Allah poster needed. Its
+  photograph is the masjid's own (`assets/tour/mushaf.jpg`), softened so the verses cannot be
+  read on a poster that may be thrown away. "Qur'an Hifdh Class" and the Arabic line are our
+  wording, not the organiser's: she called it "the hifdh class".
+- **`hifdh.html`** (in `sync_chrome.py` under Events) and `assets/classes/hifdh.json`: built like
+  the Names of Allah page, fixed time, no end time, with `start` 2027-01-07, so the card says
+  "First class, Thursday 7 January 2027" and moves on by itself each week. **Never rename, move
+  or redirect `hifdh.html`, and never make a `hifdh/` folder**: the address is on a printed QR
+  code.
+- **The QR code points at masjidattarbiya.org/hifdh, never at the Google form**, so the poster
+  does not change when the form does (as with `/books` and `/sisters`). Until the form's link is
+  given the page says so twice: in the lede, because the poster says "Scan to sign up" and a
+  phone's first screen shows only the heading band, and under "Signing up". **When the link
+  comes:** put a "Sign up" button in the heading band under the lede (`<div class="btn-row
+  hero-actions">`, as on `portal.html`; the form opens in a new tab), and reword the lede's last
+  sentence and "Signing up". **For the privacy notice, ask first**: open the form, and ask who
+  sees the answers and how long they are kept; then write a paragraph under "If you contact us"
+  from the answer, on the model of the Slido one (the button opens a Google form, a separate
+  service), and re-read the notice's short version ("The site asks you for information in one
+  place only"). Nobody has said who reads the answers: never write that down as a guess.
+  `privacy.html` is in the search index, so rebuild it and update the page's `lastmod`.
+- **The builder refuses to draw a wrong poster**: it stops if the QR code's address is not the
+  one printed under it, if that page does not exist, or if the photograph, the logo or any of
+  the seven typefaces did not load. The review of 1 January 2027 found the footer's first words
+  at 3:1 against the photograph and the caption 7px from the QR card: the shade under the footer
+  was deepened and the card raised, before the poster was shared.
+- **The teacher's name is written in**: `cells` in `scripts/poster/hifdh.json` (then rebuild,
+  and send the organisers the new 1600px poster), `hifdh.html` (description, `og:description`,
+  lede, "Teacher", the poster's alt text) and the facts table. A corrected spelling means all
+  of them.
+**It is live but not announced**: `hifdh.html` is `noindex`, out of the sitemap and the search
+index, and linked from nowhere, because Ali had asked only for the poster and the organisers
+were publishing it themselves. **On Ali's go-ahead, announce it the usual way** ("How to add the
+next event"): an entry under "For sisters" on the events page, a line in "What's on" and the
+prayer times aside, the sitemap (with a `lastmod`, and new ones for each page changed), the
+`noindex` line out of the page, a rebuild of the search index (its `KEYWORDS` are already in
+`build_search.py`; the page joins the index when it joins the sitemap), and "Also for sisters"
+on the other two sisters' pages. **The lines that count the sisters' classes change too**: "Two
+weekly classes for sisters only" on the events page and in the prayer times aside, "two classes
+for sisters only" in the Seerah page's "Also at the masjid", "the other weekly class for
+sisters only" on the Aqeedah and Names of Allah pages, "the two sisters-only classes" in these
+notes, and "Not announced on the site yet" in the facts table. They are true until the first
+class, Thursday 7 January 2027: if the go-ahead has not come by then, take the numbers out.
+**After 7 January 2027** tidy the page's dated wording, which is stale though not false: delete
+the `data-until` span in "When", make the card's written fallback "Weekly / Every Thursday /
+From 19:30." as on `names.html`, and take "starting Thursday 7 January 2027" out of the
+description, `og:description`, the lede and the share text. **Not known: whether it pauses for
+Ramadan, and how long it runs.** The page says nothing about either, but with `"off": []` the
+card goes on naming the next Thursday through Ramadan, so ask the organiser, through Ali,
+before 8 February 2027; if it pauses, add those Thursdays to `off` and say so under "When". On
+Thursdays the Names of Allah class is at 19:00 (its series ends on 7 January 2027) and this one
+at 19:30.
 
 **`/sisters`** (`sisters.html`) is not a page of the site but a forward to the sisters'
 WhatsApp group invite: a meta refresh, then a script, and a button for anyone whose browser
@@ -725,7 +790,7 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   number, or Ibn Hisham's Seerah) before it goes in**; the lesson text is written from the
   masjid's own transcript of the lesson, which is not in this repo.
 - **The address works however it is typed.** GitHub Pages serves `seerah.html` at `/seerah`
-  only; `/seerah/`, `/Seerah` and `/SEERAH/` (and the same for `/aqeedah`, `/names` and
+  only; `/seerah/`, `/Seerah` and `/SEERAH/` (and the same for `/aqeedah`, `/names`, `/hifdh` and
   `/sisters`) reach `404.html`, whose first script retries the
   address without the slash at the end and in lower case, then gives up (see "Addresses are
   clean"). Checked live on the day.
@@ -1426,6 +1491,22 @@ al-Aqidah al-Tahawiyyah, is up**: it took over on 27 December 2026 by itself, th
 `og:image` was changed to it by hand the same day and the markup was tidied on 31 December; see the two open points about its cover (above). Also
 waiting on the Ramadan weeks off, and a new Saturday end time for Riyadh al-Salihin before
 Maghrib passes 17:30 in February.
+
+**The hifdh class (31 December 2026).** Its page is live and its poster with the organisers;
+see "The hifdh class" under Events for each step. Waiting on: **the Google form's link** (the
+poster says "Scan to sign up", so the page needs it as soon as the form exists); **the teacher's
+name confirmed** as it is spelt on the poster; that the class is at the masjid; **Ali's go-ahead
+to announce it** on the site; whether it pauses for Ramadan (ask before 8 February 2027) and
+how long it runs.
+
+**The viewer on a wide screen (found 1 January 2027, not fixed).** A tall poster opened in the
+viewer at desktop width is drawn at 1152x1440 in a 900px window, so a visitor has to scroll
+inside the viewer to see its lower half; the same on every class page, and fine on a phone. The
+fix that was tried on a copy: `grid-template-rows: minmax(0, 1fr); grid-template-columns:
+minmax(0, 1fr);` on `.lb-stage` in `css/style.css`, and hiding the arrows for a set of one
+picture. It means a `?v=` bump on every page and a look in Safari, so it was left out of the
+poster's deadline. The same review measured the text links in a page's body (breadcrumbs,
+`.links-row`) at 16 to 26px high on a phone, under the 44px this file asks for.
 
 **Madrasah details.** `madrasah.html` has the real groups and times since 9 October 2026. It is
 still waiting on the age split of the children's groups, term dates, places and fees for
