@@ -451,14 +451,17 @@ same page, and a way in from the events page, and gave the go-ahead to publish t
   name tag (he has seen the reel and liked it) and nasheeds with no permission on record;
   teachers and volunteers, Ali included, appear in the photographs unnamed. If any of them
   asks, take the picture out (the file, its `g/` copy and its `<figure>`) or swap the film.
-- **A refreshed set of photographs is in the preview (1 January 2027)**, for Ali, who "appeared one
-  too many times": eight new picks and three re-crops, still 23, with Ali in one of them (it was
-  nine). The new files are in `assets/graduation-2026/refresh/` (and its `g/`), and each part of the
-  page holds both sets of rows, `data-drafts="hide"` (published) and `data-drafts="show"`. The
-  viewer leaves out pictures inside anything hidden, so it still counts 23. **To publish:** delete
-  the four `hide` blocks, unwrap the four `show` ones, delete the eleven old files the new ones
-  replace (same names, one folder up) and run `build_search.py`. When adding photographs, avoid
-  showing the same adult again and again, and check each certificate blur close up.
+- **A refreshed set of photographs is in the preview (1 January 2027)**, still 23. Ali "appeared
+  one too many times" (nine), so he is now in two, both his choice: one talk and the one with two
+  colleagues. He then went through the set photo by photo, and his notes are the rule for picks here:
+  **people smiling or at ease, eyes open, nobody frowning or caught off guard, nobody cropped
+  tight** ("if that family saw that photo, how would they feel"). Sixteen files are in
+  `assets/graduation-2026/refresh/` (and its `g/`); the other seven are the published ones. Each part
+  of the page holds both sets of rows, `data-drafts="hide"` (published) and `data-drafts="show"`,
+  and the viewer leaves out pictures inside anything hidden. On a phone `--b:100%` on a `.g` gives
+  that picture a line to itself. **To publish:** delete the four `hide` blocks, unwrap the four
+  `show` ones, delete the old files the new ones replace (same names, one folder up) and run
+  `build_search.py`. Check each certificate blur close up when a photograph changes.
 
 ### Classes with a page of their own (/seerah, /aqeedah, /names)
 
@@ -1466,14 +1469,9 @@ al-Aqidah al-Tahawiyyah, is up**: it took over on 27 December 2026 by itself, th
 waiting on the Ramadan weeks off, and a new Saturday end time for Riyadh al-Salihin before
 Maghrib passes 17:30 in February.
 
-**The viewer on a wide screen (found 1 January 2027, not fixed).** A tall poster opened in the
-viewer at desktop width is drawn at 1152x1440 in a 900px window, so a visitor has to scroll
-inside the viewer to see its lower half; the same on every class page, and fine on a phone. The
-fix that was tried on a copy: `grid-template-rows: minmax(0, 1fr); grid-template-columns:
-minmax(0, 1fr);` on `.lb-stage` in `css/style.css`, and hiding the arrows for a set of one
-picture. It means a `?v=` bump on every page and a look in Safari, so it was left out of the
-poster's deadline. The same review measured the text links in a page's body (breadcrumbs,
-`.links-row`) at 16 to 26px high on a phone, under the 44px this file asks for.
+**The viewer's arrows for a set of one picture** (the class posters) still show and lead back to the
+same picture: they could be hidden. The text links in a page's body (breadcrumbs, `.links-row`)
+measure 16 to 26px high on a phone, under the 44px this file asks for.
 
 **Madrasah details.** `madrasah.html` has the real groups and times since 9 October 2026. It is
 still waiting on the age split of the children's groups, term dates, places and fees for

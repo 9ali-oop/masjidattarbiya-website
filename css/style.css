@@ -2060,10 +2060,12 @@ html.lb-open { overflow: hidden; }
   overscroll-behavior: contain;
 }
 .lightbox::backdrop { background: #0b1110; }
-.lightbox[open] { display: grid; grid-template-rows: 1fr auto; }
+/* minmax(0, 1fr), not 1fr: a tall picture must shrink to the space left, never push past it. */
+.lightbox[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .lb-stage {
   position: relative;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   min-height: 0;
   padding: max(56px, env(safe-area-inset-top, 0px)) max(64px, env(safe-area-inset-right, 0px)) 8px max(64px, env(safe-area-inset-left, 0px));
@@ -2116,7 +2118,6 @@ html.lb-open { overflow: hidden; }
 @media (max-width: 700px) {
   .lb-stage { padding: 56px 0 8px; }
   .lb-prev, .lb-next { top: auto; bottom: 8px; translate: none; }
-  .lightbox[open] { grid-template-rows: 1fr auto; }
   .lb-bar { padding-right: 120px; min-height: 64px; }
   .lb-prev { left: auto; right: 64px; }
 }
@@ -2210,10 +2211,10 @@ html.lb-open { overflow: hidden; }
 
 @media (max-width: 640px) {
   /* On a phone a row breaks where it must: two upright pictures share a line,
-     a wide one takes a line to itself. */
+     a wide one takes a line to itself (--b:100% asks for that). */
   .grad-row { flex-wrap: wrap; gap: 6px; }
   .grad-row + .grad-row { margin-top: 6px; }
-  .g { flex-basis: calc(var(--r) * 140px); }
+  .g { flex-basis: var(--b, calc(var(--r) * 140px)); }
   .grad-film { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .grad-film video { max-width: 300px; margin: 0 auto; }
 }
