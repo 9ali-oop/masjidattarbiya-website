@@ -1,6 +1,6 @@
 """Make a class poster in the masjid's poster style, and its three copies for the site.
 
-    python scripts/poster/build.py scripts/poster/hifdh.json
+    python scripts/poster/build.py scripts/poster/<id>.json
 
 Every word on the poster comes from the JSON file: change a time or a name there
 and run this again, so nobody has to redraw the picture. It writes
@@ -18,6 +18,17 @@ It stops before drawing anything if the QR code's address is not the address
 printed under it, if that page is not in the repository, or if the photograph is
 missing, and before saving if a typeface, the logo or the photograph did not load:
 a poster is never written with a fallback font or an empty background.
+
+The JSON file's keys: "id"; the words "label", "title", "title_em" (the title's
+second, italic line), "arabic", "lede", "cells" (the card: a list of [label, value]
+pairs), "scan" (the line under the QR code), "qr" (the address in the code), "url"
+(the same address as printed, without https://) and "foot"; the picture "photo" (a
+path in this repository), "photo_h", "photo_pos", "photo_filter" and "card_top";
+and the colours "paper", "ink", "accent", "rule", "glow", "shade" and "on_photo".
+There is no poster file here at present. The one this was written for was
+withdrawn before it was shared (see CLAUDE.md, "A hifdh class for sisters"); it
+is in git history as a model: git show db1670c:scripts/poster/hifdh.json. Never
+make a poster that names a teacher until the teacher has agreed to it.
 
 Needs: pip install segno pillow zxing-cpp, and node with Playwright kept outside
 the repository (npm install -g playwright, then npx playwright install chromium).
