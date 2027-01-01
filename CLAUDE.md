@@ -451,11 +451,13 @@ same page, and a way in from the events page, and gave the go-ahead to publish t
   name tag (he has seen the reel and liked it) and nasheeds with no permission on record;
   teachers and volunteers, Ali included, appear in the photographs unnamed. If any of them
   asks, take the picture out (the file, its `g/` copy and its `<figure>`) or swap the film.
-- **A refreshed set of photographs is in the preview (1 January 2027)**, still 23. Ali "appeared
-  one too many times" (nine), so he is now in two, both his choice: one talk and the one with two
-  colleagues. He then went through the set photo by photo, and his notes are the rule for picks here:
+- **A refreshed set of photographs is in the preview (1 January 2027)**, now 24. Ali "appeared
+  one too many times" (nine), so he is now in three: the two talks he chose himself from numbered
+  options, and the one with two colleagues. The 24th is the volunteer who gave the translation. He then went through the set photo by photo, and his notes are the rule for picks here:
   **people smiling or at ease, eyes open, nobody frowning or caught off guard, nobody cropped
-  tight** ("if that family saw that photo, how would they feel"). Sixteen files are in
+  tight** ("if that family saw that photo, how would they feel"). Every teacher should
+  be seen where there is a good shot, but nobody counts heads ("it doesn't have to be a strict
+  rule"). Seventeen files are in
   `assets/graduation-2026/refresh/` (and its `g/`); the other seven are the published ones. Each part
   of the page holds both sets of rows, `data-drafts="hide"` (published) and `data-drafts="show"`,
   and the viewer leaves out pictures inside anything hidden. On a phone `--b:100%` on a `.g` gives
