@@ -451,6 +451,14 @@ same page, and a way in from the events page, and gave the go-ahead to publish t
   name tag (he has seen the reel and liked it) and nasheeds with no permission on record;
   teachers and volunteers, Ali included, appear in the photographs unnamed. If any of them
   asks, take the picture out (the file, its `g/` copy and its `<figure>`) or swap the film.
+- **A refreshed set of photographs is in the preview (1 January 2027)**, for Ali, who "appeared one
+  too many times": eight new picks and three re-crops, still 23, with Ali in one of them (it was
+  nine). The new files are in `assets/graduation-2026/refresh/` (and its `g/`), and each part of the
+  page holds both sets of rows, `data-drafts="hide"` (published) and `data-drafts="show"`. The
+  viewer leaves out pictures inside anything hidden, so it still counts 23. **To publish:** delete
+  the four `hide` blocks, unwrap the four `show` ones, delete the eleven old files the new ones
+  replace (same names, one folder up) and run `build_search.py`. When adding photographs, avoid
+  showing the same adult again and again, and check each certificate blur close up.
 
 ### Classes with a page of their own (/seerah, /aqeedah, /names)
 
@@ -676,10 +684,11 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   the published one in anything but `sessions`. **To publish a draft:** move its `sessions`
   into the published file (for Seerah Nights, `DRAFT = False` in the lessons script, which
   is kept outside this repo), delete the draft, and make the `data-drafts="show"` wording
-  the page's own. **Now in draft, and nothing else is:** Seerah Nights lessons 1 and 2
+  the page's own. **Now in draft, and nothing else is:** the graduation page's refreshed
+  photographs (see "An event with a page of its own"), and Seerah Nights lessons 1 and 2
   (titles, summaries, key points, quizzes), lesson 2's six clips and its "What's new" item,
-  waiting for Ustadh Anas's review and Ali's yes. The Seerah page's sentence about its lessons
-  is the one `data-drafts` pair left in the markup.
+  waiting for Ustadh Anas's review and Ali's yes. The `data-drafts` pairs in the markup are
+  the Seerah page's sentence about its lessons and the graduation page's rows.
 - **Published from the preview on 31 December 2026.** Four things were preview-only from 26
   December 2026 until Ali said to publish everything except Seerah ("the what's new, the search
   tab, everything that we discussed except for the Sirah and anything related to that"). Each

@@ -2461,7 +2461,7 @@ function playQuietly(v) { var p = v.play(); if (p && p.catch) p.catch(function (
   }
 
   function open(a) {
-    set = links.filter(function (l) { return l.getAttribute("data-lightbox") === a.getAttribute("data-lightbox"); });
+    set = links.filter(function (l) { return l.getAttribute("data-lightbox") === a.getAttribute("data-lightbox") && !l.closest("[hidden]"); });
     opener = a;
     var t = thumbOf(a);
     document.documentElement.classList.add("lb-open");
