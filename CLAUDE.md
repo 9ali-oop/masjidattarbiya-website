@@ -425,12 +425,12 @@ same page, and a way in from the events page, and gave the go-ahead to publish t
   summary and sends the poster to the page; the homepage's feed links the title.
   `check_events.py` checks the page exists. Events without `page` are unchanged.
 - **`graduation-2026.html`** (in `sync_chrome.py` under Events, and in the sitemap): the teal
-  heading band, links to the page's parts, 23 photographs in four parts (the hall, recitation
+  heading band, links to the page's parts, 24 photographs in four parts (the hall, recitation
   and talks, certificates and prizes, completing the Qur'an), then the film. The photographs
-  are in `assets/graduation-2026/` (long edge 1920 at most, never enlarged) with 960px copies
-  in `g/`, no camera data. Rows are `.grad-row` with `.g` figures: each carries `--r`, its
+  are in `assets/graduation-2026/` and its `refresh/` (long edge 1920 at most, never enlarged)
+  with 960px copies in each one's `g/`, no camera data. Rows are `.grad-row` with `.g` figures: each carries `--r`, its
   width over its height, so a row's pictures share a height and **nothing is cropped**; on a
-  phone a row wraps. All 23 open in the viewer as one set (`data-lightbox="graduation"`).
+  phone a row wraps. All 24 open in the viewer as one set (`data-lightbox="graduation"`).
 - **Faces yes, names no** (Ali, 24 December 2026; he confirmed the parents' permission on 23
   December). Every certificate whose name could be read is blurred in the photograph itself,
   and each was checked close up. No student or teacher is named in the copy, the alt text or
@@ -451,19 +451,16 @@ same page, and a way in from the events page, and gave the go-ahead to publish t
   name tag (he has seen the reel and liked it) and nasheeds with no permission on record;
   teachers and volunteers, Ali included, appear in the photographs unnamed. If any of them
   asks, take the picture out (the file, its `g/` copy and its `<figure>`) or swap the film.
-- **A refreshed set of photographs is in the preview (1 January 2027)**, now 24. Ali "appeared
+- **A refreshed set of photographs, published 1 January 2027** (Ali: "Publish it"), now 24. Ali "appeared
   one too many times" (nine), so he is now in three: the two talks he chose himself from numbered
   options, and the one with two colleagues. The 24th is the volunteer who gave the translation. He then went through the set photo by photo, and his notes are the rule for picks here:
   **people smiling or at ease, eyes open, nobody frowning or caught off guard, nobody cropped
   tight** ("if that family saw that photo, how would they feel"). Every teacher should
   be seen where there is a good shot, but nobody counts heads ("it doesn't have to be a strict
   rule"). Seventeen files are in
-  `assets/graduation-2026/refresh/` (and its `g/`); the other seven are the published ones. Each part
-  of the page holds both sets of rows, `data-drafts="hide"` (published) and `data-drafts="show"`,
-  and the viewer leaves out pictures inside anything hidden. On a phone `--b:100%` on a `.g` gives
-  that picture a line to itself. **To publish:** delete the four `hide` blocks, unwrap the four
-  `show` ones, delete the old files the new ones replace (same names, one folder up) and run
-  `build_search.py`. Check each certificate blur close up when a photograph changes.
+  `assets/graduation-2026/refresh/` (and its `g/`); the other seven are from the first set, whose
+  replaced files are in git history only. On a phone `--b:100%` on a `.g` gives that picture a line
+  to itself. Check each certificate blur close up when a photograph changes.
 
 ### Classes with a page of their own (/seerah, /aqeedah, /names)
 
@@ -689,11 +686,10 @@ nothing has been shared yet. **Do not name the book the class is studying.**
   the published one in anything but `sessions`. **To publish a draft:** move its `sessions`
   into the published file (for Seerah Nights, `DRAFT = False` in the lessons script, which
   is kept outside this repo), delete the draft, and make the `data-drafts="show"` wording
-  the page's own. **Now in draft, and nothing else is:** the graduation page's refreshed
-  photographs (see "An event with a page of its own"), and Seerah Nights lessons 1 and 2
+  the page's own. **Now in draft, and nothing else is:** Seerah Nights lessons 1 and 2
   (titles, summaries, key points, quizzes), lesson 2's six clips and its "What's new" item,
   waiting for Ustadh Anas's review and Ali's yes. The `data-drafts` pairs in the markup are
-  the Seerah page's sentence about its lessons and the graduation page's rows.
+  the Seerah page's sentence about its lessons.
 - **Published from the preview on 31 December 2026.** Four things were preview-only from 26
   December 2026 until Ali said to publish everything except Seerah ("the what's new, the search
   tab, everything that we discussed except for the Sirah and anything related to that"). Each
